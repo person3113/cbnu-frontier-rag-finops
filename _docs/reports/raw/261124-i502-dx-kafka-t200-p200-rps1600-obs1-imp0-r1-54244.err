@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\measure\arrival_round.py", line 618, in <module>
+    {"pilot": pilot, "run": main_round, "export": export_observability}[options.command](
+  File "C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\measure\arrival_round.py", line 509, in main_round
+    run_one(bucket, ids, warm, out / f"warmup-rps{warm_rate}", args.label)
+  File "C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\measure\arrival_round.py", line 225, in run_one
+    result = fetch_done(bucket, job, out, done)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\measure\arrival_round.py", line 186, in fetch_done
+    raise RuntimeError(f"작업 완료 아님:{status}")
+RuntimeError: 작업 완료 아님:{'state': 'aborted', 'epoch': 1795537578.7051654, 'version': '12.13.0', 'binarySha256': 'c54d905541485153542dfcb850f9ab8ef801e7ab1a652d2cfc69cafdd4a5363f', 'stopReason': ['external'], 'python': '3.9.25 (main, Oct 19 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]', 'codeSha256': {'arrival_worker.py': '37491837db147e6e842fc889131fa9787146386a7ffeb2b2823d01a693a57177', 'arrival_collect.py': '17d2b5898387b1abe3a3647512aed86a4f4f330a206077fe7a8cf1e56f5d02fc', 'arrival_assets.py': '862b7e9d0a74aaac9634c93747e00812c4a5a76994a90a84c1bc78a08c3bb1f9'}}
+C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\apps\ai\.venv\Scripts\python.exe 실패:1
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\run-arrival-round.ps1:38 char:106
++ ... guments;if ($LASTEXITCODE -ne 0) {throw "$Command 실패:$LASTEXITCODE"}}
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (C:\Users\perso\...python.exe 실패:1:String) [], RuntimeException
+    + FullyQualifiedErrorId : C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\apps\ai\.venv\Scripts\pyt 
+   hon.exe 실패:1
+ 

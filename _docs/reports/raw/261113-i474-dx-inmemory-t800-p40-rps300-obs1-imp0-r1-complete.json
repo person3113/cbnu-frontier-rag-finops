@@ -1,0 +1,10 @@
+﻿{
+    "manifestSha256":  "0c8c3ffcbf1098ac524ef0757dd837676742a0f53bf763e66ac5a7739edcf659",
+    "summarySha256":  "495205ff577cad804cfb79a1d33e9057260b0b015a10a8de9514cdeecf91593d",
+    "utc":  "2026-11-14T12:16:11.6820379Z",
+    "stamp":  "261114",
+    "doneSha256":  "0c6093a10e8692f08c85428bb32a4b142929a4df6fbdcdba4fddd14ed26b740f",
+    "folder":  "_docs/reports/raw/261114-arrival-dx-inmemory-t800-p40-rps300-obs1-imp0-r1",
+    "key":  "dx-inmemory-t800-p40-rps300-obs1-imp0-r1",
+    "promSha256":  "de9bd31bcf7d3bf33815c52eb93e743b3063b82968896f203ba142c0d679abb1"
+}

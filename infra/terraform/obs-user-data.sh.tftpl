@@ -1,0 +1,229 @@
+#!/bin/bash
+#
+# 시계열 관측 인스턴스 부팅 스크립트(#414). obs.tf가 templatefile()로 읽어 user_data에 넣는다.
+#
+# 상위(호출자): infra/terraform/obs.tf (aws_instance.obs)
+# 하위(협력 모듈): AL2023의 AWS CLI v2 · 인스턴스 프로파일(iam.tf),
+#                  infra/compose/docker-compose.obs.yml 외 설정 파일(S3로 실려 온다)
+# 워크플로우 단계: Spot 기동 -> [Docker 설치 · 이미지 pull · Prometheus/Grafana 기동 · 대상 확인] -> 부팅 기록을 S3에 남김
+#
+# **이 스크립트가 끝나야 진단 회차를 시작한다**(ADR-039 — 이미지 pull은 앞단 NAT을 타므로 회차 시작 전에
+# 끝낸다). 앞단은 측정 경로에 있고 이미 공개 레지스트리 pull이 약 358 MiB를 차지하므로(ARCHITECTURE.md
+# 7절), 회차 중에 pull이 겹치면 측정 대상의 경로가 흔들린다. scripts/ops/start-obs.ps1이 아래 부팅 기록의
+# `deployStatus`가 `ok`가 될 때까지 기다린다.
+#
+# loadgen-user-data.sh.tftpl과 같은 규약이다 — SSH가 없고, 실패해도 마지막 기록까지는 가서 밖에서 원인을 본다.
+#
+# NOTE: `set -e`를 쓰지 않는다. 중간에 실패해도 마지막 기록까지는 가야 밖에서 "왜 실패했는지"를
+#       볼 수 있다. 죽으면 기록이 아예 안 남아 원인이 사라진다.
+# NOTE: 이 파일은 Terraform 템플릿이다. 셸 변수는 중괄호 없이 `$VAR`로 쓴다 — 달러+중괄호는 Terraform이
+#       먼저 보간한다.
+set -uxo pipefail
+
+BUCKET="${state_bucket}"
+REGION="${region}"
+
+OBS_DIR=/opt/obs
+COMPOSE_FILE="$OBS_DIR/docker-compose.obs.yml"
+
+# 버전을 고정하는 이유는 회차 간 동일성이다(다른 부팅 스크립트와 같은 값, CONVENTIONS.md 1절 "부하 테스트").
+# **arm64 바이너리다** — `t4g`는 Graviton이라 `x86_64`를 받으면 `exec format error`로 죽는다.
+COMPOSE_VERSION=5.5.1
+COMPOSE_PROJECT=obs
+
+# 전부 여기서 초기화한다. `set -u`로 도는 스크립트라 배포가 중간에 실패해 뒤 단계를 건너뛰면 마지막 기록이
+# 없는 변수를 읽고 죽는다. 기본값이 곧 "거기까지 못 갔다"다.
+DEPLOY_STATUS="not-started"
+DEPLOY_SECONDS=0
+DOCKER_SECONDS=0
+PULL_SECONDS=0
+UP_SECONDS=0
+HEALTH_WAITED=0
+TARGETS_UP=0
+TARGETS_TOTAL=0
+MEM_TOTAL_MB=0
+MEM_AVAILABLE_MB=0
+CPU_COUNT=0
+
+TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+IID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-id)
+
+# Spot인지 온디맨드인지(`spot` | `on-demand`)는 apply 변수가 아니라 IMDS의 실제 값을 남긴다(#307).
+LIFECYCLE=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-life-cycle)
+
+# ---- 아웃바운드가 열릴 때까지 ----
+#
+# Docker 설치(dnf) · Compose 플러그인(GitHub) · 이미지(Docker Hub)가 **전부 앞단 NAT을 탄다.** 앞단이
+# 준비되기 전에 시작하면 조용히 실패하므로 한 번 기다리고, 얼마나 기다렸는지를 기록에 남긴다.
+NAT_WAITED=0
+until curl -s -o /dev/null --max-time 5 https://checkip.amazonaws.com; do
+  if [ "$NAT_WAITED" -ge 600 ]; then
+    break
+  fi
+  sleep 10
+  NAT_WAITED=$((NAT_WAITED + 10))
+done
+
+# S3에서 배치 파일 하나를 `/opt/obs/<상대 경로>`로 받는다. 상대 경로의 하위 디렉터리는 여기서 만든다.
+fetch_one() {
+  local rel="$1"
+
+  install -d -m 0755 "$(dirname "$OBS_DIR/$rel")" || return 1
+  aws s3 cp "s3://$BUCKET/${deploy_prefix}/obs/$rel" "$OBS_DIR/$rel" \
+    --region "$REGION" --only-show-errors || return 1
+
+  # 컨테이너 안의 비루트 사용자(Prometheus의 nobody · Grafana의 472)가 바인드 마운트를 읽어야 한다.
+  chmod 0644 "$OBS_DIR/$rel"
+}
+
+fetch_files() {
+  install -d -m 0755 "$OBS_DIR" || return 1
+
+%{ for file in obs_files ~}
+  fetch_one "${file}" || return 1
+%{ endfor ~}
+}
+
+install_docker() {
+  dnf install -y docker || return 1
+  systemctl enable --now docker || return 1
+
+  # 데몬이 소켓을 받기까지 한두 초가 걸린다. 바로 `docker pull`을 때리면 "Cannot connect to the Docker
+  # daemon"으로 떨어지는데 원인은 설치 실패가 아니다.
+  WAITED=0
+  until docker info >/dev/null 2>&1; do
+    if [ "$WAITED" -ge 60 ]; then
+      return 1
+    fi
+    sleep 3
+    WAITED=$((WAITED + 3))
+  done
+}
+
+install_compose_plugin() {
+  install -d -m 0755 /usr/local/lib/docker/cli-plugins || return 1
+  curl -fsSL --retry 3 --max-time 180 \
+    "https://github.com/docker/compose/releases/download/v$COMPOSE_VERSION/docker-compose-linux-aarch64" \
+    -o /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  chmod 0755 /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  docker compose version || return 1
+}
+
+compose_cmd() {
+  echo "docker compose --project-name $COMPOSE_PROJECT -f $COMPOSE_FILE"
+}
+
+# ---- 두 서비스가 받을 준비가 됐는지 ----
+#
+# 컨테이너가 "떴다"와 "받을 준비가 됐다"는 다르다. 호스트로 올려 둔 포트에 직접 물어본다.
+obs_ready() {
+  curl -fsS -o /dev/null --max-time 5 http://localhost:9090/-/ready \
+    && curl -fsS -o /dev/null --max-time 5 http://localhost:3000/api/health
+}
+
+# ---- 대상이 몇 개나 읽히나 ----
+#
+# BUSINESS: **관측이 "떴는데 아무것도 못 긁는" 상태를 정상으로 기록하면 회차가 끝난 뒤에야 빈 그래프가
+#           드러난다.** 대상은 앱 · AI · 자기 자신(3개)이다. 다만 **이것은 실패 조건이 아니다** — obs를 앱보다
+#           먼저 띄우는 회차도 있고, 그때는 앱이 올라오는 순간부터 읽힌다. 그래서 기록만 하고 판정은
+#           `start-obs.ps1`이 사람에게 경고로 보인다. jq를 깔지 않는 이유는 그 설치가 또 하나의 NAT 의존
+#           단계라서다 — 필요한 것은 "몇 개냐" 하나뿐이다.
+check_targets() {
+  local body
+
+  body=$(curl -s --max-time 10 http://localhost:9090/api/v1/targets)
+  TARGETS_UP=$(echo "$body" | grep -o '"health":"up"' | wc -l)
+  TARGETS_TOTAL=$(echo "$body" | grep -o '"health":"[a-z]*"' | wc -l)
+}
+
+measure_baseline() {
+  MEM_TOTAL_MB=$(( $(sed -n 's/^MemTotal: *\([0-9]*\).*/\1/p' /proc/meminfo) / 1024 ))
+  MEM_AVAILABLE_MB=$(( $(sed -n 's/^MemAvailable: *\([0-9]*\).*/\1/p' /proc/meminfo) / 1024 ))
+  CPU_COUNT=$(nproc)
+}
+
+deploy_stack() {
+  local step_started
+
+  step_started=$(date +%s)
+  install_docker || { DEPLOY_STATUS="failed-docker-install"; return 1; }
+  install_compose_plugin || { DEPLOY_STATUS="failed-compose-plugin"; return 1; }
+  DOCKER_SECONDS=$(( $(date +%s) - step_started ))
+
+  fetch_files || { DEPLOY_STATUS="failed-files"; return 1; }
+
+  # **pull과 up을 나눈다.** `up -d`가 내부에서 pull도 하지만, 시간을 따로 남겨야 "이미지를 받는 데
+  # 앞단 NAT을 얼마나 썼나"를 다음 회차에서 가늠한다(ARCHITECTURE.md 7절 NAT pull 주의).
+  step_started=$(date +%s)
+  $(compose_cmd) pull || { DEPLOY_STATUS="failed-pull"; return 1; }
+  PULL_SECONDS=$(( $(date +%s) - step_started ))
+
+  step_started=$(date +%s)
+  $(compose_cmd) up -d || { DEPLOY_STATUS="failed-up"; measure_baseline; return 1; }
+  UP_SECONDS=$(( $(date +%s) - step_started ))
+
+  while [ "$HEALTH_WAITED" -lt 300 ]; do
+    if obs_ready; then
+      break
+    fi
+    sleep 5
+    HEALTH_WAITED=$((HEALTH_WAITED + 5))
+  done
+
+  # 첫 스크레이프가 한 번은 돌 시간을 준다(간격 5초).
+  sleep 10
+  check_targets
+  measure_baseline
+
+  if ! obs_ready; then
+    DEPLOY_STATUS="unhealthy"
+    return 1
+  fi
+
+  DEPLOY_STATUS="ok"
+}
+
+DEPLOY_STARTED=$(date +%s)
+deploy_stack
+DEPLOY_SECONDS=$(( $(date +%s) - DEPLOY_STARTED ))
+
+# ---- 부팅 기록 ----
+#
+# 키에 인스턴스 ID를 넣는다. Spot 회수마다 새 인스턴스가 생기므로 덮어쓰기가 아니라 쌓이는 편이 맞다 —
+# 앱 · 브로커 · 발생기와 같은 규약이고, 같은 접두사를 쓰므로 `role`로 구분한다.
+cat >/tmp/boot-record.json <<JSON
+{
+  "instanceId": "$IID",
+  "role": "obs",
+  "lifecycle": "$LIFECYCLE",
+  "natWaitSeconds": $NAT_WAITED,
+  "composeRevision": "${obs_revision}",
+  "deployStatus": "$DEPLOY_STATUS",
+  "deploySeconds": $DEPLOY_SECONDS,
+  "dockerSeconds": $DOCKER_SECONDS,
+  "pullSeconds": $PULL_SECONDS,
+  "upSeconds": $UP_SECONDS,
+  "healthWaitSeconds": $HEALTH_WAITED,
+  "targetsUp": $TARGETS_UP,
+  "targetsTotal": $TARGETS_TOTAL,
+  "appTarget": "${app_target}",
+  "aiTarget": "${ai_target}",
+  "cpuCount": $CPU_COUNT,
+  "memTotalMb": $MEM_TOTAL_MB,
+  "memAvailableMb": $MEM_AVAILABLE_MB,
+  "bootedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+}
+JSON
+
+aws s3 cp /tmp/boot-record.json "s3://$BUCKET/boot/$IID.json" \
+  --region "$REGION" --only-show-errors
+
+# ---- 부팅 로그 원본 ----
+#
+# **`deployStatus` 문자열만으로는 원인이 안 나온다.** 이 인스턴스에는 셸이 없어(부팅 중에는) `set -x`가
+# 남긴 원본을 통째로 올린다. 성공한 회차의 로그도 다음 회차와 대조할 기준선이 된다.
+aws s3 cp /var/log/cloud-init-output.log "s3://$BUCKET/boot/$IID.log" \
+  --region "$REGION" --only-show-errors

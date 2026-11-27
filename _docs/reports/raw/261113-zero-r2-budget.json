@@ -1,0 +1,15 @@
+{
+  "resumeDeadlineMinutes": 27,
+  "contingencyRatio": 0.2,
+  "costCapKrw": 500,
+  "monthlyProjectedKrw": 34549.0,
+  "cumulativeCostUpperKrw": 299.0,
+  "priorSetupMinutesUpper": 13,
+  "grossUsd": 9.0926573229,
+  "monthCapKrw": 40000,
+  "actualRequestsBefore": 0,
+  "fxKrwPerUsd": 1600,
+  "cumulativeMinutesCap": 45,
+  "hourlyUsd": 0.16754465753424658,
+  "cleanupReserveMinutes": 5
+}

@@ -1,0 +1,540 @@
+{
+  "issue": 364,
+  "command": "rag",
+  "generatedAt": "2026-09-25T19:42:33+09:00",
+  "sourceCollection": "eval_default",
+  "sourceSize": 16985,
+  "parameters": {
+    "initialSize": 13985,
+    "days": 3,
+    "prunePrefix": "culture:",
+    "addedPerDay": 1000,
+    "reupsert": true,
+    "ingestBatch": 32,
+    "candidates": 25
+  },
+  "runs": [
+    {
+      "prunePerDay": 140,
+      "seconds": 209.6,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 0,
+          "notTop1": 0,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 0
+          },
+          "missingDetail": []
+        },
+        {
+          "day": 1,
+          "pruned": 140,
+          "count": 14845,
+          "checked": 14845,
+          "missing": 5,
+          "notTop1": 5,
+          "unreachable": 4,
+          "missingBy": {
+            "initial": 4,
+            "addedDay1": 1,
+            "prefixSurvivors": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "3428325#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1954341#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 140,
+          "count": 15705,
+          "checked": 15705,
+          "missing": 11,
+          "notTop1": 11,
+          "unreachable": 5,
+          "missingBy": {
+            "initial": 9,
+            "addedDay1": 2,
+            "prefixSurvivors": 0,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2717148#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1955405#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717126#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 2
+              }
+            },
+            {
+              "id": "2716737#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 3
+              }
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717306#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 4
+              }
+            },
+            {
+              "id": "2707460#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "3534386#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "1954341#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 140,
+          "count": 16565,
+          "checked": 16565,
+          "missing": 10,
+          "notTop1": 10,
+          "unreachable": 6,
+          "missingBy": {
+            "initial": 8,
+            "addedDay1": 2,
+            "prefixSurvivors": 0,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2717148#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1955405#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717126#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 2
+              }
+            },
+            {
+              "id": "2716737#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 3
+              }
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717306#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 4
+              }
+            },
+            {
+              "id": "3534386#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1954341#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prunePerDay": 401,
+      "seconds": 202.4,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 0,
+          "notTop1": 0,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 0
+          },
+          "missingDetail": []
+        },
+        {
+          "day": 1,
+          "pruned": 401,
+          "count": 14584,
+          "checked": 14584,
+          "missing": 4,
+          "notTop1": 4,
+          "unreachable": 3,
+          "missingBy": {
+            "initial": 4,
+            "addedDay1": 0,
+            "prefixSurvivors": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "3428325#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519127#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 401,
+          "count": 15183,
+          "checked": 15183,
+          "missing": 4,
+          "notTop1": 4,
+          "unreachable": 2,
+          "missingBy": {
+            "initial": 4,
+            "addedDay1": 0,
+            "prefixSurvivors": 0,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "128064#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2519127#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 198,
+          "count": 15985,
+          "checked": 15985,
+          "missing": 4,
+          "notTop1": 4,
+          "unreachable": 1,
+          "missingBy": {
+            "initial": 3,
+            "addedDay1": 1,
+            "prefixSurvivors": 0,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "128064#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prunePerDay": 900,
+      "seconds": 200.9,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 1,
+          "notTop1": 1,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 1
+          },
+          "missingDetail": [
+            {
+              "id": "1800212#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "pruned": 893,
+          "count": 14092,
+          "checked": 14092,
+          "missing": 4,
+          "notTop1": 4,
+          "unreachable": 1,
+          "missingBy": {
+            "initial": 4,
+            "addedDay1": 0,
+            "prefixSurvivors": 0
+          },
+          "missingDetail": [
+            {
+              "id": "3020205#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2762717#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2633905#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 58,
+          "count": 15034,
+          "checked": 15034,
+          "missing": 2,
+          "notTop1": 2,
+          "unreachable": 2,
+          "missingBy": {
+            "initial": 2,
+            "addedDay1": 0,
+            "prefixSurvivors": 0,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 49,
+          "count": 15985,
+          "checked": 15985,
+          "missing": 4,
+          "notTop1": 4,
+          "unreachable": 2,
+          "missingBy": {
+            "initial": 4,
+            "addedDay1": 0,
+            "prefixSurvivors": 0,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": [
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2762717#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2744480#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

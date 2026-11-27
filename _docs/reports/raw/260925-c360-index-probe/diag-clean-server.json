@@ -1,0 +1,68 @@
+{
+  "issue": 360,
+  "generatedAt": "2026-09-25T16:27:23+09:00",
+  "steps": 150,
+  "shuffledOrder": [],
+  "byDeleteSize": [
+    {
+      "deletedBefore": 0,
+      "firstBreak": null
+    },
+    {
+      "deletedBefore": 50,
+      "firstBreak": null
+    },
+    {
+      "deletedBefore": 100,
+      "firstBreak": null
+    },
+    {
+      "deletedBefore": 500,
+      "firstBreak": {
+        "step": 76,
+        "count": 100,
+        "broken": [
+          {
+            "variant": "청주 관광지 추천",
+            "original": "청주 가볼 만한 곳"
+          },
+          {
+            "variant": "청주에서 가볼만한곳",
+            "original": "청주 가볼 만한 곳"
+          },
+          {
+            "variant": "충주 관광지 추천",
+            "original": "충주 가볼 만한 곳"
+          },
+          {
+            "variant": "충주 놀러 갈 만한 데",
+            "original": "충주 가볼 만한 곳"
+          }
+        ]
+      }
+    },
+    {
+      "deletedBefore": 1000,
+      "firstBreak": null
+    },
+    {
+      "deletedBefore": 5258,
+      "firstBreak": {
+        "step": 76,
+        "count": 100,
+        "broken": [
+          {
+            "variant": "청주 관광지 추천",
+            "original": "청주 가볼 만한 곳"
+          },
+          {
+            "variant": "청주에서 가볼만한곳",
+            "original": "청주 가볼 만한 곳"
+          }
+        ]
+      }
+    }
+  ],
+  "pauseAfterDelete": [],
+  "originalsNotDeletedBefore": []
+}

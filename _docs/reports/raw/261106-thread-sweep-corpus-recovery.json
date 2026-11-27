@@ -1,0 +1,25 @@
+{
+  "snapshot": "data/raw/culture/culture-event-list/snapshot-2026-11-01.json",
+  "snapshotSha256": "2c87b90f2c23043f27c69bc6e7c672911819bfad3d5f8af688296935b51dc395",
+  "asOf": "2026-11-01",
+  "transform": [
+    "batch.refine.refine_culture_items",
+    "batch.chunk.chunk_records"
+  ],
+  "restoredDir": "data/raw/measurement-459-m1-261106",
+  "culturalChunks": 1027,
+  "files": {
+    "cultural-events.jsonl": "1e4c080816ca249f61e2125d92eef4e999aa2312f34588005c1812553eb1423a",
+    "tourist-spots.jsonl": "7e9cbc72a92bf205c7421a20b23b94d1b3d0f1ff00f1b5b5d26e83451e5f2881"
+  },
+  "expectedDocuments": 25873,
+  "currentDataPreserved": true,
+  "archive": {
+    "bucketFromTerraformOutput": "state_bucket_name",
+    "prefix": "measure/diag-corpus/bfc4ddf7acabd5662f5970ca59348b0b0f6f21abdd782ff454cc8980ae308ac0/",
+    "writeCondition": "If-None-Match:*",
+    "checksumAlgorithm": "SHA256",
+    "extraStorageGiBUpperBound": 0.03,
+    "actualBytes": 26351077
+  }
+}

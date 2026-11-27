@@ -1,0 +1,165 @@
+{
+  "course_checkpoint": {
+    "target_count": 1069,
+    "collected": 1069,
+    "place_rows": 5128,
+    "empty": 0,
+    "completed": true
+  },
+  "detail_progress": "18429/21103",
+  "list_items": 49772,
+  "detail_items": 18384,
+  "refined_tour_records": 18370,
+  "courses": 1069,
+  "places": {
+    "rows": 5128,
+    "unique": 4907,
+    "duplicated_rows": 221,
+    "courses_with_duplicates": 74,
+    "per_course": {
+      "min": 1,
+      "median": 4,
+      "p90": 6,
+      "max": 10
+    },
+    "subcontentid_missing": 0
+  },
+  "join_place_level": {
+    "list": {
+      "n": 4568,
+      "rate": 0.9309
+    },
+    "list_with_sido": {
+      "n": 4568,
+      "rate": 0.9309
+    },
+    "detail": {
+      "n": 3811,
+      "rate": 0.7766
+    },
+    "refined": {
+      "n": 3811,
+      "rate": 0.7766
+    },
+    "refined_with_sido": {
+      "n": 3811,
+      "rate": 0.7766
+    },
+    "joined_content_types": {
+      "12": 3607,
+      "14": 404,
+      "39": 299,
+      "28": 128,
+      "38": 99,
+      "32": 26,
+      "15": 5
+    }
+  },
+  "join_course_level": {
+    "list": {
+      "any": 1067,
+      "all": 789
+    },
+    "list_with_sido": {
+      "any": 1067,
+      "all": 789
+    },
+    "detail": {
+      "any": 1060,
+      "all": 359
+    },
+    "refined": {
+      "any": 1060,
+      "all": 359
+    }
+  },
+  "sido": {
+    "resolvable": 1067,
+    "resolvable_rate": 0.9981,
+    "distinct_sido_distribution": {
+      "0": 2,
+      "1": 1020,
+      "2": 47
+    },
+    "multi_sido": 47,
+    "multi_sido_rate_of_resolvable": 0.044,
+    "multi_sido_rate_of_all": 0.044,
+    "majority_tie": 7,
+    "multi_majority_share": {
+      "min": 0.5,
+      "median": 0.6667
+    },
+    "own_sido_known": 126,
+    "own_sido_agrees_with_majority": 122,
+    "majority_by_sido": {
+      "강원특별자치도": 163,
+      "경기도": 155,
+      "경상북도": 121,
+      "전남광주통합특별시": 114,
+      "경상남도": 113,
+      "충청남도": 84,
+      "충청북도": 71,
+      "전북특별자치도": 68,
+      "서울특별시": 53,
+      "인천광역시": 32,
+      "부산광역시": 25,
+      "대구광역시": 21,
+      "제주특별자치도": 17,
+      "대전광역시": 14,
+      "울산광역시": 11,
+      "세종특별자치시": 5
+    }
+  },
+  "multi_sido_examples": [
+    {
+      "contentId": "1965944",
+      "title": "전북 임실군 순창체험여행",
+      "sidos": "전북특별자치도:2|전남광주통합특별시:2"
+    },
+    {
+      "contentId": "1977713",
+      "title": "서울 양천구 서서울호수공원 코스",
+      "sidos": "서울특별시:2|경기도:2"
+    },
+    {
+      "contentId": "2360837",
+      "title": "생태환경과 과학으로 꿈꾸는 멋진 도시",
+      "sidos": "대전광역시:2|충청남도:2"
+    },
+    {
+      "contentId": "2516048",
+      "title": "시끌벅적 시장 속으로",
+      "sidos": "경상남도:1|전남광주통합특별시:1"
+    },
+    {
+      "contentId": "2519127",
+      "title": "온화하고 경건하게, 천주교 성지 여행",
+      "sidos": "경상북도:2|대구광역시:2"
+    },
+    {
+      "contentId": "2833445",
+      "title": "안산과 강화도를 한번에 즐길 수 있는 경기도 1박2일 여행코스",
+      "sidos": "경기도:4|인천광역시:4"
+    },
+    {
+      "contentId": "2987537",
+      "title": "너무 아름다운 뷰! 뷰! 뷰! 멋진 전망만 쏙 골라 놓은 코스",
+      "sidos": "인천광역시:2|경기도:2"
+    },
+    {
+      "contentId": "2827454",
+      "title": "부산과 울산 여행을 한번에! 1박2일 여행 코스 추천",
+      "sidos": "부산광역시:4|울산광역시:3"
+    },
+    {
+      "contentId": "2987564",
+      "title": "카페 마니아 주목! 컨셉부터 남다른 카페 투어 코스!",
+      "sidos": "경기도:4|인천광역시:3"
+    },
+    {
+      "contentId": "1960918",
+      "title": "강변 따라 즐기는 오붓한 가족캠핑",
+      "sidos": "경기도:3|강원특별자치도:2"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "_note": "IAM 정책 문서 두 개를 한 파일에 담았다. 파일 전체를 콘솔에 붙여넣지 않는다 - TrustPolicy는 역할 생성 시 'Custom trust policy'에, PermissionPolicy는 별도 정책(cbnu-frontier-github-actions-ecr-push)에 각각 그 값만 붙여넣는다. TrustPolicy의 <ACCOUNT_ID>는 사람이 자기 계정 ID로 바꾼다 - 신뢰 정책의 Federated principal은 와일드카드를 못 쓰는데 계정 ID는 저장소에 커밋하지 않기 때문이다. sub의 @숫자는 오타가 아니다 - GitHub의 immutable subject claims다(README.md 'sub에 붙은 @숫자는 무엇인가'). 절차는 README.md 'GitHub Actions OIDC 역할' 절.",
+  "TrustPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "GitHubOidcAssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+          "Federated": "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com"
+        },
+        "Action": "sts:AssumeRoleWithWebIdentity",
+        "Condition": {
+          "StringEquals": {
+            "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+          },
+          "StringLike": {
+            "token.actions.githubusercontent.com:sub": "repo:person3113@112764753/260901-cbnu-frontier-rag-finops@1355335726:*"
+          }
+        }
+      }
+    ]
+  },
+  "PermissionPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "EcrAuthToken",
+        "Effect": "Allow",
+        "Action": "ecr:GetAuthorizationToken",
+        "Resource": "*",
+        "Condition": {
+          "StringEquals": {
+            "aws:RequestedRegion": "ap-northeast-2"
+          }
+        }
+      },
+      {
+        "Sid": "EcrPush",
+        "Effect": "Allow",
+        "Action": [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:InitiateLayerUpload",
+          "ecr:UploadLayerPart",
+          "ecr:CompleteLayerUpload",
+          "ecr:PutImage",
+          "ecr:BatchGetImage",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:DescribeRepositories",
+          "ecr:DescribeImages"
+        ],
+        "Resource": "arn:aws:ecr:*:*:repository/cbnu-frontier-*",
+        "Condition": {
+          "StringEquals": {
+            "aws:RequestedRegion": "ap-northeast-2"
+          }
+        }
+      }
+    ]
+  }
+}

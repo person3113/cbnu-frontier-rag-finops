@@ -1,0 +1,36 @@
+{"kind": "sample_shape", "epoch": 1794041935.261929, "sample": {"status": {"category": "TESTING", "stoppable": true, "reportable": false, "deletable": false, "iconName": "green_anime.gif", "springMessageKey": "perftest.status.testing", "name": "TESTING"}}}
+{"kind": "poll", "epoch": 1794041935, "totals": null, "app": {"latestEpoch": 1794041913, "maxMemRatio": 0.0}, "ai": {"latestEpoch": 1794041916, "maxMemRatio": 0.4104}}
+{"kind": "poll", "epoch": 1794041960, "totals": [239, 0], "app": {"latestEpoch": 1794041946, "maxMemRatio": 0.2974}, "ai": {"latestEpoch": 1794041949, "maxMemRatio": 0.4609}}
+{"kind": "poll", "epoch": 1794041984, "totals": [958, 0], "app": {"latestEpoch": 1794041974, "maxMemRatio": 0.3044}, "ai": {"latestEpoch": 1794041977, "maxMemRatio": 0.4771}}
+{"kind": "poll", "epoch": 1794042009, "totals": [2003, 0], "app": {"latestEpoch": 1794041974, "maxMemRatio": 0.3044}, "ai": {"latestEpoch": 1794041977, "maxMemRatio": 0.4771}}
+{"kind": "poll", "epoch": 1794042034, "totals": [3478, 0], "app": {"latestEpoch": 1794042002, "maxMemRatio": 0.3065}, "ai": {"latestEpoch": 1794042011, "maxMemRatio": 0.4912}}
+{"kind": "poll", "epoch": 1794042059, "totals": [5122, 0], "app": {"latestEpoch": 1794042036, "maxMemRatio": 0.3179}, "ai": {"latestEpoch": 1794042039, "maxMemRatio": 0.4926}}
+{"kind": "poll", "epoch": 1794042084, "totals": [6914, 0], "app": {"latestEpoch": 1794042064, "maxMemRatio": 0.3183}, "ai": {"latestEpoch": 1794042072, "maxMemRatio": 0.5029}}
+{"kind": "poll", "epoch": 1794042109, "totals": [9064, 0], "app": {"latestEpoch": 1794042098, "maxMemRatio": 0.3189}, "ai": {"latestEpoch": 1794042100, "maxMemRatio": 0.5096}}
+{"kind": "poll", "epoch": 1794042133, "totals": [11178, 0], "app": {"latestEpoch": 1794042098, "maxMemRatio": 0.3189}, "ai": {"latestEpoch": 1794042100, "maxMemRatio": 0.5096}}
+{"kind": "poll", "epoch": 1794042158, "totals": [13719, 0], "app": {"latestEpoch": 1794042130, "maxMemRatio": 0.3212}, "ai": {"latestEpoch": 1794042134, "maxMemRatio": 0.5117}}
+{"kind": "poll", "epoch": 1794042183, "totals": [16226, 0], "app": {"latestEpoch": 1794042158, "maxMemRatio": 0.3262}, "ai": {"latestEpoch": 1794042162, "maxMemRatio": 0.5129}}
+{"kind": "poll", "epoch": 1794042208, "totals": [18896, 0], "app": {"latestEpoch": 1794042192, "maxMemRatio": 0.3391}, "ai": {"latestEpoch": 1794042195, "maxMemRatio": 0.5152}}
+{"kind": "poll", "epoch": 1794042232, "totals": [21966, 0], "app": {"latestEpoch": 1794042220, "maxMemRatio": 0.357}, "ai": {"latestEpoch": 1794042224, "maxMemRatio": 0.517}}
+{"kind": "poll", "epoch": 1794042257, "totals": [24945, 0], "app": {"latestEpoch": 1794042220, "maxMemRatio": 0.357}, "ai": {"latestEpoch": 1794042224, "maxMemRatio": 0.517}}
+{"kind": "poll", "epoch": 1794042282, "totals": [28193, 0], "app": {"latestEpoch": 1794042254, "maxMemRatio": 0.3583}, "ai": {"latestEpoch": 1794042257, "maxMemRatio": 0.5174}}
+{"kind": "poll", "epoch": 1794042307, "totals": [31173, 0], "app": {"latestEpoch": 1794042282, "maxMemRatio": 0.3587}, "ai": {"latestEpoch": 1794042285, "maxMemRatio": 0.5182}}
+{"kind": "poll", "epoch": 1794042335, "totals": [34668, 0], "app": {"latestEpoch": 1794042315, "maxMemRatio": 0.362}, "ai": {"latestEpoch": 1794042319, "maxMemRatio": 0.5184}}
+{"kind": "poll", "epoch": 1794042360, "totals": [37632, 0], "app": {"latestEpoch": 1794042343, "maxMemRatio": 0.3655}, "ai": {"latestEpoch": 1794042347, "maxMemRatio": 0.5184}}
+{"kind": "poll", "epoch": 1794042384, "totals": [40849, 0], "app": {"latestEpoch": 1794042377, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042347, "maxMemRatio": 0.5184}}
+{"kind": "poll", "epoch": 1794042409, "totals": [43809, 0], "app": {"latestEpoch": 1794042377, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042381, "maxMemRatio": 0.5184}}
+{"kind": "poll", "epoch": 1794042435, "totals": [47000, 0], "app": {"latestEpoch": 1794042405, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042415, "maxMemRatio": 0.5184}}
+{"kind": "poll", "epoch": 1794042460, "totals": [49985, 0], "app": {"latestEpoch": 1794042439, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042443, "maxMemRatio": 0.5184}}
+{"kind": "poll", "epoch": 1794042484, "totals": [53187, 0], "app": {"latestEpoch": 1794042467, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042477, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042509, "totals": [56161, 0], "app": {"latestEpoch": 1794042495, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042477, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042534, "totals": [59360, 0], "app": {"latestEpoch": 1794042495, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042505, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042559, "totals": [62336, 0], "app": {"latestEpoch": 1794042528, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042538, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042584, "totals": [65237, 0], "app": {"latestEpoch": 1794042557, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042566, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042609, "totals": [68465, 0], "app": {"latestEpoch": 1794042590, "maxMemRatio": 0.368}, "ai": {"latestEpoch": 1794042600, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042634, "totals": [71434, 0], "app": {"latestEpoch": 1794042624, "maxMemRatio": 0.3701}, "ai": {"latestEpoch": 1794042600, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042659, "totals": [74672, 0], "app": {"latestEpoch": 1794042652, "maxMemRatio": 0.3702}, "ai": {"latestEpoch": 1794042628, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042683, "totals": [77591, 0], "app": {"latestEpoch": 1794042652, "maxMemRatio": 0.3702}, "ai": {"latestEpoch": 1794042662, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042708, "totals": [80821, 0], "app": {"latestEpoch": 1794042685, "maxMemRatio": 0.3706}, "ai": {"latestEpoch": 1794042690, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042733, "totals": [83794, 0], "app": {"latestEpoch": 1794042714, "maxMemRatio": 0.3707}, "ai": {"latestEpoch": 1794042724, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042758, "totals": [86753, 0], "app": {"latestEpoch": 1794042741, "maxMemRatio": 0.3707}, "ai": {"latestEpoch": 1794042724, "maxMemRatio": 0.523}}
+{"kind": "poll", "epoch": 1794042782, "totals": [89999, 0], "app": {"latestEpoch": 1794042775, "maxMemRatio": 0.3707}, "ai": {"latestEpoch": 1794042752, "maxMemRatio": 0.523}}

@@ -1,0 +1,27 @@
+{
+  "checkedAtUTC": "2026-11-06T10:43:36.2455589+00:00",
+  "completedRoundParentPid": 73328,
+  "completedRoundParentPresent": false,
+  "completedRound": "dx-blocking-t300-vu1000-obs1-imp0-r1",
+  "lastRoundLogLine": "회차 수신 완료: dx-blocking-t300-vu1000-obs1-imp0-r1",
+  "processes": [
+    {
+      "ProcessId": 92120,
+      "ParentProcessId": 93120,
+      "Name": "powershell.exe",
+      "CreationDate": "2026-11-06T19:10:27.647082+09:00"
+    },
+    {
+      "ProcessId": 54788,
+      "ParentProcessId": 73328,
+      "Name": "powershell.exe",
+      "CreationDate": "2026-11-06T19:13:17.098131+09:00"
+    },
+    {
+      "ProcessId": 58780,
+      "ParentProcessId": 73328,
+      "Name": "powershell.exe",
+      "CreationDate": "2026-11-06T19:39:22.317627+09:00"
+    }
+  ]
+}

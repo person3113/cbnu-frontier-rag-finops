@@ -1,0 +1,11 @@
+{"phase":"batch-begin","key":"","utc":"2026-11-16T12:58:07.5380799Z","detail":"4 new attempts maximum (reusing 2 p40 rounds from #474); fail stops batch; fixed m9 (mgmt8081); all OnDemand; monthly50000KRW"}
+{"phase":"round-begin","key":"dx-inmemory-t200-p20-rps300-obs1-imp0-r1","utc":"2026-11-16T12:58:07.5928149Z","detail":"stamp=261116; impl=inmemory; threads=200; workers=20; rep=1"}
+{"phase":"round-complete","key":"dx-inmemory-t200-p20-rps300-obs1-imp0-r1","utc":"2026-11-16T13:25:02.0678289Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-inmemory-t200-p80-rps300-obs1-imp0-r1","utc":"2026-11-16T13:25:02.0879064Z","detail":"stamp=261116; impl=inmemory; threads=200; workers=80; rep=1"}
+{"phase":"round-complete","key":"dx-inmemory-t200-p80-rps300-obs1-imp0-r1","utc":"2026-11-16T13:51:48.7968776Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-kafka-t200-p20-rps300-obs1-imp0-r1","utc":"2026-11-16T13:51:48.8169892Z","detail":"stamp=261116; impl=kafka; threads=200; workers=20; rep=1"}
+{"phase":"round-complete","key":"dx-kafka-t200-p20-rps300-obs1-imp0-r1","utc":"2026-11-16T14:20:19.2146939Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-kafka-t200-p80-rps300-obs1-imp0-r1","utc":"2026-11-16T14:20:19.2252035Z","detail":"stamp=261116; impl=kafka; threads=200; workers=80; rep=1"}
+{"phase":"round-complete","key":"dx-kafka-t200-p80-rps300-obs1-imp0-r1","utc":"2026-11-16T14:48:53.5234384Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"batch-complete","key":"","utc":"2026-11-16T14:48:53.5295204Z","detail":"all 4 new keys complete"}
+{"phase":"cleanup-complete","key":"","utc":"2026-11-16T14:49:13.3359772Z","detail":"IaC shutdown completed"}

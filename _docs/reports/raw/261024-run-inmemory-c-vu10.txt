@@ -1,0 +1,24 @@
+﻿create -> 200 {
+  "id" : 1,
+  "createdAt" : 1792768775270,
+  "createdBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    "email" : "ngrinder-admin@naver.com"
+  },
+  "lastModifiedAt" : 1792768775270,
+  "lastModifiedBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    
+test id=1
+[   22s] status=TESTING
+[   44s] status=TESTING
+[   66s] status=TESTING
+[   88s] status=TESTING
+[  110s] status=TESTING
+[  132s] status=FINISHED
+요약 -> C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261024-ngrinder-inmemory-c-vu10.json
+최종 status=FINISHED · The test is successfully finished.

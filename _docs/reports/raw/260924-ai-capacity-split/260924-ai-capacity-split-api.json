@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "label": "split-api",
+    "target": "api",
+    "seconds": 30,
+    "procs": 2,
+    "started_at": "2026-09-24T05:14:26+00:00",
+    "config": [
+      "recommendation_embedding_config_info{backend=\"stub\",max_concurrency=\"2\"} 1.0",
+      "recommendation_llm_config_info{provider=\"stub\",stub_latency_ms=\"1100\"} 1.0"
+    ]
+  },
+  "levels": [
+    {
+      "target": "api",
+      "concurrency": 10,
+      "window_s": 25.0,
+      "completed": 220,
+      "tps": 8.8,
+      "labels": {
+        "ANSWERED": 220
+      },
+      "client_mean_ms": 1119.9,
+      "p50_ms": 1118.3,
+      "p95_ms": 1130.0,
+      "p99_ms": 1137.1,
+      "ai_handled": 220,
+      "ai_handler_mean_ms": 1108.5,
+      "outside_handler_ms": 11.4,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.02,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 20,
+      "window_s": 25.0,
+      "completed": 440,
+      "tps": 17.6,
+      "labels": {
+        "ANSWERED": 440
+      },
+      "client_mean_ms": 1121.4,
+      "p50_ms": 1120.1,
+      "p95_ms": 1136.8,
+      "p99_ms": 1143.1,
+      "ai_handled": 440,
+      "ai_handler_mean_ms": 1110.8,
+      "outside_handler_ms": 10.5,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.03,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 40,
+      "window_s": 25.0,
+      "completed": 880,
+      "tps": 35.2,
+      "labels": {
+        "ANSWERED": 880
+      },
+      "client_mean_ms": 1122.5,
+      "p50_ms": 1117.2,
+      "p95_ms": 1152.4,
+      "p99_ms": 1181.5,
+      "ai_handled": 880,
+      "ai_handler_mean_ms": 1114.0,
+      "outside_handler_ms": 8.5,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.05,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 80,
+      "window_s": 25.0,
+      "completed": 1771,
+      "tps": 70.8,
+      "labels": {
+        "ANSWERED": 1771
+      },
+      "client_mean_ms": 1118.5,
+      "p50_ms": 1114.4,
+      "p95_ms": 1140.9,
+      "p99_ms": 1173.4,
+      "ai_handled": 1771,
+      "ai_handler_mean_ms": 1112.2,
+      "outside_handler_ms": 6.3,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.09,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 160,
+      "window_s": 25.0,
+      "completed": 3518,
+      "tps": 140.7,
+      "labels": {
+        "ANSWERED": 3518
+      },
+      "client_mean_ms": 1140.7,
+      "p50_ms": 1123.4,
+      "p95_ms": 1239.8,
+      "p99_ms": 1325.0,
+      "ai_handled": 3518,
+      "ai_handler_mean_ms": 1129.0,
+      "outside_handler_ms": 11.7,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.18,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 240,
+      "window_s": 25.0,
+      "completed": 4147,
+      "tps": 165.9,
+      "labels": {
+        "ANSWERED": 4147
+      },
+      "client_mean_ms": 1446.2,
+      "p50_ms": 1379.7,
+      "p95_ms": 1692.7,
+      "p99_ms": 4159.7,
+      "ai_handled": 4143,
+      "ai_handler_mean_ms": 1156.2,
+      "outside_handler_ms": 289.9,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.37,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 320,
+      "window_s": 25.0,
+      "completed": 4230,
+      "tps": 169.2,
+      "labels": {
+        "ANSWERED": 4230
+      },
+      "client_mean_ms": 1885.2,
+      "p50_ms": 1879.4,
+      "p95_ms": 2149.5,
+      "p99_ms": 2282.0,
+      "ai_handled": 4223,
+      "ai_handler_mean_ms": 1164.3,
+      "outside_handler_ms": 720.9,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.3,
+      "generator_procs": 2
+    }
+  ]
+}

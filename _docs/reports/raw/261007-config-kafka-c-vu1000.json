@@ -1,0 +1,310 @@
+{
+  "before": {
+    "source": "deploy:i-017129fc83ac60077",
+    "capturedAt": "2026-10-07T00:52:02Z",
+    "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+    "applied": {
+      "dispatch": {
+        "ai_request_timeout": "PT4S",
+        "capacity": "",
+        "dlq_capacity": "",
+        "impl": "kafka",
+        "parallelism": "3",
+        "retry": "1",
+        "wait_timeout": "PT5S"
+      },
+      "aiCircuit": {
+        "enabled": "true",
+        "failure_rate_threshold": "50",
+        "minimum_number_of_calls": "5",
+        "permitted_calls_in_half_open": "3",
+        "sliding_window_size": "10",
+        "wait_duration_in_open_state": "PT10S"
+      },
+      "cache": {
+        "lookup_enabled": "false",
+        "lookup_parallelism": "16",
+        "lookup_timeout": "PT0.3S",
+        "ttl": "PT24H"
+      },
+      "llm": {
+        "provider": "stub",
+        "stub_latency_ms": "1100"
+      },
+      "embedding": {
+        "backend": "stub",
+        "max_concurrency": "2"
+      },
+      "retrieval": {
+        "max_distance": "2.0"
+      },
+      "cacheWrite": {
+        "enabled": "false"
+      },
+      "tomcatThreadsConfigMax": 200.0,
+      "tomcatConnectionsConfigMax": 8192.0
+    },
+    "queue": {
+      "depth": {
+        "impl=kafka": 0.0
+      },
+      "waitSeconds": {
+        "impl=kafka": 0.162723402
+      },
+      "waitCount": {
+        "impl=kafka": 3.0
+      },
+      "processSeconds": {
+        "impl=kafka": 3.453590832
+      },
+      "processCount": {
+        "impl=kafka": 3.0
+      },
+      "dispatch": {
+        "impl=kafka,outcome=accepted": 3.0,
+        "impl=kafka,outcome=rejected": 0.0
+      },
+      "retry": {
+        "impl=kafka": 0.0
+      },
+      "dlq": {
+        "impl=kafka": 0.0
+      }
+    },
+    "waiting": {
+      "pending": 0.0,
+      "waitTimeout": {
+        "(라벨 없음)": 0.0
+      },
+      "resultOrphaned": {
+        "(라벨 없음)": 0.0
+      }
+    },
+    "degraded": null,
+    "threads": {
+      "tomcatBusy": 1.0,
+      "tomcatCurrent": 10.0,
+      "tomcatConnections": 3.0,
+      "hikariActive": 0.0,
+      "hikariIdle": 10.0,
+      "hikariPending": 0.0,
+      "hikariMax": 10.0
+    },
+    "aiCircuit": {
+      "state": 0.0,
+      "transitions": {
+        "to=closed": 0.0,
+        "to=half_open": 0.0,
+        "to=open": 0.0
+      },
+      "calls": {
+        "outcome=failure": 0.0,
+        "outcome=short_circuited": 0.0,
+        "outcome=success": 3.0
+      }
+    },
+    "aiServer": {
+      "outcome": {
+        "outcome=ANSWERED": 4.0
+      },
+      "degraded": null,
+      "llmCall": {
+        "outcome=success,provider=stub": 4.0
+      },
+      "cacheLookup": null
+    },
+    "roundKey": {
+      "impl": "kafka",
+      "arm": "c",
+      "vusers": 1000,
+      "parallelism": null
+    },
+    "kafka": {
+      "status": "captured",
+      "file": "261007-kafka-kafka-c-vu1000-before.json",
+      "consumer": {
+        "maxPollRecords": 37,
+        "maxPollIntervalMs": 300000,
+        "sessionTimeoutMs": 45000,
+        "heartbeatIntervalMs": 3000,
+        "origin": "computed",
+        "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+        "inputs": {
+          "aiRequestTimeout": "PT4S",
+          "retry": "1"
+        }
+      },
+      "guardRequests": {
+        "url": "http://15.165.40.64/api/v1/recommendations",
+        "sent": 3,
+        "outcomes": {
+          "ANSWERED": 3
+        },
+        "processCountBeforeGuard": 0.0,
+        "processCountAfterGuard": 3.0
+      },
+      "settle": {
+        "attempts": 1,
+        "waitedSeconds": 30.9,
+        "lagDrained": null
+      }
+    }
+  },
+  "after": {
+    "source": "deploy:i-017129fc83ac60077",
+    "capturedAt": "2026-10-07T01:15:17Z",
+    "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+    "applied": {
+      "dispatch": {
+        "ai_request_timeout": "PT4S",
+        "capacity": "",
+        "dlq_capacity": "",
+        "impl": "kafka",
+        "parallelism": "3",
+        "retry": "1",
+        "wait_timeout": "PT5S"
+      },
+      "aiCircuit": {
+        "enabled": "true",
+        "failure_rate_threshold": "50",
+        "minimum_number_of_calls": "5",
+        "permitted_calls_in_half_open": "3",
+        "sliding_window_size": "10",
+        "wait_duration_in_open_state": "PT10S"
+      },
+      "cache": {
+        "lookup_enabled": "false",
+        "lookup_parallelism": "16",
+        "lookup_timeout": "PT0.3S",
+        "ttl": "PT24H"
+      },
+      "llm": {
+        "provider": "stub",
+        "stub_latency_ms": "1100"
+      },
+      "embedding": {
+        "backend": "stub",
+        "max_concurrency": "2"
+      },
+      "retrieval": {
+        "max_distance": "2.0"
+      },
+      "cacheWrite": {
+        "enabled": "false"
+      },
+      "tomcatThreadsConfigMax": 200.0,
+      "tomcatConnectionsConfigMax": 8192.0
+    },
+    "queue": {
+      "depth": {
+        "impl=kafka": 0.0
+      },
+      "waitSeconds": {
+        "impl=kafka": 463955.830571343
+      },
+      "waitCount": {
+        "impl=kafka": 84020.0
+      },
+      "processSeconds": {
+        "impl=kafka": 2556.660538464
+      },
+      "processCount": {
+        "impl=kafka": 2476.0
+      },
+      "dispatch": {
+        "impl=kafka,outcome=accepted": 84020.0,
+        "impl=kafka,outcome=rejected": 0.0
+      },
+      "retry": {
+        "impl=kafka": 0.0
+      },
+      "dlq": {
+        "impl=kafka": 0.0
+      }
+    },
+    "waiting": {
+      "pending": 0.0,
+      "waitTimeout": {
+        "(라벨 없음)": 83962.0
+      },
+      "resultOrphaned": {
+        "(라벨 없음)": 2238.0
+      }
+    },
+    "degraded": {
+      "reason=WAIT_TIMEOUT": 83962.0
+    },
+    "threads": {
+      "tomcatBusy": 1.0,
+      "tomcatCurrent": 10.0,
+      "tomcatConnections": 2.0,
+      "hikariActive": 0.0,
+      "hikariIdle": 10.0,
+      "hikariPending": 0.0,
+      "hikariMax": 10.0
+    },
+    "aiCircuit": {
+      "state": 0.0,
+      "transitions": {
+        "to=closed": 0.0,
+        "to=half_open": 0.0,
+        "to=open": 0.0
+      },
+      "calls": {
+        "outcome=failure": 0.0,
+        "outcome=short_circuited": 0.0,
+        "outcome=success": 2476.0
+      }
+    },
+    "aiServer": {
+      "outcome": {
+        "outcome=ANSWERED": 2297.0
+      },
+      "degraded": null,
+      "llmCall": {
+        "outcome=success,provider=stub": 2297.0
+      },
+      "cacheLookup": null
+    },
+    "roundKey": {
+      "impl": "kafka",
+      "arm": "c",
+      "vusers": 1000,
+      "parallelism": null
+    },
+    "kafka": {
+      "status": "captured",
+      "file": "261007-kafka-kafka-c-vu1000-after.json",
+      "consumer": {
+        "maxPollRecords": 37,
+        "maxPollIntervalMs": 300000,
+        "sessionTimeoutMs": 45000,
+        "heartbeatIntervalMs": 3000,
+        "origin": "computed",
+        "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+        "inputs": {
+          "aiRequestTimeout": "PT4S",
+          "retry": "1"
+        }
+      },
+      "guardRequests": null,
+      "settle": {
+        "attempts": 1,
+        "waitedSeconds": 31.0,
+        "lagDrained": true
+      }
+    },
+    "saturation": {
+      "edge": {
+        "peakCpuPercent": 44.73,
+        "thresholdPercent": 80.0,
+        "saturated": false
+      },
+      "broker": {
+        "peakCpuPercent": 39.9,
+        "thresholdPercent": 80.0,
+        "saturated": false
+      }
+    }
+  }
+}

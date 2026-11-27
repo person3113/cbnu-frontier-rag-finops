@@ -1,0 +1,109 @@
+{
+  "issue": 460,
+  "recordedAtUTC": "2026-11-07T09:25:12.3970804Z",
+  "stopCommand": "scripts/ops/stop-stack.ps1 -OnDemand",
+  "initialPrecheckLaunchUTC": "2026-11-07T04:19:00Z",
+  "initialPrecheckStoppedUTC": "2026-11-07T04:31:00Z",
+  "mainBatchLaunchUTC": "2026-11-07T04:35:44Z",
+  "cleanupVerifiedAtUTC": "2026-11-07T09:25:12.3970804Z",
+  "mainBatchWallMinutes": 289.47,
+  "totalIssueWallHours": 5.0244,
+  "stackHoursAccounting": {
+    "issue416ActualStackWallHours": 2.311,
+    "issue416EdgePlusObsInstanceHoursUpperBound": 4.6219,
+    "issue459Batch1WallHours": 4.02,
+    "issue459Batch2WallHours": 1.6907,
+    "issue460WallHours": 5.0244,
+    "cumulativeActualStackWallHours": 13.0461,
+    "cumulativeConservativeUpperBoundHours": 15.357,
+    "globalStackHoursCap": 16.0
+  },
+  "instancesBeforeStop": [
+    {
+      "Id": "i-044dbc6ea895fd5c2",
+      "State": "running",
+      "Type": "c7i-flex.large",
+      "AZ": "ap-northeast-2b",
+      "Launch": "2026-11-07T04:40:45+00:00",
+      "Name": "cbnu-frontier-rag-finops-loadgen-controller"
+    },
+    {
+      "Id": "i-0e861759d26dc57b8",
+      "State": "running",
+      "Type": "t4g.small",
+      "AZ": "ap-northeast-2b",
+      "Launch": "2026-11-07T04:38:28+00:00",
+      "Name": "cbnu-frontier-rag-finops-obs"
+    },
+    {
+      "Id": "i-0bd8dc33503020d10",
+      "State": "running",
+      "Type": "c7i-flex.large",
+      "AZ": "ap-northeast-2b",
+      "Launch": "2026-11-07T04:40:45+00:00",
+      "Name": "cbnu-frontier-rag-finops-loadgen-agent"
+    },
+    {
+      "Id": "i-090036e8f26d1ea0e",
+      "State": "running",
+      "Type": "t4g.small",
+      "AZ": "ap-northeast-2b",
+      "Launch": "2026-11-07T04:35:44+00:00",
+      "Name": "cbnu-frontier-rag-finops-edge"
+    },
+    {
+      "Id": "i-09c7e993a704750ba",
+      "State": "running",
+      "Type": "m7i-flex.large",
+      "AZ": "ap-northeast-2b",
+      "Launch": "2026-11-07T08:49:34+00:00",
+      "Name": "cbnu-frontier-rag-finops-app"
+    },
+    {
+      "Id": "i-0e775866d34762214",
+      "State": "running",
+      "Type": "c7i-flex.large",
+      "AZ": "ap-northeast-2b",
+      "Launch": "2026-11-07T08:49:04+00:00",
+      "Name": "cbnu-frontier-rag-finops-broker"
+    },
+    {
+      "Id": "i-0efa8f9068bca77e6",
+      "State": "running",
+      "Type": "c7i-flex.large",
+      "AZ": "ap-northeast-2b",
+      "Launch": "2026-11-07T08:49:34+00:00",
+      "Name": "cbnu-frontier-rag-finops-ai"
+    }
+  ],
+  "instancesAfterStop": [
+    {
+      "Id": "i-02a8177034c179304",
+      "State": "stopped",
+      "Type": "t3.small",
+      "AZ": "ap-northeast-2a",
+      "Launch": "2026-10-27T03:28:41+00:00",
+      "Name": "aws-cloud-main"
+    },
+    {
+      "Id": "i-0d34281eea3f9b9cd",
+      "State": "stopped",
+      "Type": "t3.small",
+      "AZ": "ap-northeast-2a",
+      "Launch": "2026-10-23T14:03:53+00:00",
+      "Name": "aws-cloud-work"
+    },
+    {
+      "Id": "i-09bf2afe744c9eaed",
+      "State": "stopped",
+      "Type": "t3.small",
+      "AZ": "ap-northeast-2a",
+      "Launch": "2026-10-23T14:03:53+00:00",
+      "Name": null
+    }
+  ],
+  "runningMeasurementInstancesAfterStop": [],
+  "temporaryInfrastructureSourceRestored": true,
+  "actualSubnetsAZ": "ap-northeast-2b",
+  "sourceDefaultAZ": "ap-northeast-2d"
+}

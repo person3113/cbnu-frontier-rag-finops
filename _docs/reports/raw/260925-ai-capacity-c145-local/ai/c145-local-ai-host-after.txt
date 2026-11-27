@@ -1,0 +1,9 @@
+phase=after
+role=ai
+capturedAt=2026-09-25T02:57:29Z
+instanceType=c7i-flex.large
+nproc=2
+loadAverage=0.89 1.37 1.21
+aiImage=cbnu-frontier-ai:latest
+container=compose-ai-1 cbnu-frontier-ai:latest
+container=compose-chroma-1 chromadb/chroma:1.5.9

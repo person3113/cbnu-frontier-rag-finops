@@ -1,0 +1,45 @@
+{
+    "sourceCommit": "e163c2d",
+    "manifest": "_docs/reports/raw/261113-zero-manifest-m9-mgmt8081.json",
+    "manifestSha256": "0c8c3ffcbf1098ac524ef0757dd837676742a0f53bf763e66ac5a7739edcf659",
+    "mainRoundKeys": [
+        "dx-inmemory-t200-p20-rps300-obs1-imp0-r1",
+        "dx-inmemory-t200-p80-rps300-obs1-imp0-r1",
+        "dx-kafka-t200-p20-rps300-obs1-imp0-r1",
+        "dx-kafka-t200-p80-rps300-obs1-imp0-r1"
+    ],
+    "reusedFrom474": [
+        "dx-inmemory-t200-p40-rps300-obs1-imp0-r1",
+        "dx-kafka-t200-p40-rps300-obs1-imp0-r1"
+    ],
+    "cost": {
+        "additionalKrw": 3500,
+        "contingency": 1.2,
+        "ancillaryUsd": 0.03,
+        "preparationKrw": 0,
+        "estimatedAdditionalKrw": 3283,
+        "projectedMonthKrw": 43482,
+        "ratesFile": "261113-i474-ondemand-rates.json",
+        "costBeforeFile": "261116-i475-ondemand-cost-before.json",
+        "fx": 1600,
+        "otherReservedKrw": 19500,
+        "observedNovemberGrossUsd": 12.9370640882,
+        "allSevenHostsHourlyUsd": 0.55984315068493151,
+        "monthCeilingKrw": 50000,
+        "maxEbsGb": 100
+    },
+    "userApproval": "2026-11-16 user requested #475 implementation; 4 new rounds (p20, p80 x inmemory, kafka), 3 hours stack wall-clock cap, within 50000 KRW monthly ceiling (ADR-047)",
+    "limits": {
+        "automaticRetries": 0,
+        "previousActiveSeconds": 0.0,
+        "stackHours": 3,
+        "roundDeadlineMinutes": 42,
+        "maxRequests": 1044004,
+        "attempts": 4,
+        "newMainRounds": 4
+    },
+    "purchase": "OnDemand",
+    "specVersion": "v0.31-isolated-management-observation",
+    "createdAt": "2026-11-16T12:55:00Z",
+    "issue": 475
+}

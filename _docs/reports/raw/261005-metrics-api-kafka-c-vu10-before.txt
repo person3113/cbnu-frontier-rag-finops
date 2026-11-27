@@ -1,0 +1,464 @@
+# HELP application_ready_time_seconds Time taken for the application to be ready to service requests
+# TYPE application_ready_time_seconds gauge
+application_ready_time_seconds{main_application_class="kr.ac.cbnu.frontier.FrontierApiApplication"} 10.837
+# HELP application_started_time_seconds Time taken to start the application
+# TYPE application_started_time_seconds gauge
+application_started_time_seconds{main_application_class="kr.ac.cbnu.frontier.FrontierApiApplication"} 10.821
+# HELP disk_free_bytes Usable space for path
+# TYPE disk_free_bytes gauge
+disk_free_bytes{path="/app/."} 1.845434368E10
+# HELP disk_total_bytes Total space for path
+# TYPE disk_total_bytes gauge
+disk_total_bytes{path="/app/."} 2.3542607872E10
+# HELP hikaricp_connections Total connections
+# TYPE hikaricp_connections gauge
+hikaricp_connections{pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_acquire_seconds Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds summary
+hikaricp_connections_acquire_seconds_count{pool="HikariPool-1"} 60
+hikaricp_connections_acquire_seconds_sum{pool="HikariPool-1"} 0.045831184
+# HELP hikaricp_connections_acquire_seconds_max Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds_max gauge
+hikaricp_connections_acquire_seconds_max{pool="HikariPool-1"} 0.002115461
+# HELP hikaricp_connections_active Active connections
+# TYPE hikaricp_connections_active gauge
+hikaricp_connections_active{pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_creation_seconds Connection creation time
+# TYPE hikaricp_connections_creation_seconds summary
+hikaricp_connections_creation_seconds_count{pool="HikariPool-1"} 0
+hikaricp_connections_creation_seconds_sum{pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_creation_seconds_max Connection creation time
+# TYPE hikaricp_connections_creation_seconds_max gauge
+hikaricp_connections_creation_seconds_max{pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_idle Idle connections
+# TYPE hikaricp_connections_idle gauge
+hikaricp_connections_idle{pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_max Max connections
+# TYPE hikaricp_connections_max gauge
+hikaricp_connections_max{pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_min Min connections
+# TYPE hikaricp_connections_min gauge
+hikaricp_connections_min{pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_pending Pending threads
+# TYPE hikaricp_connections_pending gauge
+hikaricp_connections_pending{pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_timeout_total Connection timeout total count
+# TYPE hikaricp_connections_timeout_total counter
+hikaricp_connections_timeout_total{pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_usage_seconds Connection usage time
+# TYPE hikaricp_connections_usage_seconds summary
+hikaricp_connections_usage_seconds_count{pool="HikariPool-1"} 60
+hikaricp_connections_usage_seconds_sum{pool="HikariPool-1"} 0.011
+# HELP hikaricp_connections_usage_seconds_max Connection usage time
+# TYPE hikaricp_connections_usage_seconds_max gauge
+hikaricp_connections_usage_seconds_max{pool="HikariPool-1"} 0.0
+# HELP http_client_requests_active_seconds  
+# TYPE http_client_requests_active_seconds summary
+http_client_requests_active_seconds_count{client_name="10.20.10.40",exception="none",method="POST",outcome="UNKNOWN",status="CLIENT_ERROR",uri="/internal/recommend"} 0
+http_client_requests_active_seconds_sum{client_name="10.20.10.40",exception="none",method="POST",outcome="UNKNOWN",status="CLIENT_ERROR",uri="/internal/recommend"} 0.0
+# HELP http_client_requests_active_seconds_max  
+# TYPE http_client_requests_active_seconds_max gauge
+http_client_requests_active_seconds_max{client_name="10.20.10.40",exception="none",method="POST",outcome="UNKNOWN",status="CLIENT_ERROR",uri="/internal/recommend"} 0.0
+# HELP http_client_requests_seconds  
+# TYPE http_client_requests_seconds summary
+http_client_requests_seconds_count{client_name="10.20.10.40",error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/internal/recommend"} 3
+http_client_requests_seconds_sum{client_name="10.20.10.40",error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/internal/recommend"} 3.432042158
+# HELP http_client_requests_seconds_max  
+# TYPE http_client_requests_seconds_max gauge
+http_client_requests_seconds_max{client_name="10.20.10.40",error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/internal/recommend"} 1.209313709
+# HELP http_server_requests_active_seconds  
+# TYPE http_server_requests_active_seconds summary
+http_server_requests_active_seconds_count{exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 1
+http_server_requests_active_seconds_sum{exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.003809376
+http_server_requests_active_seconds_count{exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0
+http_server_requests_active_seconds_sum{exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.0
+# HELP http_server_requests_active_seconds_max  
+# TYPE http_server_requests_active_seconds_max gauge
+http_server_requests_active_seconds_max{exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.003823807
+http_server_requests_active_seconds_max{exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.0
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds summary
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/**"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/**"} 0.070110696
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 30
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 0.274556206
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 0.113294212
+http_server_requests_seconds_count{error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/api/v1/recommendations"} 3
+http_server_requests_seconds_sum{error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/api/v1/recommendations"} 3.950238515
+# HELP http_server_requests_seconds_max  
+# TYPE http_server_requests_seconds_max gauge
+http_server_requests_seconds_max{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/**"} 0.070110696
+http_server_requests_seconds_max{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 0.017618671
+http_server_requests_seconds_max{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 0.113294212
+http_server_requests_seconds_max{error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/api/v1/recommendations"} 1.67790889
+# HELP jdbc_connections_active Current number of active connections that have been allocated from the data source.
+# TYPE jdbc_connections_active gauge
+jdbc_connections_active{name="dataSource"} 0.0
+# HELP jdbc_connections_idle Number of established but idle connections.
+# TYPE jdbc_connections_idle gauge
+jdbc_connections_idle{name="dataSource"} 10.0
+# HELP jdbc_connections_max Maximum number of active connections that can be allocated at the same time.
+# TYPE jdbc_connections_max gauge
+jdbc_connections_max{name="dataSource"} 10.0
+# HELP jdbc_connections_min Minimum number of idle connections in the pool.
+# TYPE jdbc_connections_min gauge
+jdbc_connections_min{name="dataSource"} 10.0
+# HELP jvm_info JVM version info
+# TYPE jvm_info gauge
+jvm_info{runtime="OpenJDK Runtime Environment",vendor="Eclipse Adoptium",version="25.0.4.1+1-LTS"} 1
+# HELP jvm_buffer_count_buffers An estimate of the number of buffers in the pool
+# TYPE jvm_buffer_count_buffers gauge
+jvm_buffer_count_buffers{id="direct"} 1.0
+jvm_buffer_count_buffers{id="mapped"} 0.0
+jvm_buffer_count_buffers{id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_buffer_memory_used_bytes An estimate of the memory that the Java virtual machine is using for this buffer pool
+# TYPE jvm_buffer_memory_used_bytes gauge
+jvm_buffer_memory_used_bytes{id="direct"} 10240.0
+jvm_buffer_memory_used_bytes{id="mapped"} 0.0
+jvm_buffer_memory_used_bytes{id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_buffer_total_capacity_bytes An estimate of the total capacity of the buffers in this pool
+# TYPE jvm_buffer_total_capacity_bytes gauge
+jvm_buffer_total_capacity_bytes{id="direct"} 10240.0
+jvm_buffer_total_capacity_bytes{id="mapped"} 0.0
+jvm_buffer_total_capacity_bytes{id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_classes_loaded_classes The number of classes that are currently loaded in the Java virtual machine
+# TYPE jvm_classes_loaded_classes gauge
+jvm_classes_loaded_classes 23841.0
+# HELP jvm_classes_loaded_count_classes_total The number of classes loaded in the Java virtual machine
+# TYPE jvm_classes_loaded_count_classes_total counter
+jvm_classes_loaded_count_classes_total 23841.0
+# HELP jvm_classes_unloaded_classes_total The number of classes unloaded in the Java virtual machine
+# TYPE jvm_classes_unloaded_classes_total counter
+jvm_classes_unloaded_classes_total 0.0
+# HELP jvm_compilation_time_ms_total The approximate accumulated elapsed time spent in compilation
+# TYPE jvm_compilation_time_ms_total counter
+jvm_compilation_time_ms_total{compiler="HotSpot 64-Bit Tiered Compilers"} 18501.0
+# HELP jvm_gc_live_data_size_bytes Size of long-lived heap memory pool after reclamation
+# TYPE jvm_gc_live_data_size_bytes gauge
+jvm_gc_live_data_size_bytes 0.0
+# HELP jvm_gc_max_data_size_bytes Max size of long-lived heap memory pool
+# TYPE jvm_gc_max_data_size_bytes gauge
+jvm_gc_max_data_size_bytes 1.610612736E9
+# HELP jvm_gc_memory_allocated_bytes_total Incremented for an increase in the size of the (young) heap memory pool after one GC to before the next
+# TYPE jvm_gc_memory_allocated_bytes_total counter
+jvm_gc_memory_allocated_bytes_total 4.05798912E8
+# HELP jvm_gc_memory_promoted_bytes_total Count of positive increases in the size of the old generation memory pool before GC to after GC
+# TYPE jvm_gc_memory_promoted_bytes_total counter
+jvm_gc_memory_promoted_bytes_total 2748312.0
+# HELP jvm_gc_overhead An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter, in the range [0..1]
+# TYPE jvm_gc_overhead gauge
+jvm_gc_overhead 2.866666666666667E-4
+# HELP jvm_gc_pause_seconds Time spent in GC pause
+# TYPE jvm_gc_pause_seconds summary
+jvm_gc_pause_seconds_count{action="end of minor GC",cause="G1 Evacuation Pause",gc="G1 Young Generation"} 5
+jvm_gc_pause_seconds_sum{action="end of minor GC",cause="G1 Evacuation Pause",gc="G1 Young Generation"} 0.086
+# HELP jvm_gc_pause_seconds_max Time spent in GC pause
+# TYPE jvm_gc_pause_seconds_max gauge
+jvm_gc_pause_seconds_max{action="end of minor GC",cause="G1 Evacuation Pause",gc="G1 Young Generation"} 0.019
+# HELP jvm_memory_committed_bytes The amount of memory in bytes that is committed for the Java virtual machine to use
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{area="heap",id="G1 Eden Space"} 8.1788928E7
+jvm_memory_committed_bytes{area="heap",id="G1 Old Gen"} 5.8720256E7
+jvm_memory_committed_bytes{area="heap",id="G1 Survivor Space"} 6291456.0
+jvm_memory_committed_bytes{area="nonheap",id="CodeHeap 'non-nmethods'"} 2555904.0
+jvm_memory_committed_bytes{area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 4587520.0
+jvm_memory_committed_bytes{area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.3369344E7
+jvm_memory_committed_bytes{area="nonheap",id="Compressed Class Space"} 1.6908288E7
+jvm_memory_committed_bytes{area="nonheap",id="Metaspace"} 1.1993088E8
+# HELP jvm_memory_max_bytes The maximum amount of memory in bytes that can be used for memory management
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{area="heap",id="G1 Eden Space"} -1.0
+jvm_memory_max_bytes{area="heap",id="G1 Old Gen"} 1.610612736E9
+jvm_memory_max_bytes{area="heap",id="G1 Survivor Space"} -1.0
+jvm_memory_max_bytes{area="nonheap",id="CodeHeap 'non-nmethods'"} 5828608.0
+jvm_memory_max_bytes{area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 1.22916864E8
+jvm_memory_max_bytes{area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.22916864E8
+jvm_memory_max_bytes{area="nonheap",id="Compressed Class Space"} 1.073741824E9
+jvm_memory_max_bytes{area="nonheap",id="Metaspace"} -1.0
+# HELP jvm_memory_usage_after_gc The percentage of long-lived heap pool used after the last GC event, in the range [0..1]
+# TYPE jvm_memory_usage_after_gc gauge
+jvm_memory_usage_after_gc{area="heap",pool="long-lived"} 0.025813132524490356
+# HELP jvm_memory_used_bytes The amount of used memory
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{area="heap",id="G1 Eden Space"} 7.1303168E7
+jvm_memory_used_bytes{area="heap",id="G1 Old Gen"} 4.157496E7
+jvm_memory_used_bytes{area="heap",id="G1 Survivor Space"} 6291456.0
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'non-nmethods'"} 2306176.0
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 4570752.0
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.3331456E7
+jvm_memory_used_bytes{area="nonheap",id="Compressed Class Space"} 1.6507608E7
+jvm_memory_used_bytes{area="nonheap",id="Metaspace"} 1.18973336E8
+# HELP jvm_threads_daemon_threads The current number of live daemon threads
+# TYPE jvm_threads_daemon_threads gauge
+jvm_threads_daemon_threads 37.0
+# HELP jvm_threads_live_threads The current number of live threads including both daemon and non-daemon threads
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads 53.0
+# HELP jvm_threads_peak_threads The peak live thread count since the Java virtual machine started or peak was reset
+# TYPE jvm_threads_peak_threads gauge
+jvm_threads_peak_threads 54.0
+# HELP jvm_threads_started_threads_total The total number of application threads started in the JVM
+# TYPE jvm_threads_started_threads_total counter
+jvm_threads_started_threads_total 62.0
+# HELP jvm_threads_states_threads The current number of threads
+# TYPE jvm_threads_states_threads gauge
+jvm_threads_states_threads{state="blocked"} 0.0
+jvm_threads_states_threads{state="new"} 0.0
+jvm_threads_states_threads{state="runnable"} 16.0
+jvm_threads_states_threads{state="terminated"} 0.0
+jvm_threads_states_threads{state="timed-waiting"} 21.0
+jvm_threads_states_threads{state="waiting"} 16.0
+# HELP logback_events_total Number of log events that were enabled by the effective log level
+# TYPE logback_events_total counter
+logback_events_total{level="debug"} 0.0
+logback_events_total{level="error"} 0.0
+logback_events_total{level="info"} 60.0
+logback_events_total{level="trace"} 0.0
+logback_events_total{level="warn"} 0.0
+# HELP process_cpu_time_ns_total The "cpu time" used by the Java Virtual Machine process
+# TYPE process_cpu_time_ns_total counter
+process_cpu_time_ns_total 3.019E10
+# HELP process_cpu_usage The "recent cpu usage" for the Java Virtual Machine process
+# TYPE process_cpu_usage gauge
+process_cpu_usage 0.012538592401234958
+# HELP process_files_max_files The maximum file descriptor count
+# TYPE process_files_max_files gauge
+process_files_max_files 65536.0
+# HELP process_files_open_files The open file descriptor count
+# TYPE process_files_open_files gauge
+process_files_open_files 62.0
+# HELP process_start_time_seconds Start time of the process since unix epoch.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.791169607215E9
+# HELP process_uptime_seconds The uptime of the Java virtual machine
+# TYPE process_uptime_seconds gauge
+process_uptime_seconds 318.307
+# HELP recommendation_ai_call_total 서킷이 본 AI 호출 수. recommendation.degraded 를 대신하지 않는다
+# TYPE recommendation_ai_call_total counter
+recommendation_ai_call_total{outcome="failure"} 0.0
+recommendation_ai_call_total{outcome="short_circuited"} 0.0
+recommendation_ai_call_total{outcome="success"} 3.0
+# HELP recommendation_ai_circuit_config_info 기동에 적용된 AI 호출 서킷 설정. 값은 항상 1이고 정보는 라벨에 있다
+# TYPE recommendation_ai_circuit_config_info gauge
+recommendation_ai_circuit_config_info{enabled="true",failure_rate_threshold="50",minimum_number_of_calls="5",permitted_calls_in_half_open="3",sliding_window_size="10",wait_duration_in_open_state="PT10S"} 1
+# HELP recommendation_ai_circuit_state AI 호출 서킷의 현재 상태. 0 closed · 1 half-open · 2 open
+# TYPE recommendation_ai_circuit_state gauge
+recommendation_ai_circuit_state 0.0
+# HELP recommendation_ai_circuit_transition_total AI 호출 서킷의 상태 전이 수. 측정 구간에 몇 번 열렸나를 이 값으로 센다
+# TYPE recommendation_ai_circuit_transition_total counter
+recommendation_ai_circuit_transition_total{to="closed"} 0.0
+recommendation_ai_circuit_transition_total{to="half_open"} 0.0
+recommendation_ai_circuit_transition_total{to="open"} 0.0
+# HELP recommendation_cache_config_info 기동에 적용된 캐시 설정. 값은 항상 1이고 정보는 라벨에 있다
+# TYPE recommendation_cache_config_info gauge
+recommendation_cache_config_info{lookup_enabled="false",lookup_parallelism="16",lookup_timeout="PT0.3S",ttl="PT24H"} 1
+# HELP recommendation_cache_fallback_total 판정을 못 받아 미스로 흡수하고 큐로 보낸 수. K-1 에러율이 아니다
+# TYPE recommendation_cache_fallback_total counter
+recommendation_cache_fallback_total{reason="body-missing"} 0.0
+recommendation_cache_fallback_total{reason="contract"} 0.0
+recommendation_cache_fallback_total{reason="rejected"} 0.0
+recommendation_cache_fallback_total{reason="server-error"} 0.0
+recommendation_cache_fallback_total{reason="timeout"} 0.0
+recommendation_cache_fallback_total{reason="transport"} 0.0
+# HELP recommendation_cache_lookup_seconds 큐 앞 cache/lookup 조회. l0-hit · l1-hit · miss 를 합치지 않는다
+# TYPE recommendation_cache_lookup_seconds summary
+recommendation_cache_lookup_seconds_count{result="l0-hit"} 0
+recommendation_cache_lookup_seconds_sum{result="l0-hit"} 0.0
+recommendation_cache_lookup_seconds_count{result="l1-hit"} 0
+recommendation_cache_lookup_seconds_sum{result="l1-hit"} 0.0
+recommendation_cache_lookup_seconds_count{result="miss"} 0
+recommendation_cache_lookup_seconds_sum{result="miss"} 0.0
+# HELP recommendation_cache_lookup_seconds_max 큐 앞 cache/lookup 조회. l0-hit · l1-hit · miss 를 합치지 않는다
+# TYPE recommendation_cache_lookup_seconds_max gauge
+recommendation_cache_lookup_seconds_max{result="l0-hit"} 0.0
+recommendation_cache_lookup_seconds_max{result="l1-hit"} 0.0
+recommendation_cache_lookup_seconds_max{result="miss"} 0.0
+# HELP recommendation_cache_path_seconds 캐시 계층이 본 요청 전체 소요. 히트와 미스를 합치지 않는다 (K-3)
+# TYPE recommendation_cache_path_seconds summary
+recommendation_cache_path_seconds_count{result="hit"} 0
+recommendation_cache_path_seconds_sum{result="hit"} 0.0
+recommendation_cache_path_seconds_count{result="miss"} 0
+recommendation_cache_path_seconds_sum{result="miss"} 0.0
+# HELP recommendation_cache_path_seconds_max 캐시 계층이 본 요청 전체 소요. 히트와 미스를 합치지 않는다 (K-3)
+# TYPE recommendation_cache_path_seconds_max gauge
+recommendation_cache_path_seconds_max{result="hit"} 0.0
+recommendation_cache_path_seconds_max{result="miss"} 0.0
+# HELP recommendation_cache_queue_skipped_total 히트로 큐 발행이 일어나지 않은 수. 이 계층의 절감분이다
+# TYPE recommendation_cache_queue_skipped_total counter
+recommendation_cache_queue_skipped_total 0.0
+# HELP recommendation_dispatch_total 발행 시도 수. rejected 가 백프레셔가 걸린 횟수다
+# TYPE recommendation_dispatch_total counter
+recommendation_dispatch_total{impl="kafka",outcome="accepted"} 3.0
+recommendation_dispatch_total{impl="kafka",outcome="rejected"} 0.0
+# HELP recommendation_dispatch_config_info 기동에 적용된 큐 설정 (회차 스냅샷의 입력). 값은 항상 1이고 정보는 라벨에 있다
+# TYPE recommendation_dispatch_config_info gauge
+recommendation_dispatch_config_info{ai_request_timeout="PT4S",capacity="",dlq_capacity="",impl="kafka",parallelism="3",retry="1",wait_timeout="PT5S"} 1
+# HELP recommendation_dlq_total 재시도까지 실패해 격리한 작업 수. K-1 에러율이 아니다
+# TYPE recommendation_dlq_total counter
+recommendation_dlq_total{impl="kafka"} 0.0
+# HELP recommendation_pending 결과를 기다리는 요청 수. 부하가 끝나면 0으로 돌아와야 한다
+# TYPE recommendation_pending gauge
+recommendation_pending 0.0
+# HELP recommendation_queue_depth 컨슈머 랙 합. 자체 큐의 큐 원소 수와 같은 자리다
+# TYPE recommendation_queue_depth gauge
+recommendation_queue_depth{impl="kafka"} 0.0
+# HELP recommendation_queue_process_seconds 컨슈머 수신에서 결과 발행까지. queue.wait과 합치지 않는다
+# TYPE recommendation_queue_process_seconds summary
+recommendation_queue_process_seconds_count{impl="kafka"} 3
+recommendation_queue_process_seconds_sum{impl="kafka"} 3.499164207
+# HELP recommendation_queue_process_seconds_max 컨슈머 수신에서 결과 발행까지. queue.wait과 합치지 않는다
+# TYPE recommendation_queue_process_seconds_max gauge
+recommendation_queue_process_seconds_max{impl="kafka"} 1.272681117
+# HELP recommendation_queue_wait_seconds 발행에서 컨슈머 수신까지. enqueuedAt 기준이다
+# TYPE recommendation_queue_wait_seconds summary
+recommendation_queue_wait_seconds_count{impl="kafka"} 3
+recommendation_queue_wait_seconds_sum{impl="kafka"} 0.295896604
+# HELP recommendation_queue_wait_seconds_max 발행에서 컨슈머 수신까지. enqueuedAt 기준이다
+# TYPE recommendation_queue_wait_seconds_max gauge
+recommendation_queue_wait_seconds_max{impl="kafka"} 0.275439787
+# HELP recommendation_result_orphaned_total  
+# TYPE recommendation_result_orphaned_total counter
+recommendation_result_orphaned_total 0.0
+# HELP recommendation_retry_total 재시도 수. 같은 correlationId로 최대 retry회까지다
+# TYPE recommendation_retry_total counter
+recommendation_retry_total{impl="kafka"} 0.0
+# HELP recommendation_wait_timeout_total  
+# TYPE recommendation_wait_timeout_total counter
+recommendation_wait_timeout_total 0.0
+# HELP resilience4j_circuitbreaker_buffered_calls The number of buffered failed calls stored in the ring buffer
+# TYPE resilience4j_circuitbreaker_buffered_calls gauge
+resilience4j_circuitbreaker_buffered_calls{kind="failed",name="ai-recommendation"} 0.0
+resilience4j_circuitbreaker_buffered_calls{kind="successful",name="ai-recommendation"} 3.0
+# HELP resilience4j_circuitbreaker_calls_seconds Total number of calls which failed but the exception was ignored
+# TYPE resilience4j_circuitbreaker_calls_seconds summary
+resilience4j_circuitbreaker_calls_seconds_count{kind="failed",name="ai-recommendation"} 0
+resilience4j_circuitbreaker_calls_seconds_sum{kind="failed",name="ai-recommendation"} 0.0
+resilience4j_circuitbreaker_calls_seconds_count{kind="ignored",name="ai-recommendation"} 0
+resilience4j_circuitbreaker_calls_seconds_sum{kind="ignored",name="ai-recommendation"} 0.0
+resilience4j_circuitbreaker_calls_seconds_count{kind="successful",name="ai-recommendation"} 3
+resilience4j_circuitbreaker_calls_seconds_sum{kind="successful",name="ai-recommendation"} 3.475016453
+# HELP resilience4j_circuitbreaker_calls_seconds_max Total number of calls which failed but the exception was ignored
+# TYPE resilience4j_circuitbreaker_calls_seconds_max gauge
+resilience4j_circuitbreaker_calls_seconds_max{kind="failed",name="ai-recommendation"} 0.0
+resilience4j_circuitbreaker_calls_seconds_max{kind="ignored",name="ai-recommendation"} 0.0
+resilience4j_circuitbreaker_calls_seconds_max{kind="successful",name="ai-recommendation"} 1.25047734
+# HELP resilience4j_circuitbreaker_failure_rate The failure rate of the circuit breaker
+# TYPE resilience4j_circuitbreaker_failure_rate gauge
+resilience4j_circuitbreaker_failure_rate{name="ai-recommendation"} -1.0
+# HELP resilience4j_circuitbreaker_not_permitted_calls_total Total number of not permitted calls
+# TYPE resilience4j_circuitbreaker_not_permitted_calls_total counter
+resilience4j_circuitbreaker_not_permitted_calls_total{kind="not_permitted",name="ai-recommendation"} 0.0
+# HELP resilience4j_circuitbreaker_slow_call_rate The slow call of the circuit breaker
+# TYPE resilience4j_circuitbreaker_slow_call_rate gauge
+resilience4j_circuitbreaker_slow_call_rate{name="ai-recommendation"} -1.0
+# HELP resilience4j_circuitbreaker_slow_calls The number of slow failed calls which were slower than a certain threshold
+# TYPE resilience4j_circuitbreaker_slow_calls gauge
+resilience4j_circuitbreaker_slow_calls{kind="failed",name="ai-recommendation"} 0.0
+resilience4j_circuitbreaker_slow_calls{kind="successful",name="ai-recommendation"} 0.0
+# HELP resilience4j_circuitbreaker_state The states of the circuit breaker
+# TYPE resilience4j_circuitbreaker_state gauge
+resilience4j_circuitbreaker_state{name="ai-recommendation",state="closed"} 1.0
+resilience4j_circuitbreaker_state{name="ai-recommendation",state="disabled"} 0.0
+resilience4j_circuitbreaker_state{name="ai-recommendation",state="forced_open"} 0.0
+resilience4j_circuitbreaker_state{name="ai-recommendation",state="half_open"} 0.0
+resilience4j_circuitbreaker_state{name="ai-recommendation",state="metrics_only"} 0.0
+resilience4j_circuitbreaker_state{name="ai-recommendation",state="open"} 0.0
+# HELP spring_kafka_template_seconds KafkaTemplate Timer
+# TYPE spring_kafka_template_seconds summary
+spring_kafka_template_seconds_count{exception="none",name="recommendationKafkaTemplate",result="success"} 6
+spring_kafka_template_seconds_sum{exception="none",name="recommendationKafkaTemplate",result="success"} 0.204081888
+# HELP spring_kafka_template_seconds_max KafkaTemplate Timer
+# TYPE spring_kafka_template_seconds_max gauge
+spring_kafka_template_seconds_max{exception="none",name="recommendationKafkaTemplate",result="success"} 0.15783113
+# HELP spring_security_http_unsecured_requests_active_seconds  
+# TYPE spring_security_http_unsecured_requests_active_seconds summary
+spring_security_http_unsecured_requests_active_seconds_count 1
+spring_security_http_unsecured_requests_active_seconds_sum 0.006162297
+# HELP spring_security_http_unsecured_requests_active_seconds_max  
+# TYPE spring_security_http_unsecured_requests_active_seconds_max gauge
+spring_security_http_unsecured_requests_active_seconds_max 0.006172451
+# HELP spring_security_http_unsecured_requests_seconds  
+# TYPE spring_security_http_unsecured_requests_seconds summary
+spring_security_http_unsecured_requests_seconds_count{error="none"} 39
+spring_security_http_unsecured_requests_seconds_sum{error="none"} 0.739182591
+# HELP spring_security_http_unsecured_requests_seconds_max  
+# TYPE spring_security_http_unsecured_requests_seconds_max gauge
+spring_security_http_unsecured_requests_seconds_max{error="none"} 0.24888835
+# HELP system_cpu_count The number of processors available to the Java virtual machine
+# TYPE system_cpu_count gauge
+system_cpu_count 2.0
+# HELP system_cpu_usage The "recent cpu usage" of the system the application is running in
+# TYPE system_cpu_usage gauge
+system_cpu_usage 0.31927025932229636
+# HELP system_load_average_1m The sum of the number of runnable entities queued to available processors and the number of runnable entities running on the available processors averaged over a period of time
+# TYPE system_load_average_1m gauge
+system_load_average_1m 1.0791015625
+# HELP tomcat_cache_access_total  
+# TYPE tomcat_cache_access_total counter
+tomcat_cache_access_total 0.0
+# HELP tomcat_cache_hit_total  
+# TYPE tomcat_cache_hit_total counter
+tomcat_cache_hit_total 0.0
+# HELP tomcat_connections_config_max_connections  
+# TYPE tomcat_connections_config_max_connections gauge
+tomcat_connections_config_max_connections{name="http-nio-8080"} 8192.0
+# HELP tomcat_connections_current_connections  
+# TYPE tomcat_connections_current_connections gauge
+tomcat_connections_current_connections{name="http-nio-8080"} 3.0
+# HELP tomcat_connections_keepalive_current_connections  
+# TYPE tomcat_connections_keepalive_current_connections gauge
+tomcat_connections_keepalive_current_connections{name="http-nio-8080"} 2.0
+# HELP tomcat_global_error_total  
+# TYPE tomcat_global_error_total counter
+tomcat_global_error_total{name="http-nio-8080"} 0.0
+# HELP tomcat_global_received_bytes_total  
+# TYPE tomcat_global_received_bytes_total counter
+tomcat_global_received_bytes_total{name="http-nio-8080"} 255.0
+# HELP tomcat_global_request_max_seconds  
+# TYPE tomcat_global_request_max_seconds gauge
+tomcat_global_request_max_seconds{name="http-nio-8080"} 1.679
+# HELP tomcat_global_request_seconds  
+# TYPE tomcat_global_request_seconds summary
+tomcat_global_request_seconds_count{name="http-nio-8080"} 35
+tomcat_global_request_seconds_sum{name="http-nio-8080"} 4.473
+# HELP tomcat_global_sent_bytes_total  
+# TYPE tomcat_global_sent_bytes_total counter
+tomcat_global_sent_bytes_total{name="http-nio-8080"} 58619.0
+# HELP tomcat_servlet_error_total  
+# TYPE tomcat_servlet_error_total counter
+tomcat_servlet_error_total{name="dispatcherServlet"} 0.0
+# HELP tomcat_servlet_request_max_seconds  
+# TYPE tomcat_servlet_request_max_seconds gauge
+tomcat_servlet_request_max_seconds{name="dispatcherServlet"} 0.253
+# HELP tomcat_servlet_request_seconds  
+# TYPE tomcat_servlet_request_seconds summary
+tomcat_servlet_request_seconds_count{name="dispatcherServlet"} 39
+tomcat_servlet_request_seconds_sum{name="dispatcherServlet"} 0.771
+# HELP tomcat_sessions_active_current_sessions  
+# TYPE tomcat_sessions_active_current_sessions gauge
+tomcat_sessions_active_current_sessions 0.0
+# HELP tomcat_sessions_active_max_sessions  
+# TYPE tomcat_sessions_active_max_sessions gauge
+tomcat_sessions_active_max_sessions 0.0
+# HELP tomcat_sessions_alive_max_seconds  
+# TYPE tomcat_sessions_alive_max_seconds gauge
+tomcat_sessions_alive_max_seconds 0.0
+# HELP tomcat_sessions_created_sessions_total  
+# TYPE tomcat_sessions_created_sessions_total counter
+tomcat_sessions_created_sessions_total 0.0
+# HELP tomcat_sessions_expired_sessions_total  
+# TYPE tomcat_sessions_expired_sessions_total counter
+tomcat_sessions_expired_sessions_total 0.0
+# HELP tomcat_sessions_rejected_sessions_total  
+# TYPE tomcat_sessions_rejected_sessions_total counter
+tomcat_sessions_rejected_sessions_total 0.0
+# HELP tomcat_threads_busy_threads  
+# TYPE tomcat_threads_busy_threads gauge
+tomcat_threads_busy_threads{name="http-nio-8080"} 1.0
+# HELP tomcat_threads_config_max_threads  
+# TYPE tomcat_threads_config_max_threads gauge
+tomcat_threads_config_max_threads{name="http-nio-8080"} 200.0
+# HELP tomcat_threads_current_threads  
+# TYPE tomcat_threads_current_threads gauge
+tomcat_threads_current_threads{name="http-nio-8080"} 10.0

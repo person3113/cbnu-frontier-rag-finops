@@ -1,0 +1,37 @@
+{
+    "mainRoundsExecuted":  0,
+    "awsError":  "InsufficientInstanceCapacity",
+    "infrastructureStartupAttempts":  2,
+    "remainingStackSecondsUpper":  35864.1728582,
+    "executionConditionsChanged":  false,
+    "measurementLedgerAttempts":  0,
+    "recordedActiveSecondsIncludingFailedSetupAndCleanup":  135.8271418,
+    "automaticOnDemandFallback":  false,
+    "recordedAt":  "2026-11-13T10:13:57.7016648Z",
+    "instanceType":  "t4g.small",
+    "errorOriginals":  [
+                           "261113-i474-setup-a1.err",
+                           "261113-i474-setup-a2.err"
+                       ],
+    "issue":  474,
+    "availabilityZone":  "ap-northeast-2b",
+    "resume":  "After capacity recovery: refresh current month costs, verify no live stack/batch, keep m8 and AZ2b/Spot, rerun remaining keys. Do not delete ledger or overwrite partial results.",
+    "purchase":  "Spot",
+    "state":  "blocked-by-aws-capacity",
+    "manifestSha256":  "59f607020a1054ea489c6319196d2ae5011dda6e5abc08b4bf2f9b3dc717bd14",
+    "verification":  {
+                         "scriptsFormat":  "passed",
+                         "scriptsRuff":  "passed",
+                         "ledger474":  "zero",
+                         "relatedTestsPassed":  92,
+                         "background16KeyDryRun":  "passed",
+                         "powerShellParse":  "passed"
+                     },
+    "measurementRequests":  0,
+    "unrelatedStoppedInstancesUntouched":  true,
+    "finalRunningPendingInstances":  [
+
+                                     ],
+    "awsSdkAttemptsPerStartup":  5,
+    "role":  "edge"
+}

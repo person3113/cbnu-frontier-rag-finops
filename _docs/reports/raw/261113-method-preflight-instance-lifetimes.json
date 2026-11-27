@@ -1,0 +1,186 @@
+{
+  "capturedAt": "2026-11-12T17:01:03.771623+00:00",
+  "windowStart": "2026-11-12T16:06:06.748312+00:00",
+  "instances": [
+    {
+      "id": "i-05a078dd0880cbba4",
+      "type": "t4g.small",
+      "state": "terminated",
+      "launch": "2026-11-12T16:35:57+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:57:47 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-0767e2e7e025c1994",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:22:46+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:24:53 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-0bf0ff3484a15e3d8",
+      "type": "t4g.small",
+      "state": "terminated",
+      "launch": "2026-11-12T16:17:48+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:25:34 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-02cfdcd5e4e6a5033",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:45:31+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:57:47 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-001f9a31cff3190e8",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:33:29+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:45:10 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-05c6db2810fbde192",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:11:35+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:13:56 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-0290c3f02c46f5664",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:06:46+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:13:56 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-069b8ebc0ca34d333",
+      "type": "m7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:45:31+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:57:47 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-0366a24f35f2f6e33",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:38:14+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:57:47 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-0767c22a6dac075e6",
+      "type": "t4g.small",
+      "state": "terminated",
+      "launch": "2026-11-12T16:33:15+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:58:18 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-037591d5b2f157201",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:18:02+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:24:53 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-0105bc2b3bdfa2b7f",
+      "type": "t4g.small",
+      "state": "terminated",
+      "launch": "2026-11-12T16:09:17+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:13:56 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-0c9d84bbaf6f5f5db",
+      "type": "m7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:33:29+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:45:10 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-053652626998636c3",
+      "type": "t4g.small",
+      "state": "terminated",
+      "launch": "2026-11-12T16:20:30+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:24:53 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-050ddc3f69846fdb6",
+      "type": "m7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:06:46+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:13:56 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-00c16c37082090f71",
+      "type": "t4g.small",
+      "state": "terminated",
+      "launch": "2026-11-12T16:06:31+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:14:27 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-04f9802de5b0f341f",
+      "type": "m7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:18:02+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:24:53 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-060766609e71edbaa",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:11:35+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:13:56 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-09f850c8c20fab823",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:22:46+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:24:53 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    },
+    {
+      "id": "i-09ff28334fd3b63f2",
+      "type": "c7i-flex.large",
+      "state": "terminated",
+      "launch": "2026-11-12T16:38:14+00:00",
+      "transitionReason": "User initiated (2026-11-12 16:57:47 GMT)",
+      "lifecycle": "spot",
+      "availabilityZone": "ap-northeast-2b"
+    }
+  ]
+}

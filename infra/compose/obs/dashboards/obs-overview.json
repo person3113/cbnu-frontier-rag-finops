@@ -1,0 +1,121 @@
+{
+  "uid": "obs-overview",
+  "title": "진단 회차 개요 (#414)",
+  "description": "ADR-039 진단 회차용. 어느 계층이 언제 포화했나를 한 화면의 시간축으로 겹쳐 본다. 판정 회차(K-1~K-3, K-7)의 증빙이 아니다.",
+  "tags": ["obs", "diagnostic"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Tomcat busy 스레드 vs 상한",
+      "description": "스레드 반납 전/후 비교의 핵심(ADR-011). busy가 상한(config max)에 붙으면 스레드가 천장이다. arm D(가상 스레드)에서는 두 값이 -1로 뜬다 — 지표가 사라진 게 아니라 셀 풀이 없다는 센티넬이다(ARCHITECTURE.md 8절).",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "tomcat_threads_busy_threads{job=\"app\"}", "legendFormat": "busy" },
+        { "refId": "B", "expr": "tomcat_threads_current_threads{job=\"app\"}", "legendFormat": "current" },
+        { "refId": "C", "expr": "tomcat_threads_config_max_threads{job=\"app\"}", "legendFormat": "config max" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "대기 중 요청 수 (recommendation.pending)",
+      "description": "스레드를 반납하고 기다리는 요청 수(대기 레지스트리). 적체와 레지스트리 누수를 본다. 부하가 끝나면 0으로 돌아와야 한다.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "recommendation_pending{job=\"app\"}", "legendFormat": "pending" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "큐 대기 길이 (recommendation.queue.depth)",
+      "description": "구현(impl)별 큐 깊이. blocking 회차에는 큐가 없어 비어 있는 것이 정상이다.",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "recommendation_queue_depth{job=\"app\"}", "legendFormat": "{{impl}}" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "큐 처리·대기 시간 평균 (초)",
+      "description": "Timer가 count·sum·max만 내므로 분위수가 아니라 평균이다(rate(sum)/rate(count), 15초 창). 분위수가 필요해지면 히스토그램을 켜는 일이고, 그건 앱 코드 변경이라 2차 이후다(ADR-039 결정 3).",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(recommendation_queue_process_seconds_sum{job=\"app\"}[15s]) / rate(recommendation_queue_process_seconds_count{job=\"app\"}[15s])",
+          "legendFormat": "process {{impl}}"
+        },
+        {
+          "refId": "B",
+          "expr": "rate(recommendation_queue_wait_seconds_sum{job=\"app\"}[15s]) / rate(recommendation_queue_wait_seconds_count{job=\"app\"}[15s])",
+          "legendFormat": "wait {{impl}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "저하(degraded) 발생률 — 사유별 (건/초)",
+      "description": "QUEUE_SATURATED · WAIT_TIMEOUT · AI_PATH_FAILED. K-1 에러율과 섞지 않는다(ADR-007). 대기 타임아웃 카운터를 같이 그린다.",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "sum by (reason) (rate(recommendation_degraded_total{job=\"app\"}[15s]))", "legendFormat": "{{reason}}" },
+        { "refId": "B", "expr": "rate(recommendation_wait_timeout_total{job=\"app\"}[15s])", "legendFormat": "wait timeout" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "CPU — 앱 · AI 프로세스",
+      "description": "앱은 Micrometer의 process/system CPU 비율(0~1), AI는 프로세스 CPU 초 증가율(코어 수만큼 곱해진 값, 2 vCPU면 최대 2). 호스트 CPU 시계열(node_exporter)은 A/B 실측 전이라 넣지 않았다(ADR-039). 호스트 값은 CloudWatch를 쓴다.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "process_cpu_usage{job=\"app\"}", "legendFormat": "app process (0~1)" },
+        { "refId": "B", "expr": "system_cpu_usage{job=\"app\"}", "legendFormat": "app system (0~1)" },
+        { "refId": "C", "expr": "rate(process_cpu_seconds_total{job=\"ai\"}[15s])", "legendFormat": "ai process (코어)" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "AI 프로세스 메모리 (RSS)",
+      "description": "AI 서버의 상주 메모리. 임베딩 모델 상주분이 포함된다(ADR-013).",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "process_resident_memory_bytes{job=\"ai\"}", "legendFormat": "ai rss" }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "스크레이프 상태 (up) · 마지막 스크레이프 소요",
+      "description": "obs 자신의 건강. up이 0이면 그 구간의 빈 점은 대상의 문제가 아니라 못 긁은 것이다. 소요가 스크레이프 타임아웃(4초)에 붙으면 대상이 지표 렌더링에 허덕이는 것이다 — 관측이 대상에 주는 부하의 신호다.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "up", "legendFormat": "up {{job}}" },
+        { "refId": "B", "expr": "scrape_duration_seconds{job=~\"app|ai\"}", "legendFormat": "소요(초) {{job}}" },
+        { "refId": "C", "expr": "scrape_samples_scraped{job=~\"app|ai\"}", "legendFormat": "시리즈 수 {{job}}" }
+      ]
+    }
+  ]
+}

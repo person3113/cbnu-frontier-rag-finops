@@ -1,0 +1,2985 @@
+{
+  "source": "deploy:i-0789fc933759a4240",
+  "capturedAt": "2026-11-14T14:27:48Z",
+  "roundKey": "dx-kafka-t800-p40-rps300-obs1-imp0-r1",
+  "phase": "after",
+  "topics": {
+    "list": [
+      "__consumer_offsets",
+      "recommendation-command",
+      "recommendation-dlq",
+      "recommendation-result"
+    ],
+    "offsetsTopicPresent": true,
+    "describe": {
+      "recommendation-dlq": {
+        "partitionCount": 40,
+        "replicationFactor": 1,
+        "partitions": [
+          {
+            "partition": 0,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 1,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 2,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 3,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 4,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 5,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 6,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 7,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 8,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 9,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 10,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 11,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 12,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 13,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 14,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 15,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 16,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 17,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 18,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 19,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 20,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 21,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 22,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 23,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 24,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 25,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 26,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 27,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 28,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 29,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 30,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 31,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 32,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 33,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 34,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 35,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 36,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 37,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 38,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 39,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          }
+        ]
+      },
+      "recommendation-result": {
+        "partitionCount": 40,
+        "replicationFactor": 1,
+        "partitions": [
+          {
+            "partition": 0,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 1,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 2,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 3,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 4,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 5,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 6,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 7,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 8,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 9,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 10,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 11,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 12,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 13,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 14,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 15,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 16,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 17,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 18,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 19,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 20,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 21,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 22,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 23,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 24,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 25,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 26,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 27,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 28,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 29,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 30,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 31,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 32,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 33,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 34,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 35,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 36,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 37,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 38,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 39,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          }
+        ]
+      },
+      "__consumer_offsets": {
+        "partitionCount": 50,
+        "replicationFactor": 1,
+        "partitions": "omitted"
+      },
+      "recommendation-command": {
+        "partitionCount": 40,
+        "replicationFactor": 1,
+        "partitions": [
+          {
+            "partition": 0,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 1,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 2,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 3,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 4,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 5,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 6,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 7,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 8,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 9,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 10,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 11,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 12,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 13,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 14,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 15,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 16,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 17,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 18,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 19,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 20,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 21,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 22,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 23,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 24,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 25,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 26,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 27,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 28,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 29,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 30,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 31,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 32,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 33,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 34,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 35,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 36,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 37,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 38,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          },
+          {
+            "partition": 39,
+            "leader": 1,
+            "replicas": [
+              1
+            ],
+            "isr": [
+              1
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "groups": {
+    "recommendation-api": {
+      "subscribes": "recommendation-command",
+      "state": "Stable",
+      "memberCount": 40,
+      "members": [
+        {
+          "consumerId": "consumer-recommendation-api-28-4ef94c6d-aeb3-46cd-9872-7a0f1af61543",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-28",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              20
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-35-92becdd2-18a1-4777-bfd3-889b2a023cf6",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-35",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              28
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-27-8ff9eefd-b069-4b0e-ae2a-1721999c8f9d",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-27",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              19
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-1-26fc405b-01a1-4dc5-913c-d45fae840576",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-1",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              0
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-11-ded8780c-16ef-48ca-b004-0e9641a7669c",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-11",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              2
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-31-abe87828-c185-4a19-81a3-32c7d220ed36",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-31",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              24
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-6-ff414563-946c-4cb2-bb2c-1f2f315504ec",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-6",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              36
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-9-b148eec2-5aa8-40e7-8c32-99af9b6b2b97",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-9",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              39
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-14-3dcb9803-5e6a-4f86-9018-82958a4e4161",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-14",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              5
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-40-e0600388-25c2-4bbd-bc7f-6c301953e05b",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-40",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              34
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-8-ac4fc0a8-2547-43d6-bd85-e13652ac6f89",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-8",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              38
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-12-f4c0c723-94cd-4b6d-911e-2f4241ce117c",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-12",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              3
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-34-8ca34ff3-0a92-4341-9fe9-0321da722386",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-34",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              27
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-21-bc4d6f80-7573-4201-9897-d0bac0efbd76",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-21",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              13
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-22-4774b8b6-db3e-4d77-b273-e0eb71868872",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-22",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              14
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-2-28004c11-ccb1-437b-b9c5-9bc18228f7d2",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-2",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              11
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-29-a3240229-3485-4a0a-85fb-4891eb5bd8be",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-29",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              21
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-7-c5bb7b56-b901-4734-94ee-4840803d2a5e",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-7",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              37
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-15-2bb35306-be4d-4573-80a6-15d4794ac993",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-15",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              6
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-20-358a8083-1365-494b-a0ac-988a508e6f7d",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-20",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              12
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-3-7e0b2e5e-96f0-42da-9891-bd4e2a59ec89",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-3",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              22
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-30-0cbfe951-e5d1-4dbf-ad98-60d0b6bbbce5",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-30",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              23
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-19-80a6244f-348d-4b94-9db9-fe0132eec031",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-19",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              10
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-37-392c35a3-f7b0-405b-a5e3-741ad3f33166",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-37",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              30
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-18-e8330f63-044d-451d-8ab1-65d99d9e57b8",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-18",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              9
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-36-eb04ae5d-0796-4c96-b3b5-fe1e5e5853f4",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-36",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              29
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-10-a6a1ed6a-9f09-4fa9-b24f-972d8e8a6113",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-10",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              1
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-5-0dc20373-1842-484d-a276-27b8f2b5435f",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-5",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              35
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-16-1aee768f-6f2d-43c5-ad36-b57a82d56135",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-16",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              7
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-24-4b1333d9-a3b1-4048-8768-7066b1f6dc37",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-24",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              16
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-33-d0ecc8b0-b106-4947-bfa3-96b82f531e64",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-33",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              26
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-32-7ec3f6bf-9ff0-4ded-a0da-a43e919f2185",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-32",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              25
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-13-f0aeb650-c78b-45f6-a331-6ca0eddd3631",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-13",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              4
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-26-5a5afc4d-1aa2-4af6-8fbd-12936e3cfb24",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-26",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              18
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-38-08ef986b-acdb-466f-8753-5f0060463d30",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-38",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              31
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-4-4283b684-16d1-4054-9e38-f417fc89b184",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-4",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              33
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-25-52286270-2217-478e-8479-3e221ca8eeb0",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-25",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              17
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-17-0c907087-3532-401c-b0bc-457ef2f07680",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-17",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              8
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-39-22806447-1fae-4be9-904c-563e25090f5c",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-39",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              32
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-23-c8b8b349-19a3-4e16-85ab-0072b5821d3a",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-23",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-command": [
+              15
+            ]
+          }
+        }
+      ],
+      "assignedPartitions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "unassignedPartitions": [],
+      "offsets": [
+        {
+          "topic": "recommendation-command",
+          "partition": 20,
+          "current": 3848,
+          "logEnd": 3848,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-28-4ef94c6d-aeb3-46cd-9872-7a0f1af61543"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 28,
+          "current": 3752,
+          "logEnd": 3752,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-35-92becdd2-18a1-4777-bfd3-889b2a023cf6"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 19,
+          "current": 3766,
+          "logEnd": 3766,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-27-8ff9eefd-b069-4b0e-ae2a-1721999c8f9d"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 0,
+          "current": 3807,
+          "logEnd": 3807,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-1-26fc405b-01a1-4dc5-913c-d45fae840576"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 2,
+          "current": 3675,
+          "logEnd": 3675,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-11-ded8780c-16ef-48ca-b004-0e9641a7669c"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 24,
+          "current": 3756,
+          "logEnd": 3756,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-31-abe87828-c185-4a19-81a3-32c7d220ed36"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 36,
+          "current": 3811,
+          "logEnd": 3811,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-6-ff414563-946c-4cb2-bb2c-1f2f315504ec"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 39,
+          "current": 3846,
+          "logEnd": 3846,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-9-b148eec2-5aa8-40e7-8c32-99af9b6b2b97"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 5,
+          "current": 3795,
+          "logEnd": 3795,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-14-3dcb9803-5e6a-4f86-9018-82958a4e4161"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 34,
+          "current": 3815,
+          "logEnd": 3815,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-40-e0600388-25c2-4bbd-bc7f-6c301953e05b"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 38,
+          "current": 3736,
+          "logEnd": 3736,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-8-ac4fc0a8-2547-43d6-bd85-e13652ac6f89"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 3,
+          "current": 3721,
+          "logEnd": 3721,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-12-f4c0c723-94cd-4b6d-911e-2f4241ce117c"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 27,
+          "current": 3770,
+          "logEnd": 3770,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-34-8ca34ff3-0a92-4341-9fe9-0321da722386"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 13,
+          "current": 3827,
+          "logEnd": 3827,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-21-bc4d6f80-7573-4201-9897-d0bac0efbd76"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 14,
+          "current": 3720,
+          "logEnd": 3720,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-22-4774b8b6-db3e-4d77-b273-e0eb71868872"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 11,
+          "current": 3810,
+          "logEnd": 3810,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-2-28004c11-ccb1-437b-b9c5-9bc18228f7d2"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 21,
+          "current": 3808,
+          "logEnd": 3808,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-29-a3240229-3485-4a0a-85fb-4891eb5bd8be"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 37,
+          "current": 3770,
+          "logEnd": 3770,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-7-c5bb7b56-b901-4734-94ee-4840803d2a5e"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 6,
+          "current": 3675,
+          "logEnd": 3675,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-15-2bb35306-be4d-4573-80a6-15d4794ac993"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 12,
+          "current": 3881,
+          "logEnd": 3881,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-20-358a8083-1365-494b-a0ac-988a508e6f7d"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 22,
+          "current": 3719,
+          "logEnd": 3719,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-3-7e0b2e5e-96f0-42da-9891-bd4e2a59ec89"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 23,
+          "current": 3751,
+          "logEnd": 3751,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-30-0cbfe951-e5d1-4dbf-ad98-60d0b6bbbce5"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 10,
+          "current": 3736,
+          "logEnd": 3736,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-19-80a6244f-348d-4b94-9db9-fe0132eec031"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 30,
+          "current": 3786,
+          "logEnd": 3786,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-37-392c35a3-f7b0-405b-a5e3-741ad3f33166"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 9,
+          "current": 3681,
+          "logEnd": 3681,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-18-e8330f63-044d-451d-8ab1-65d99d9e57b8"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 29,
+          "current": 3839,
+          "logEnd": 3839,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-36-eb04ae5d-0796-4c96-b3b5-fe1e5e5853f4"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 1,
+          "current": 3606,
+          "logEnd": 3606,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-10-a6a1ed6a-9f09-4fa9-b24f-972d8e8a6113"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 35,
+          "current": 3766,
+          "logEnd": 3766,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-5-0dc20373-1842-484d-a276-27b8f2b5435f"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 7,
+          "current": 3775,
+          "logEnd": 3775,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-16-1aee768f-6f2d-43c5-ad36-b57a82d56135"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 16,
+          "current": 3810,
+          "logEnd": 3810,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-24-4b1333d9-a3b1-4048-8768-7066b1f6dc37"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 26,
+          "current": 3653,
+          "logEnd": 3653,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-33-d0ecc8b0-b106-4947-bfa3-96b82f531e64"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 25,
+          "current": 3650,
+          "logEnd": 3650,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-32-7ec3f6bf-9ff0-4ded-a0da-a43e919f2185"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 4,
+          "current": 3822,
+          "logEnd": 3822,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-13-f0aeb650-c78b-45f6-a331-6ca0eddd3631"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 18,
+          "current": 3714,
+          "logEnd": 3714,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-26-5a5afc4d-1aa2-4af6-8fbd-12936e3cfb24"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 31,
+          "current": 3659,
+          "logEnd": 3659,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-38-08ef986b-acdb-466f-8753-5f0060463d30"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 33,
+          "current": 3803,
+          "logEnd": 3803,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-4-4283b684-16d1-4054-9e38-f417fc89b184"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 17,
+          "current": 3691,
+          "logEnd": 3691,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-25-52286270-2217-478e-8479-3e221ca8eeb0"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 8,
+          "current": 3755,
+          "logEnd": 3755,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-17-0c907087-3532-401c-b0bc-457ef2f07680"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 32,
+          "current": 3698,
+          "logEnd": 3698,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-39-22806447-1fae-4be9-904c-563e25090f5c"
+        },
+        {
+          "topic": "recommendation-command",
+          "partition": 15,
+          "current": 3760,
+          "logEnd": 3760,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-23-c8b8b349-19a3-4e16-85ab-0072b5821d3a"
+        }
+      ],
+      "lagTotal": 0
+    },
+    "recommendation-api-reply": {
+      "subscribes": "recommendation-result",
+      "state": "Stable",
+      "memberCount": 40,
+      "members": [
+        {
+          "consumerId": "consumer-recommendation-api-reply-71-da0cafc9-2a11-4f6e-a5e5-32467dd879ab",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-71",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              30
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-67-9be318e8-2941-4b35-8d6d-d8028aaf3e42",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-67",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              26
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-65-4d3256b5-81a2-4890-b3d1-bf5292e94a28",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-65",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              24
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-41-6dd3fdbe-8366-475e-84cf-4553c0aa3341",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-41",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              0
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-51-9413ad6a-1508-4dc4-b1ce-423661ffc7e7",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-51",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              10
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-58-631de75e-35f8-4de3-8131-722f6b2c44b6",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-58",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              17
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-46-a0fb666e-61d1-4ab3-a269-6e17612f3b58",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-46",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              5
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-52-4377bebc-a08c-4ca0-a4b0-4b744d9a0ede",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-52",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              11
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-61-9cadacd2-3655-4d15-8b8c-a1eb62f38630",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-61",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              20
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-59-791ec990-ca83-4a92-9e79-3a665d488864",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-59",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              18
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-54-5af9528d-abfc-4c5f-8508-ede86b748671",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-54",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              13
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-72-cd05b30a-666d-49a6-81c1-03edd57c6a18",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-72",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              31
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-64-2032f4c5-779f-469c-812d-46e99d2c6313",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-64",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              23
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-43-dee80f8d-4f0a-4498-b90f-714be1a3735c",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-43",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              2
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-79-54d7bce5-ec81-46bb-a379-c59a697af10a",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-79",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              38
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-80-0398bae5-45ed-4a87-b6b1-fadfa8359a28",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-80",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              39
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-69-feada0c4-4c77-4916-988e-0b4265686ed9",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-69",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              28
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-45-fd3c4cbf-ef0f-4a24-bc51-30b296f820f1",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-45",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              4
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-76-46a1f9b9-b169-4ba8-a179-092d1e758158",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-76",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              35
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-62-00aad035-554d-4af2-9bce-de9b9cae28dd",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-62",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              21
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-73-53576949-0480-48ba-b1f9-e741d8597803",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-73",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              32
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-66-91a30391-362e-41cb-91a9-69c95811479b",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-66",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              25
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-78-35f8901b-0651-4909-861c-40e725440cf4",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-78",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              37
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-63-2a595edb-6b6f-4fd5-a719-8a3d665ee909",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-63",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              22
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-44-c4c6f7c2-5dd1-461d-9f2c-c436a9e5ba17",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-44",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              3
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-77-8950ec75-8107-486a-8ec2-ac236b8bd879",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-77",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              36
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-42-c7b3cf87-f2ff-4049-99d3-13a24b6b78bc",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-42",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              1
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-50-e811d4b9-ae6e-4b19-8e2b-6a216c17dff9",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-50",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              9
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-57-45c14ef6-171d-4741-8fde-30ab7cde4ec7",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-57",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              16
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-47-b635033f-8170-43db-b197-679d5867b8fc",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-47",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              6
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-49-077c3db6-04cb-446f-9fcd-46d9b06dc009",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-49",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              8
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-75-dc9d644c-810f-4b2b-8d43-008462dddbf0",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-75",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              34
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-60-551913bb-8ab4-4177-8808-9c4ab7ef7030",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-60",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              19
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-53-0b3a80b0-9300-473f-91d5-0e3f8e1f73dc",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-53",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              12
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-74-e4e3e471-33b6-46c3-a5a0-c75963e7351c",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-74",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              33
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-56-aa1f9e1b-4752-470b-b43a-828a7bf98798",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-56",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              15
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-70-1db26654-6ea1-4185-8512-bbeaf1e1ad7a",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-70",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              29
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-55-ff77fb5b-952e-478b-ae6a-1f0ae4afed33",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-55",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              14
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-48-94124e63-c4f9-432b-95ca-c86ead128adb",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-48",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              7
+            ]
+          }
+        },
+        {
+          "consumerId": "consumer-recommendation-api-reply-68-9d9f8ecf-b82e-4463-8f05-529b35baca66",
+          "host": "/10.20.10.10",
+          "clientId": "consumer-recommendation-api-reply-68",
+          "partitionCount": 1,
+          "assignment": {
+            "recommendation-result": [
+              27
+            ]
+          }
+        }
+      ],
+      "assignedPartitions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "unassignedPartitions": [],
+      "offsets": [
+        {
+          "topic": "recommendation-result",
+          "partition": 30,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-71-da0cafc9-2a11-4f6e-a5e5-32467dd879ab"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 26,
+          "current": 793,
+          "logEnd": 793,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-67-9be318e8-2941-4b35-8d6d-d8028aaf3e42"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 24,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-65-4d3256b5-81a2-4890-b3d1-bf5292e94a28"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 0,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-41-6dd3fdbe-8366-475e-84cf-4553c0aa3341"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 10,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-51-9413ad6a-1508-4dc4-b1ce-423661ffc7e7"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 17,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-58-631de75e-35f8-4de3-8131-722f6b2c44b6"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 5,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-46-a0fb666e-61d1-4ab3-a269-6e17612f3b58"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 11,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-52-4377bebc-a08c-4ca0-a4b0-4b744d9a0ede"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 20,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-61-9cadacd2-3655-4d15-8b8c-a1eb62f38630"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 18,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-59-791ec990-ca83-4a92-9e79-3a665d488864"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 13,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-54-5af9528d-abfc-4c5f-8508-ede86b748671"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 31,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-72-cd05b30a-666d-49a6-81c1-03edd57c6a18"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 23,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-64-2032f4c5-779f-469c-812d-46e99d2c6313"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 2,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-43-dee80f8d-4f0a-4498-b90f-714be1a3735c"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 38,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-79-54d7bce5-ec81-46bb-a379-c59a697af10a"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 39,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-80-0398bae5-45ed-4a87-b6b1-fadfa8359a28"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 28,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-69-feada0c4-4c77-4916-988e-0b4265686ed9"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 4,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-45-fd3c4cbf-ef0f-4a24-bc51-30b296f820f1"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 35,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-76-46a1f9b9-b169-4ba8-a179-092d1e758158"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 21,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-62-00aad035-554d-4af2-9bce-de9b9cae28dd"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 32,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-73-53576949-0480-48ba-b1f9-e741d8597803"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 25,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-66-91a30391-362e-41cb-91a9-69c95811479b"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 37,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-78-35f8901b-0651-4909-861c-40e725440cf4"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 22,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-63-2a595edb-6b6f-4fd5-a719-8a3d665ee909"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 3,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-44-c4c6f7c2-5dd1-461d-9f2c-c436a9e5ba17"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 36,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-77-8950ec75-8107-486a-8ec2-ac236b8bd879"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 1,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-42-c7b3cf87-f2ff-4049-99d3-13a24b6b78bc"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 9,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-50-e811d4b9-ae6e-4b19-8e2b-6a216c17dff9"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 16,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-57-45c14ef6-171d-4741-8fde-30ab7cde4ec7"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 6,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-47-b635033f-8170-43db-b197-679d5867b8fc"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 8,
+          "current": 793,
+          "logEnd": 793,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-49-077c3db6-04cb-446f-9fcd-46d9b06dc009"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 34,
+          "current": 790,
+          "logEnd": 790,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-75-dc9d644c-810f-4b2b-8d43-008462dddbf0"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 19,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-60-551913bb-8ab4-4177-8808-9c4ab7ef7030"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 12,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-53-0b3a80b0-9300-473f-91d5-0e3f8e1f73dc"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 33,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-74-e4e3e471-33b6-46c3-a5a0-c75963e7351c"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 15,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-56-aa1f9e1b-4752-470b-b43a-828a7bf98798"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 29,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-70-1db26654-6ea1-4185-8512-bbeaf1e1ad7a"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 14,
+          "current": 792,
+          "logEnd": 792,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-55-ff77fb5b-952e-478b-ae6a-1f0ae4afed33"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 7,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-48-94124e63-c4f9-432b-95ca-c86ead128adb"
+        },
+        {
+          "topic": "recommendation-result",
+          "partition": 27,
+          "current": 791,
+          "logEnd": 791,
+          "lag": 0,
+          "lagEffective": 0,
+          "consumerId": "consumer-recommendation-api-reply-68-9d9f8ecf-b82e-4463-8f05-529b35baca66"
+        }
+      ],
+      "lagTotal": 0
+    }
+  },
+  "consumer": {
+    "maxPollRecords": 37,
+    "maxPollIntervalMs": 300000,
+    "sessionTimeoutMs": 45000,
+    "heartbeatIntervalMs": 3000,
+    "origin": "computed",
+    "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+    "inputs": {
+      "aiRequestTimeout": "PT4S",
+      "retry": "1"
+    }
+  },
+  "dispatchLabels": {
+    "ai_request_timeout": "PT4S",
+    "capacity": "",
+    "dlq_capacity": "",
+    "impl": "kafka",
+    "parallelism": "40",
+    "retry": "1",
+    "wait_timeout": "PT5S"
+  },
+  "raw": {
+    "topics-list": "__consumer_offsets\nrecommendation-command\nrecommendation-dlq\nrecommendation-result",
+    "topics-describe": "Topic: recommendation-dlq\tTopicId: ScYdrEPeT2GPrB0ef0x4QQ\tPartitionCount: 40\tReplicationFactor: 1\tConfigs: min.insync.replicas=1\n\tTopic: recommendation-dlq\tPartition: 0\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 1\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 2\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 3\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 4\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 5\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 6\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 7\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 8\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 9\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 10\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 11\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 12\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 13\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 14\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 15\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 16\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 17\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 18\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 19\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 20\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 21\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 22\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 23\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 24\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 25\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 26\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 27\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 28\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 29\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 30\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 31\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 32\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 33\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 34\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 35\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 36\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 37\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 38\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-dlq\tPartition: 39\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \nTopic: recommendation-result\tTopicId: AIzFICVEQ5-_n-DurQQL_Q\tPartitionCount: 40\tReplicationFactor: 1\tConfigs: min.insync.replicas=1\n\tTopic: recommendation-result\tPartition: 0\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 1\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 2\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 3\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 4\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 5\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 6\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 7\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 8\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 9\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 10\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 11\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 12\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 13\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 14\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 15\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 16\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 17\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 18\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 19\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 20\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 21\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 22\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 23\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 24\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 25\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 26\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 27\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 28\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 29\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 30\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 31\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 32\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 33\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 34\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 35\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 36\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 37\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 38\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-result\tPartition: 39\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \nTopic: __consumer_offsets\tTopicId: Xg3AR9WNQaC74PB_G8eXZA\tPartitionCount: 50\tReplicationFactor: 1\tConfigs: compression.type=producer,min.insync.replicas=1,cleanup.policy=compact,segment.bytes=104857600\n\tTopic: __consumer_offsets\tPartition: 0\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 1\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 2\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 3\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 4\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 5\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 6\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 7\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 8\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 9\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 10\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 11\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 12\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 13\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 14\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 15\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 16\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 17\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 18\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 19\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 20\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 21\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 22\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 23\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 24\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 25\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 26\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 27\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 28\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 29\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 30\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 31\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 32\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 33\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 34\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 35\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 36\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 37\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 38\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 39\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 40\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 41\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 42\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 43\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 44\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 45\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 46\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 47\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 48\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: __consumer_offsets\tPartition: 49\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \nTopic: recommendation-command\tTopicId: E0b2qxHwTQGDd-s4n_6suA\tPartitionCount: 40\tReplicationFactor: 1\tConfigs: min.insync.replicas=1\n\tTopic: recommendation-command\tPartition: 0\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 1\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 2\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 3\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 4\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 5\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 6\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 7\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 8\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 9\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 10\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 11\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 12\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 13\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 14\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 15\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 16\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 17\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 18\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 19\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 20\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 21\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 22\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 23\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 24\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 25\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 26\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 27\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 28\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 29\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 30\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 31\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 32\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 33\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 34\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 35\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 36\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 37\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 38\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: recommendation-command\tPartition: 39\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: ",
+    "group:recommendation-api:offsets": "GROUP              TOPIC                  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                         HOST            CLIENT-ID\nrecommendation-api recommendation-command 20         3848            3848            0               consumer-recommendation-api-28-4ef94c6d-aeb3-46cd-9872-7a0f1af61543 /10.20.10.10    consumer-recommendation-api-28\nrecommendation-api recommendation-command 28         3752            3752            0               consumer-recommendation-api-35-92becdd2-18a1-4777-bfd3-889b2a023cf6 /10.20.10.10    consumer-recommendation-api-35\nrecommendation-api recommendation-command 19         3766            3766            0               consumer-recommendation-api-27-8ff9eefd-b069-4b0e-ae2a-1721999c8f9d /10.20.10.10    consumer-recommendation-api-27\nrecommendation-api recommendation-command 0          3807            3807            0               consumer-recommendation-api-1-26fc405b-01a1-4dc5-913c-d45fae840576  /10.20.10.10    consumer-recommendation-api-1\nrecommendation-api recommendation-command 2          3675            3675            0               consumer-recommendation-api-11-ded8780c-16ef-48ca-b004-0e9641a7669c /10.20.10.10    consumer-recommendation-api-11\nrecommendation-api recommendation-command 24         3756            3756            0               consumer-recommendation-api-31-abe87828-c185-4a19-81a3-32c7d220ed36 /10.20.10.10    consumer-recommendation-api-31\nrecommendation-api recommendation-command 36         3811            3811            0               consumer-recommendation-api-6-ff414563-946c-4cb2-bb2c-1f2f315504ec  /10.20.10.10    consumer-recommendation-api-6\nrecommendation-api recommendation-command 39         3846            3846            0               consumer-recommendation-api-9-b148eec2-5aa8-40e7-8c32-99af9b6b2b97  /10.20.10.10    consumer-recommendation-api-9\nrecommendation-api recommendation-command 5          3795            3795            0               consumer-recommendation-api-14-3dcb9803-5e6a-4f86-9018-82958a4e4161 /10.20.10.10    consumer-recommendation-api-14\nrecommendation-api recommendation-command 34         3815            3815            0               consumer-recommendation-api-40-e0600388-25c2-4bbd-bc7f-6c301953e05b /10.20.10.10    consumer-recommendation-api-40\nrecommendation-api recommendation-command 38         3736            3736            0               consumer-recommendation-api-8-ac4fc0a8-2547-43d6-bd85-e13652ac6f89  /10.20.10.10    consumer-recommendation-api-8\nrecommendation-api recommendation-command 3          3721            3721            0               consumer-recommendation-api-12-f4c0c723-94cd-4b6d-911e-2f4241ce117c /10.20.10.10    consumer-recommendation-api-12\nrecommendation-api recommendation-command 27         3770            3770            0               consumer-recommendation-api-34-8ca34ff3-0a92-4341-9fe9-0321da722386 /10.20.10.10    consumer-recommendation-api-34\nrecommendation-api recommendation-command 13         3827            3827            0               consumer-recommendation-api-21-bc4d6f80-7573-4201-9897-d0bac0efbd76 /10.20.10.10    consumer-recommendation-api-21\nrecommendation-api recommendation-command 14         3720            3720            0               consumer-recommendation-api-22-4774b8b6-db3e-4d77-b273-e0eb71868872 /10.20.10.10    consumer-recommendation-api-22\nrecommendation-api recommendation-command 11         3810            3810            0               consumer-recommendation-api-2-28004c11-ccb1-437b-b9c5-9bc18228f7d2  /10.20.10.10    consumer-recommendation-api-2\nrecommendation-api recommendation-command 21         3808            3808            0               consumer-recommendation-api-29-a3240229-3485-4a0a-85fb-4891eb5bd8be /10.20.10.10    consumer-recommendation-api-29\nrecommendation-api recommendation-command 37         3770            3770            0               consumer-recommendation-api-7-c5bb7b56-b901-4734-94ee-4840803d2a5e  /10.20.10.10    consumer-recommendation-api-7\nrecommendation-api recommendation-command 6          3675            3675            0               consumer-recommendation-api-15-2bb35306-be4d-4573-80a6-15d4794ac993 /10.20.10.10    consumer-recommendation-api-15\nrecommendation-api recommendation-command 12         3881            3881            0               consumer-recommendation-api-20-358a8083-1365-494b-a0ac-988a508e6f7d /10.20.10.10    consumer-recommendation-api-20\nrecommendation-api recommendation-command 22         3719            3719            0               consumer-recommendation-api-3-7e0b2e5e-96f0-42da-9891-bd4e2a59ec89  /10.20.10.10    consumer-recommendation-api-3\nrecommendation-api recommendation-command 23         3751            3751            0               consumer-recommendation-api-30-0cbfe951-e5d1-4dbf-ad98-60d0b6bbbce5 /10.20.10.10    consumer-recommendation-api-30\nrecommendation-api recommendation-command 10         3736            3736            0               consumer-recommendation-api-19-80a6244f-348d-4b94-9db9-fe0132eec031 /10.20.10.10    consumer-recommendation-api-19\nrecommendation-api recommendation-command 30         3786            3786            0               consumer-recommendation-api-37-392c35a3-f7b0-405b-a5e3-741ad3f33166 /10.20.10.10    consumer-recommendation-api-37\nrecommendation-api recommendation-command 9          3681            3681            0               consumer-recommendation-api-18-e8330f63-044d-451d-8ab1-65d99d9e57b8 /10.20.10.10    consumer-recommendation-api-18\nrecommendation-api recommendation-command 29         3839            3839            0               consumer-recommendation-api-36-eb04ae5d-0796-4c96-b3b5-fe1e5e5853f4 /10.20.10.10    consumer-recommendation-api-36\nrecommendation-api recommendation-command 1          3606            3606            0               consumer-recommendation-api-10-a6a1ed6a-9f09-4fa9-b24f-972d8e8a6113 /10.20.10.10    consumer-recommendation-api-10\nrecommendation-api recommendation-command 35         3766            3766            0               consumer-recommendation-api-5-0dc20373-1842-484d-a276-27b8f2b5435f  /10.20.10.10    consumer-recommendation-api-5\nrecommendation-api recommendation-command 7          3775            3775            0               consumer-recommendation-api-16-1aee768f-6f2d-43c5-ad36-b57a82d56135 /10.20.10.10    consumer-recommendation-api-16\nrecommendation-api recommendation-command 16         3810            3810            0               consumer-recommendation-api-24-4b1333d9-a3b1-4048-8768-7066b1f6dc37 /10.20.10.10    consumer-recommendation-api-24\nrecommendation-api recommendation-command 26         3653            3653            0               consumer-recommendation-api-33-d0ecc8b0-b106-4947-bfa3-96b82f531e64 /10.20.10.10    consumer-recommendation-api-33\nrecommendation-api recommendation-command 25         3650            3650            0               consumer-recommendation-api-32-7ec3f6bf-9ff0-4ded-a0da-a43e919f2185 /10.20.10.10    consumer-recommendation-api-32\nrecommendation-api recommendation-command 4          3822            3822            0               consumer-recommendation-api-13-f0aeb650-c78b-45f6-a331-6ca0eddd3631 /10.20.10.10    consumer-recommendation-api-13\nrecommendation-api recommendation-command 18         3714            3714            0               consumer-recommendation-api-26-5a5afc4d-1aa2-4af6-8fbd-12936e3cfb24 /10.20.10.10    consumer-recommendation-api-26\nrecommendation-api recommendation-command 31         3659            3659            0               consumer-recommendation-api-38-08ef986b-acdb-466f-8753-5f0060463d30 /10.20.10.10    consumer-recommendation-api-38\nrecommendation-api recommendation-command 33         3803            3803            0               consumer-recommendation-api-4-4283b684-16d1-4054-9e38-f417fc89b184  /10.20.10.10    consumer-recommendation-api-4\nrecommendation-api recommendation-command 17         3691            3691            0               consumer-recommendation-api-25-52286270-2217-478e-8479-3e221ca8eeb0 /10.20.10.10    consumer-recommendation-api-25\nrecommendation-api recommendation-command 8          3755            3755            0               consumer-recommendation-api-17-0c907087-3532-401c-b0bc-457ef2f07680 /10.20.10.10    consumer-recommendation-api-17\nrecommendation-api recommendation-command 32         3698            3698            0               consumer-recommendation-api-39-22806447-1fae-4be9-904c-563e25090f5c /10.20.10.10    consumer-recommendation-api-39\nrecommendation-api recommendation-command 15         3760            3760            0               consumer-recommendation-api-23-c8b8b349-19a3-4e16-85ab-0072b5821d3a /10.20.10.10    consumer-recommendation-api-23",
+    "group:recommendation-api:members": "GROUP              CONSUMER-ID                                                         HOST            CLIENT-ID                      #PARTITIONS     CURRENT-EPOCH   CURRENT-ASSIGNMENT        TARGET-EPOCH    TARGET-ASSIGNMENT   \nrecommendation-api consumer-recommendation-api-28-4ef94c6d-aeb3-46cd-9872-7a0f1af61543 /10.20.10.10    consumer-recommendation-api-28 1               -               recommendation-command:20 -               -                   \nrecommendation-api consumer-recommendation-api-35-92becdd2-18a1-4777-bfd3-889b2a023cf6 /10.20.10.10    consumer-recommendation-api-35 1               -               recommendation-command:28 -               -                   \nrecommendation-api consumer-recommendation-api-27-8ff9eefd-b069-4b0e-ae2a-1721999c8f9d /10.20.10.10    consumer-recommendation-api-27 1               -               recommendation-command:19 -               -                   \nrecommendation-api consumer-recommendation-api-1-26fc405b-01a1-4dc5-913c-d45fae840576  /10.20.10.10    consumer-recommendation-api-1  1               -               recommendation-command:0  -               -                   \nrecommendation-api consumer-recommendation-api-11-ded8780c-16ef-48ca-b004-0e9641a7669c /10.20.10.10    consumer-recommendation-api-11 1               -               recommendation-command:2  -               -                   \nrecommendation-api consumer-recommendation-api-31-abe87828-c185-4a19-81a3-32c7d220ed36 /10.20.10.10    consumer-recommendation-api-31 1               -               recommendation-command:24 -               -                   \nrecommendation-api consumer-recommendation-api-6-ff414563-946c-4cb2-bb2c-1f2f315504ec  /10.20.10.10    consumer-recommendation-api-6  1               -               recommendation-command:36 -               -                   \nrecommendation-api consumer-recommendation-api-9-b148eec2-5aa8-40e7-8c32-99af9b6b2b97  /10.20.10.10    consumer-recommendation-api-9  1               -               recommendation-command:39 -               -                   \nrecommendation-api consumer-recommendation-api-14-3dcb9803-5e6a-4f86-9018-82958a4e4161 /10.20.10.10    consumer-recommendation-api-14 1               -               recommendation-command:5  -               -                   \nrecommendation-api consumer-recommendation-api-40-e0600388-25c2-4bbd-bc7f-6c301953e05b /10.20.10.10    consumer-recommendation-api-40 1               -               recommendation-command:34 -               -                   \nrecommendation-api consumer-recommendation-api-8-ac4fc0a8-2547-43d6-bd85-e13652ac6f89  /10.20.10.10    consumer-recommendation-api-8  1               -               recommendation-command:38 -               -                   \nrecommendation-api consumer-recommendation-api-12-f4c0c723-94cd-4b6d-911e-2f4241ce117c /10.20.10.10    consumer-recommendation-api-12 1               -               recommendation-command:3  -               -                   \nrecommendation-api consumer-recommendation-api-34-8ca34ff3-0a92-4341-9fe9-0321da722386 /10.20.10.10    consumer-recommendation-api-34 1               -               recommendation-command:27 -               -                   \nrecommendation-api consumer-recommendation-api-21-bc4d6f80-7573-4201-9897-d0bac0efbd76 /10.20.10.10    consumer-recommendation-api-21 1               -               recommendation-command:13 -               -                   \nrecommendation-api consumer-recommendation-api-22-4774b8b6-db3e-4d77-b273-e0eb71868872 /10.20.10.10    consumer-recommendation-api-22 1               -               recommendation-command:14 -               -                   \nrecommendation-api consumer-recommendation-api-2-28004c11-ccb1-437b-b9c5-9bc18228f7d2  /10.20.10.10    consumer-recommendation-api-2  1               -               recommendation-command:11 -               -                   \nrecommendation-api consumer-recommendation-api-29-a3240229-3485-4a0a-85fb-4891eb5bd8be /10.20.10.10    consumer-recommendation-api-29 1               -               recommendation-command:21 -               -                   \nrecommendation-api consumer-recommendation-api-7-c5bb7b56-b901-4734-94ee-4840803d2a5e  /10.20.10.10    consumer-recommendation-api-7  1               -               recommendation-command:37 -               -                   \nrecommendation-api consumer-recommendation-api-15-2bb35306-be4d-4573-80a6-15d4794ac993 /10.20.10.10    consumer-recommendation-api-15 1               -               recommendation-command:6  -               -                   \nrecommendation-api consumer-recommendation-api-20-358a8083-1365-494b-a0ac-988a508e6f7d /10.20.10.10    consumer-recommendation-api-20 1               -               recommendation-command:12 -               -                   \nrecommendation-api consumer-recommendation-api-3-7e0b2e5e-96f0-42da-9891-bd4e2a59ec89  /10.20.10.10    consumer-recommendation-api-3  1               -               recommendation-command:22 -               -                   \nrecommendation-api consumer-recommendation-api-30-0cbfe951-e5d1-4dbf-ad98-60d0b6bbbce5 /10.20.10.10    consumer-recommendation-api-30 1               -               recommendation-command:23 -               -                   \nrecommendation-api consumer-recommendation-api-19-80a6244f-348d-4b94-9db9-fe0132eec031 /10.20.10.10    consumer-recommendation-api-19 1               -               recommendation-command:10 -               -                   \nrecommendation-api consumer-recommendation-api-37-392c35a3-f7b0-405b-a5e3-741ad3f33166 /10.20.10.10    consumer-recommendation-api-37 1               -               recommendation-command:30 -               -                   \nrecommendation-api consumer-recommendation-api-18-e8330f63-044d-451d-8ab1-65d99d9e57b8 /10.20.10.10    consumer-recommendation-api-18 1               -               recommendation-command:9  -               -                   \nrecommendation-api consumer-recommendation-api-36-eb04ae5d-0796-4c96-b3b5-fe1e5e5853f4 /10.20.10.10    consumer-recommendation-api-36 1               -               recommendation-command:29 -               -                   \nrecommendation-api consumer-recommendation-api-10-a6a1ed6a-9f09-4fa9-b24f-972d8e8a6113 /10.20.10.10    consumer-recommendation-api-10 1               -               recommendation-command:1  -               -                   \nrecommendation-api consumer-recommendation-api-5-0dc20373-1842-484d-a276-27b8f2b5435f  /10.20.10.10    consumer-recommendation-api-5  1               -               recommendation-command:35 -               -                   \nrecommendation-api consumer-recommendation-api-16-1aee768f-6f2d-43c5-ad36-b57a82d56135 /10.20.10.10    consumer-recommendation-api-16 1               -               recommendation-command:7  -               -                   \nrecommendation-api consumer-recommendation-api-24-4b1333d9-a3b1-4048-8768-7066b1f6dc37 /10.20.10.10    consumer-recommendation-api-24 1               -               recommendation-command:16 -               -                   \nrecommendation-api consumer-recommendation-api-33-d0ecc8b0-b106-4947-bfa3-96b82f531e64 /10.20.10.10    consumer-recommendation-api-33 1               -               recommendation-command:26 -               -                   \nrecommendation-api consumer-recommendation-api-32-7ec3f6bf-9ff0-4ded-a0da-a43e919f2185 /10.20.10.10    consumer-recommendation-api-32 1               -               recommendation-command:25 -               -                   \nrecommendation-api consumer-recommendation-api-13-f0aeb650-c78b-45f6-a331-6ca0eddd3631 /10.20.10.10    consumer-recommendation-api-13 1               -               recommendation-command:4  -               -                   \nrecommendation-api consumer-recommendation-api-26-5a5afc4d-1aa2-4af6-8fbd-12936e3cfb24 /10.20.10.10    consumer-recommendation-api-26 1               -               recommendation-command:18 -               -                   \nrecommendation-api consumer-recommendation-api-38-08ef986b-acdb-466f-8753-5f0060463d30 /10.20.10.10    consumer-recommendation-api-38 1               -               recommendation-command:31 -               -                   \nrecommendation-api consumer-recommendation-api-4-4283b684-16d1-4054-9e38-f417fc89b184  /10.20.10.10    consumer-recommendation-api-4  1               -               recommendation-command:33 -               -                   \nrecommendation-api consumer-recommendation-api-25-52286270-2217-478e-8479-3e221ca8eeb0 /10.20.10.10    consumer-recommendation-api-25 1               -               recommendation-command:17 -               -                   \nrecommendation-api consumer-recommendation-api-17-0c907087-3532-401c-b0bc-457ef2f07680 /10.20.10.10    consumer-recommendation-api-17 1               -               recommendation-command:8  -               -                   \nrecommendation-api consumer-recommendation-api-39-22806447-1fae-4be9-904c-563e25090f5c /10.20.10.10    consumer-recommendation-api-39 1               -               recommendation-command:32 -               -                   \nrecommendation-api consumer-recommendation-api-23-c8b8b349-19a3-4e16-85ab-0072b5821d3a /10.20.10.10    consumer-recommendation-api-23 1               -               recommendation-command:15 -               -                   ",
+    "group:recommendation-api:state": "GROUP              COORDINATOR (ID)          ASSIGNMENT-STRATEGY  STATE                #MEMBERS\nrecommendation-api kafka:9092  (1)           range                Stable               40",
+    "group:recommendation-api-reply:offsets": "GROUP                    TOPIC                 PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                               HOST            CLIENT-ID\nrecommendation-api-reply recommendation-result 30         792             792             0               consumer-recommendation-api-reply-71-da0cafc9-2a11-4f6e-a5e5-32467dd879ab /10.20.10.10    consumer-recommendation-api-reply-71\nrecommendation-api-reply recommendation-result 26         793             793             0               consumer-recommendation-api-reply-67-9be318e8-2941-4b35-8d6d-d8028aaf3e42 /10.20.10.10    consumer-recommendation-api-reply-67\nrecommendation-api-reply recommendation-result 24         791             791             0               consumer-recommendation-api-reply-65-4d3256b5-81a2-4890-b3d1-bf5292e94a28 /10.20.10.10    consumer-recommendation-api-reply-65\nrecommendation-api-reply recommendation-result 0          792             792             0               consumer-recommendation-api-reply-41-6dd3fdbe-8366-475e-84cf-4553c0aa3341 /10.20.10.10    consumer-recommendation-api-reply-41\nrecommendation-api-reply recommendation-result 10         792             792             0               consumer-recommendation-api-reply-51-9413ad6a-1508-4dc4-b1ce-423661ffc7e7 /10.20.10.10    consumer-recommendation-api-reply-51\nrecommendation-api-reply recommendation-result 17         791             791             0               consumer-recommendation-api-reply-58-631de75e-35f8-4de3-8131-722f6b2c44b6 /10.20.10.10    consumer-recommendation-api-reply-58\nrecommendation-api-reply recommendation-result 5          791             791             0               consumer-recommendation-api-reply-46-a0fb666e-61d1-4ab3-a269-6e17612f3b58 /10.20.10.10    consumer-recommendation-api-reply-46\nrecommendation-api-reply recommendation-result 11         792             792             0               consumer-recommendation-api-reply-52-4377bebc-a08c-4ca0-a4b0-4b744d9a0ede /10.20.10.10    consumer-recommendation-api-reply-52\nrecommendation-api-reply recommendation-result 20         792             792             0               consumer-recommendation-api-reply-61-9cadacd2-3655-4d15-8b8c-a1eb62f38630 /10.20.10.10    consumer-recommendation-api-reply-61\nrecommendation-api-reply recommendation-result 18         791             791             0               consumer-recommendation-api-reply-59-791ec990-ca83-4a92-9e79-3a665d488864 /10.20.10.10    consumer-recommendation-api-reply-59\nrecommendation-api-reply recommendation-result 13         792             792             0               consumer-recommendation-api-reply-54-5af9528d-abfc-4c5f-8508-ede86b748671 /10.20.10.10    consumer-recommendation-api-reply-54\nrecommendation-api-reply recommendation-result 31         791             791             0               consumer-recommendation-api-reply-72-cd05b30a-666d-49a6-81c1-03edd57c6a18 /10.20.10.10    consumer-recommendation-api-reply-72\nrecommendation-api-reply recommendation-result 23         792             792             0               consumer-recommendation-api-reply-64-2032f4c5-779f-469c-812d-46e99d2c6313 /10.20.10.10    consumer-recommendation-api-reply-64\nrecommendation-api-reply recommendation-result 2          792             792             0               consumer-recommendation-api-reply-43-dee80f8d-4f0a-4498-b90f-714be1a3735c /10.20.10.10    consumer-recommendation-api-reply-43\nrecommendation-api-reply recommendation-result 38         791             791             0               consumer-recommendation-api-reply-79-54d7bce5-ec81-46bb-a379-c59a697af10a /10.20.10.10    consumer-recommendation-api-reply-79\nrecommendation-api-reply recommendation-result 39         792             792             0               consumer-recommendation-api-reply-80-0398bae5-45ed-4a87-b6b1-fadfa8359a28 /10.20.10.10    consumer-recommendation-api-reply-80\nrecommendation-api-reply recommendation-result 28         792             792             0               consumer-recommendation-api-reply-69-feada0c4-4c77-4916-988e-0b4265686ed9 /10.20.10.10    consumer-recommendation-api-reply-69\nrecommendation-api-reply recommendation-result 4          791             791             0               consumer-recommendation-api-reply-45-fd3c4cbf-ef0f-4a24-bc51-30b296f820f1 /10.20.10.10    consumer-recommendation-api-reply-45\nrecommendation-api-reply recommendation-result 35         792             792             0               consumer-recommendation-api-reply-76-46a1f9b9-b169-4ba8-a179-092d1e758158 /10.20.10.10    consumer-recommendation-api-reply-76\nrecommendation-api-reply recommendation-result 21         792             792             0               consumer-recommendation-api-reply-62-00aad035-554d-4af2-9bce-de9b9cae28dd /10.20.10.10    consumer-recommendation-api-reply-62\nrecommendation-api-reply recommendation-result 32         791             791             0               consumer-recommendation-api-reply-73-53576949-0480-48ba-b1f9-e741d8597803 /10.20.10.10    consumer-recommendation-api-reply-73\nrecommendation-api-reply recommendation-result 25         791             791             0               consumer-recommendation-api-reply-66-91a30391-362e-41cb-91a9-69c95811479b /10.20.10.10    consumer-recommendation-api-reply-66\nrecommendation-api-reply recommendation-result 37         792             792             0               consumer-recommendation-api-reply-78-35f8901b-0651-4909-861c-40e725440cf4 /10.20.10.10    consumer-recommendation-api-reply-78\nrecommendation-api-reply recommendation-result 22         791             791             0               consumer-recommendation-api-reply-63-2a595edb-6b6f-4fd5-a719-8a3d665ee909 /10.20.10.10    consumer-recommendation-api-reply-63\nrecommendation-api-reply recommendation-result 3          791             791             0               consumer-recommendation-api-reply-44-c4c6f7c2-5dd1-461d-9f2c-c436a9e5ba17 /10.20.10.10    consumer-recommendation-api-reply-44\nrecommendation-api-reply recommendation-result 36         792             792             0               consumer-recommendation-api-reply-77-8950ec75-8107-486a-8ec2-ac236b8bd879 /10.20.10.10    consumer-recommendation-api-reply-77\nrecommendation-api-reply recommendation-result 1          791             791             0               consumer-recommendation-api-reply-42-c7b3cf87-f2ff-4049-99d3-13a24b6b78bc /10.20.10.10    consumer-recommendation-api-reply-42\nrecommendation-api-reply recommendation-result 9          792             792             0               consumer-recommendation-api-reply-50-e811d4b9-ae6e-4b19-8e2b-6a216c17dff9 /10.20.10.10    consumer-recommendation-api-reply-50\nrecommendation-api-reply recommendation-result 16         791             791             0               consumer-recommendation-api-reply-57-45c14ef6-171d-4741-8fde-30ab7cde4ec7 /10.20.10.10    consumer-recommendation-api-reply-57\nrecommendation-api-reply recommendation-result 6          791             791             0               consumer-recommendation-api-reply-47-b635033f-8170-43db-b197-679d5867b8fc /10.20.10.10    consumer-recommendation-api-reply-47\nrecommendation-api-reply recommendation-result 8          793             793             0               consumer-recommendation-api-reply-49-077c3db6-04cb-446f-9fcd-46d9b06dc009 /10.20.10.10    consumer-recommendation-api-reply-49\nrecommendation-api-reply recommendation-result 34         790             790             0               consumer-recommendation-api-reply-75-dc9d644c-810f-4b2b-8d43-008462dddbf0 /10.20.10.10    consumer-recommendation-api-reply-75\nrecommendation-api-reply recommendation-result 19         791             791             0               consumer-recommendation-api-reply-60-551913bb-8ab4-4177-8808-9c4ab7ef7030 /10.20.10.10    consumer-recommendation-api-reply-60\nrecommendation-api-reply recommendation-result 12         792             792             0               consumer-recommendation-api-reply-53-0b3a80b0-9300-473f-91d5-0e3f8e1f73dc /10.20.10.10    consumer-recommendation-api-reply-53\nrecommendation-api-reply recommendation-result 33         792             792             0               consumer-recommendation-api-reply-74-e4e3e471-33b6-46c3-a5a0-c75963e7351c /10.20.10.10    consumer-recommendation-api-reply-74\nrecommendation-api-reply recommendation-result 15         792             792             0               consumer-recommendation-api-reply-56-aa1f9e1b-4752-470b-b43a-828a7bf98798 /10.20.10.10    consumer-recommendation-api-reply-56\nrecommendation-api-reply recommendation-result 29         791             791             0               consumer-recommendation-api-reply-70-1db26654-6ea1-4185-8512-bbeaf1e1ad7a /10.20.10.10    consumer-recommendation-api-reply-70\nrecommendation-api-reply recommendation-result 14         792             792             0               consumer-recommendation-api-reply-55-ff77fb5b-952e-478b-ae6a-1f0ae4afed33 /10.20.10.10    consumer-recommendation-api-reply-55\nrecommendation-api-reply recommendation-result 7          791             791             0               consumer-recommendation-api-reply-48-94124e63-c4f9-432b-95ca-c86ead128adb /10.20.10.10    consumer-recommendation-api-reply-48\nrecommendation-api-reply recommendation-result 27         791             791             0               consumer-recommendation-api-reply-68-9d9f8ecf-b82e-4463-8f05-529b35baca66 /10.20.10.10    consumer-recommendation-api-reply-68",
+    "group:recommendation-api-reply:members": "GROUP                    CONSUMER-ID                                                               HOST            CLIENT-ID                            #PARTITIONS     CURRENT-EPOCH   CURRENT-ASSIGNMENT       TARGET-EPOCH    TARGET-ASSIGNMENT   \nrecommendation-api-reply consumer-recommendation-api-reply-71-da0cafc9-2a11-4f6e-a5e5-32467dd879ab /10.20.10.10    consumer-recommendation-api-reply-71 1               -               recommendation-result:30 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-67-9be318e8-2941-4b35-8d6d-d8028aaf3e42 /10.20.10.10    consumer-recommendation-api-reply-67 1               -               recommendation-result:26 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-65-4d3256b5-81a2-4890-b3d1-bf5292e94a28 /10.20.10.10    consumer-recommendation-api-reply-65 1               -               recommendation-result:24 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-41-6dd3fdbe-8366-475e-84cf-4553c0aa3341 /10.20.10.10    consumer-recommendation-api-reply-41 1               -               recommendation-result:0  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-51-9413ad6a-1508-4dc4-b1ce-423661ffc7e7 /10.20.10.10    consumer-recommendation-api-reply-51 1               -               recommendation-result:10 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-58-631de75e-35f8-4de3-8131-722f6b2c44b6 /10.20.10.10    consumer-recommendation-api-reply-58 1               -               recommendation-result:17 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-46-a0fb666e-61d1-4ab3-a269-6e17612f3b58 /10.20.10.10    consumer-recommendation-api-reply-46 1               -               recommendation-result:5  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-52-4377bebc-a08c-4ca0-a4b0-4b744d9a0ede /10.20.10.10    consumer-recommendation-api-reply-52 1               -               recommendation-result:11 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-61-9cadacd2-3655-4d15-8b8c-a1eb62f38630 /10.20.10.10    consumer-recommendation-api-reply-61 1               -               recommendation-result:20 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-59-791ec990-ca83-4a92-9e79-3a665d488864 /10.20.10.10    consumer-recommendation-api-reply-59 1               -               recommendation-result:18 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-54-5af9528d-abfc-4c5f-8508-ede86b748671 /10.20.10.10    consumer-recommendation-api-reply-54 1               -               recommendation-result:13 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-72-cd05b30a-666d-49a6-81c1-03edd57c6a18 /10.20.10.10    consumer-recommendation-api-reply-72 1               -               recommendation-result:31 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-64-2032f4c5-779f-469c-812d-46e99d2c6313 /10.20.10.10    consumer-recommendation-api-reply-64 1               -               recommendation-result:23 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-43-dee80f8d-4f0a-4498-b90f-714be1a3735c /10.20.10.10    consumer-recommendation-api-reply-43 1               -               recommendation-result:2  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-79-54d7bce5-ec81-46bb-a379-c59a697af10a /10.20.10.10    consumer-recommendation-api-reply-79 1               -               recommendation-result:38 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-80-0398bae5-45ed-4a87-b6b1-fadfa8359a28 /10.20.10.10    consumer-recommendation-api-reply-80 1               -               recommendation-result:39 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-69-feada0c4-4c77-4916-988e-0b4265686ed9 /10.20.10.10    consumer-recommendation-api-reply-69 1               -               recommendation-result:28 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-45-fd3c4cbf-ef0f-4a24-bc51-30b296f820f1 /10.20.10.10    consumer-recommendation-api-reply-45 1               -               recommendation-result:4  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-76-46a1f9b9-b169-4ba8-a179-092d1e758158 /10.20.10.10    consumer-recommendation-api-reply-76 1               -               recommendation-result:35 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-62-00aad035-554d-4af2-9bce-de9b9cae28dd /10.20.10.10    consumer-recommendation-api-reply-62 1               -               recommendation-result:21 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-73-53576949-0480-48ba-b1f9-e741d8597803 /10.20.10.10    consumer-recommendation-api-reply-73 1               -               recommendation-result:32 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-66-91a30391-362e-41cb-91a9-69c95811479b /10.20.10.10    consumer-recommendation-api-reply-66 1               -               recommendation-result:25 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-78-35f8901b-0651-4909-861c-40e725440cf4 /10.20.10.10    consumer-recommendation-api-reply-78 1               -               recommendation-result:37 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-63-2a595edb-6b6f-4fd5-a719-8a3d665ee909 /10.20.10.10    consumer-recommendation-api-reply-63 1               -               recommendation-result:22 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-44-c4c6f7c2-5dd1-461d-9f2c-c436a9e5ba17 /10.20.10.10    consumer-recommendation-api-reply-44 1               -               recommendation-result:3  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-77-8950ec75-8107-486a-8ec2-ac236b8bd879 /10.20.10.10    consumer-recommendation-api-reply-77 1               -               recommendation-result:36 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-42-c7b3cf87-f2ff-4049-99d3-13a24b6b78bc /10.20.10.10    consumer-recommendation-api-reply-42 1               -               recommendation-result:1  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-50-e811d4b9-ae6e-4b19-8e2b-6a216c17dff9 /10.20.10.10    consumer-recommendation-api-reply-50 1               -               recommendation-result:9  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-57-45c14ef6-171d-4741-8fde-30ab7cde4ec7 /10.20.10.10    consumer-recommendation-api-reply-57 1               -               recommendation-result:16 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-47-b635033f-8170-43db-b197-679d5867b8fc /10.20.10.10    consumer-recommendation-api-reply-47 1               -               recommendation-result:6  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-49-077c3db6-04cb-446f-9fcd-46d9b06dc009 /10.20.10.10    consumer-recommendation-api-reply-49 1               -               recommendation-result:8  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-75-dc9d644c-810f-4b2b-8d43-008462dddbf0 /10.20.10.10    consumer-recommendation-api-reply-75 1               -               recommendation-result:34 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-60-551913bb-8ab4-4177-8808-9c4ab7ef7030 /10.20.10.10    consumer-recommendation-api-reply-60 1               -               recommendation-result:19 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-53-0b3a80b0-9300-473f-91d5-0e3f8e1f73dc /10.20.10.10    consumer-recommendation-api-reply-53 1               -               recommendation-result:12 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-74-e4e3e471-33b6-46c3-a5a0-c75963e7351c /10.20.10.10    consumer-recommendation-api-reply-74 1               -               recommendation-result:33 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-56-aa1f9e1b-4752-470b-b43a-828a7bf98798 /10.20.10.10    consumer-recommendation-api-reply-56 1               -               recommendation-result:15 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-70-1db26654-6ea1-4185-8512-bbeaf1e1ad7a /10.20.10.10    consumer-recommendation-api-reply-70 1               -               recommendation-result:29 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-55-ff77fb5b-952e-478b-ae6a-1f0ae4afed33 /10.20.10.10    consumer-recommendation-api-reply-55 1               -               recommendation-result:14 -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-48-94124e63-c4f9-432b-95ca-c86ead128adb /10.20.10.10    consumer-recommendation-api-reply-48 1               -               recommendation-result:7  -               -                   \nrecommendation-api-reply consumer-recommendation-api-reply-68-9d9f8ecf-b82e-4463-8f05-529b35baca66 /10.20.10.10    consumer-recommendation-api-reply-68 1               -               recommendation-result:27 -               -                   ",
+    "group:recommendation-api-reply:state": "GROUP                    COORDINATOR (ID)          ASSIGNMENT-STRATEGY  STATE                #MEMBERS\nrecommendation-api-reply kafka:9092  (1)           range                Stable               40"
+  },
+  "settle": {
+    "attempts": 1,
+    "waitedSeconds": 25.8,
+    "lagDrained": true
+  },
+  "guardRequests": null
+}

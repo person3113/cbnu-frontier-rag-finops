@@ -1,0 +1,12 @@
+재개 묶음 최종 회수 증거
+source: 261106-thread-sweep-resume-stop.log (local log)
+checked UTC: 2026-11-06T11:45:10.5516041+00:00
+aws_instance.ai[0]: Destruction complete after 20s
+aws_instance.app[0]: Destruction complete after 30s
+aws_instance.obs[0]: Destruction complete after 30s
+aws_instance.loadgen["controller"]: Destruction complete after 30s
+aws_instance.loadgen["agent"]: Destruction complete after 40s
+aws_instance.edge[0]: Destruction complete after 30s
+Apply complete! Resources: 0 added, 3 changed, 15 destroyed.
+AWS 새 조회에서 측정 인스턴스 잔존0대; 다른작업 stopped t3.small3대 유지.
+임시 Terraform6파일 원복; 실제 서브넷2b, 소스기본2d.

@@ -1,0 +1,53 @@
+{
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+  "checkedAtUTC": "2026-11-06T10:01:27.673696+00:00",
+  "metadata": [
+    "\"FormatVersion\",\"v1.0\"",
+    "\"Disclaimer\",\"This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/\"",
+    "\"Publication Date\",\"2026-11-05T16:26:28Z\"",
+    "\"Version\",\"20261105162628\"",
+    "\"OfferCode\",\"AmazonEC2\""
+  ],
+  "rates": [
+    {
+      "SKU": "AW8AKUMZKQEQXMSZ",
+      "PriceDescription": "$0.0208 per On Demand Linux t4g.small Instance Hour",
+      "EffectiveDate": "2026-11-01",
+      "Unit": "Hrs",
+      "PricePerUnit": "0.0208000000",
+      "Instance Type": "t4g.small",
+      "usageType": "APN2-BoxUsage:t4g.small",
+      "Volume API Name": ""
+    },
+    {
+      "SKU": "DX34YRUHWYUKRW37",
+      "PriceDescription": "$0.09576 per On Demand Linux c7i-flex.large Instance Hour",
+      "EffectiveDate": "2026-11-01",
+      "Unit": "Hrs",
+      "PricePerUnit": "0.0957600000",
+      "Instance Type": "c7i-flex.large",
+      "usageType": "APN2-BoxUsage:c7i-flex.large",
+      "Volume API Name": ""
+    },
+    {
+      "SKU": "G8QSFBSEDGM5RXM8",
+      "PriceDescription": "$0.11771 per On Demand Linux m7i-flex.large Instance Hour",
+      "EffectiveDate": "2026-11-01",
+      "Unit": "Hrs",
+      "PricePerUnit": "0.1177100000",
+      "Instance Type": "m7i-flex.large",
+      "usageType": "APN2-BoxUsage:m7i-flex.large",
+      "Volume API Name": ""
+    },
+    {
+      "SKU": "MTK7D9SGKGYR3JD6",
+      "PriceDescription": "$0.0912 per GB-month of General Purpose (gp3) provisioned storage - Asia Pacific (Seoul)",
+      "EffectiveDate": "2026-11-01",
+      "Unit": "GB-Mo",
+      "PricePerUnit": "0.0912000000",
+      "Instance Type": "",
+      "usageType": "APN2-EBS:VolumeUsage.gp3",
+      "Volume API Name": "gp3"
+    }
+  ]
+}

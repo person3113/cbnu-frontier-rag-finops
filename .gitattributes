@@ -1,0 +1,38 @@
+*.sh text eol=lf
+# gradlew는 확장자가 없지만 컨테이너·CI(리눅스)에서 sh로 실행되는 스크립트다.
+# core.autocrlf=true인 윈도우에서 그냥 두면 CRLF로 체크아웃돼 리눅스에서 안 돈다.
+gradlew text eol=lf
+
+# 자동 생성 산출물(#108). LF로 고정한다 — 테스트가 이 파일을 LF로 다시 쓰므로, 체크아웃이
+# CRLF면 `./gradlew check` 뒤에 내용이 같아도 diff가 난다. 그러면 "diff = 문서가 낡았다"는
+# 신호가 무의미해진다.
+_docs/updatable/generated/openapi.json text eol=lf
+
+# cloud-init이 user-data로 실행하는 셸 템플릿이다. `*.sh`가 이름 끝을 보므로 `.sh.tftpl`은
+# 그 규칙에 안 걸린다. core.autocrlf=true인 윈도우에서 CRLF로 체크아웃되면
+# app-user-data.sh.tftpl의 `base64 -d` 한 줄이 깨진다 — 페이로드 끝에 \r이 붙기 때문이다(#151).
+*.tftpl text eol=lf
+
+# GitHub Actions가 `run:` 블록을 러너에서 셸 스크립트 파일로 떨어뜨려 실행한다. core.autocrlf=true인
+# 윈도우에서 CRLF로 체크아웃되면 그 스크립트 줄 끝에 \r이 붙어 리눅스 러너에서 깨진다(#181).
+.github/workflows/*.yml text eol=lf
+
+# 인스턴스로 실려 가 **리눅스에서 해석되는** 배치 파일들이다. app 스택은 S3를 지나고(#186)
+# 앞단 스택은 user-data에 실려 간다(#187). core.autocrlf=true인 윈도우에서 CRLF로 체크아웃되면
+# 그 줄 끝의 이 그대로 인스턴스로 간다 — Nginx 설정은 문법 오류 없이 ``을 값에 붙이는
+# 종류의 실패라 밖에서 안 보인다. 같은 이유로 S3 객체 바이트가 체크아웃 환경마다 달라지는
+# 것도 막는다(`filemd5`가 인스턴스 재생성을 트리거한다).
+infra/compose/** text eol=lf
+
+# 부하 회차의 입력이다(#209). 계약이 **질의 세트 파일의 SHA-256을 회차 원본에 기록**하게 하고
+# (`_docs/updatable/contracts/load-test.md` 5절), 1차(11월)와 2차(12월)가 같은 해시여야
+# `K-7`이 성립한다. core.autocrlf=true인 윈도우에서 CRLF로 체크아웃되면 내용이 같아도 해시가
+# 달라지므로 두 회차가 "같은 입력"이었다고 말할 수 없다. 시나리오 스크립트도 같은 이유로
+# 고정한다 — 그쪽은 리눅스 발생기의 nGrinder가 실행한다.
+scripts/measure/queries/*.txt text eol=lf
+scripts/measure/ngrinder/** text eol=lf
+
+# 캐시 효과 회차의 질의 세트(#145). 회차 입력의 무결성을 SHA-256으로 보므로 줄 끝을 LF로 고정한다 —
+# core.autocrlf=true인 윈도우에서 CRLF로 체크아웃되면 발생기에 올린 파일의 해시가 기록과 달라진다.
+scripts/measure/queries/cache-unique-pool.txt text eol=lf
+scripts/measure/queries/cache-similar.tsv text eol=lf

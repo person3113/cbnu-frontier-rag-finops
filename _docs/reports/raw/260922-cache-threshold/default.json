@@ -1,0 +1,1082 @@
+{
+  "model": {
+    "name": "dragonkue/multilingual-e5-small-ko-v2",
+    "revision": "fcfc26bf355882620c48df58be112275bd756f50",
+    "dimension": 384,
+    "queryNormalizerVersion": "v1"
+  },
+  "querySetVersion": "cache-threshold-v1",
+  "counts": {
+    "intents": 24,
+    "pool": 24,
+    "probes": 34
+  },
+  "sameIntent": {
+    "count": 34,
+    "min": 0.0158,
+    "mean": 0.1775,
+    "max": 0.4296
+  },
+  "nearestWrongIntent": {
+    "count": 34,
+    "min": 0.2057,
+    "mean": 0.312,
+    "max": 0.3963
+  },
+  "separated": false,
+  "gap": -0.2239,
+  "recommended": {
+    "threshold": 0.2,
+    "hitRate": 0.6471,
+    "hit": 22,
+    "miss": 12,
+    "firstFalseHitThreshold": 0.24,
+    "firstColdFalseHitThreshold": 0.21,
+    "rule": "온·냉 두 arm 모두 오히트 0을 지키는 가장 느슨한 격자값"
+  },
+  "confirmed": {
+    "threshold": 0.15,
+    "hit": 15,
+    "falseHit": 0,
+    "coldFalseHit": 0,
+    "miss": 19,
+    "hitRate": 0.4412,
+    "falseHitRate": 0.0,
+    "coldFalseHitRate": 0.0
+  },
+  "populationTrend": [
+    {
+      "poolSize": 2,
+      "trials": 300,
+      "minNearestWrong": 0.2057,
+      "meanNearestWrong": 0.3149
+    },
+    {
+      "poolSize": 4,
+      "trials": 300,
+      "minNearestWrong": 0.2057,
+      "meanNearestWrong": 0.2855
+    },
+    {
+      "poolSize": 8,
+      "trials": 300,
+      "minNearestWrong": 0.2057,
+      "meanNearestWrong": 0.2593
+    },
+    {
+      "poolSize": 16,
+      "trials": 300,
+      "minNearestWrong": 0.2057,
+      "meanNearestWrong": 0.2386
+    }
+  ],
+  "byAxis": [
+    {
+      "axis": "구어체",
+      "count": 4,
+      "hit": 1,
+      "ownDistance": {
+        "count": 4,
+        "min": 0.144,
+        "mean": 0.2267,
+        "max": 0.3276
+      }
+    },
+    {
+      "axis": "띄어쓰기",
+      "count": 1,
+      "hit": 1,
+      "ownDistance": {
+        "count": 1,
+        "min": 0.0158,
+        "mean": 0.0158,
+        "max": 0.0158
+      }
+    },
+    {
+      "axis": "문장형",
+      "count": 6,
+      "hit": 5,
+      "ownDistance": {
+        "count": 6,
+        "min": 0.0731,
+        "mean": 0.1173,
+        "max": 0.1821
+      }
+    },
+    {
+      "axis": "상위어",
+      "count": 1,
+      "hit": 0,
+      "ownDistance": {
+        "count": 1,
+        "min": 0.2666,
+        "mean": 0.2666,
+        "max": 0.2666
+      }
+    },
+    {
+      "axis": "지역표기",
+      "count": 4,
+      "hit": 4,
+      "ownDistance": {
+        "count": 4,
+        "min": 0.1185,
+        "mean": 0.1265,
+        "max": 0.1313
+      }
+    },
+    {
+      "axis": "축약",
+      "count": 2,
+      "hit": 0,
+      "ownDistance": {
+        "count": 2,
+        "min": 0.2111,
+        "mean": 0.2117,
+        "max": 0.2124
+      }
+    },
+    {
+      "axis": "표현",
+      "count": 16,
+      "hit": 4,
+      "ownDistance": {
+        "count": 16,
+        "min": 0.079,
+        "mean": 0.2009,
+        "max": 0.4296
+      }
+    }
+  ],
+  "sweep": [
+    {
+      "threshold": 0.01,
+      "hit": 0,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 34,
+      "hitRate": 0.0,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.02,
+      "hit": 1,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 33,
+      "hitRate": 0.0294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.03,
+      "hit": 1,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 33,
+      "hitRate": 0.0294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.04,
+      "hit": 1,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 33,
+      "hitRate": 0.0294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.05,
+      "hit": 1,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 33,
+      "hitRate": 0.0294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.06,
+      "hit": 1,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 33,
+      "hitRate": 0.0294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.07,
+      "hit": 1,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 33,
+      "hitRate": 0.0294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.08,
+      "hit": 4,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 30,
+      "hitRate": 0.1176,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.09,
+      "hit": 5,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 29,
+      "hitRate": 0.1471,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.1,
+      "hit": 6,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 28,
+      "hitRate": 0.1765,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.11,
+      "hit": 6,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 28,
+      "hitRate": 0.1765,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.12,
+      "hit": 8,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 26,
+      "hitRate": 0.2353,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.13,
+      "hit": 9,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 25,
+      "hitRate": 0.2647,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.14,
+      "hit": 13,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 21,
+      "hitRate": 0.3824,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.15,
+      "hit": 15,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 19,
+      "hitRate": 0.4412,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.16,
+      "hit": 15,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 19,
+      "hitRate": 0.4412,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.17,
+      "hit": 18,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 16,
+      "hitRate": 0.5294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.18,
+      "hit": 18,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 16,
+      "hitRate": 0.5294,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.19,
+      "hit": 21,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 13,
+      "hitRate": 0.6176,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.2,
+      "hit": 22,
+      "falseHit": 0,
+      "coldFalseHit": 0,
+      "miss": 12,
+      "hitRate": 0.6471,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0
+    },
+    {
+      "threshold": 0.21,
+      "hit": 23,
+      "falseHit": 0,
+      "coldFalseHit": 1,
+      "miss": 11,
+      "hitRate": 0.6765,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0294
+    },
+    {
+      "threshold": 0.22,
+      "hit": 26,
+      "falseHit": 0,
+      "coldFalseHit": 1,
+      "miss": 8,
+      "hitRate": 0.7647,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0294
+    },
+    {
+      "threshold": 0.23,
+      "hit": 26,
+      "falseHit": 0,
+      "coldFalseHit": 2,
+      "miss": 8,
+      "hitRate": 0.7647,
+      "falseHitRate": 0.0,
+      "coldFalseHitRate": 0.0588
+    },
+    {
+      "threshold": 0.24,
+      "hit": 26,
+      "falseHit": 1,
+      "coldFalseHit": 4,
+      "miss": 7,
+      "hitRate": 0.7647,
+      "falseHitRate": 0.0294,
+      "coldFalseHitRate": 0.1176
+    },
+    {
+      "threshold": 0.25,
+      "hit": 27,
+      "falseHit": 1,
+      "coldFalseHit": 4,
+      "miss": 6,
+      "hitRate": 0.7941,
+      "falseHitRate": 0.0294,
+      "coldFalseHitRate": 0.1176
+    },
+    {
+      "threshold": 0.26,
+      "hit": 27,
+      "falseHit": 1,
+      "coldFalseHit": 4,
+      "miss": 6,
+      "hitRate": 0.7941,
+      "falseHitRate": 0.0294,
+      "coldFalseHitRate": 0.1176
+    },
+    {
+      "threshold": 0.27,
+      "hit": 29,
+      "falseHit": 1,
+      "coldFalseHit": 7,
+      "miss": 4,
+      "hitRate": 0.8529,
+      "falseHitRate": 0.0294,
+      "coldFalseHitRate": 0.2059
+    },
+    {
+      "threshold": 0.28,
+      "hit": 30,
+      "falseHit": 1,
+      "coldFalseHit": 7,
+      "miss": 3,
+      "hitRate": 0.8824,
+      "falseHitRate": 0.0294,
+      "coldFalseHitRate": 0.2059
+    },
+    {
+      "threshold": 0.29,
+      "hit": 31,
+      "falseHit": 1,
+      "coldFalseHit": 8,
+      "miss": 2,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0294,
+      "coldFalseHitRate": 0.2353
+    },
+    {
+      "threshold": 0.3,
+      "hit": 31,
+      "falseHit": 1,
+      "coldFalseHit": 12,
+      "miss": 2,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0294,
+      "coldFalseHitRate": 0.3529
+    },
+    {
+      "threshold": 0.31,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 14,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.4118
+    },
+    {
+      "threshold": 0.32,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 20,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.5882
+    },
+    {
+      "threshold": 0.33,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 24,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.7059
+    },
+    {
+      "threshold": 0.34,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 24,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.7059
+    },
+    {
+      "threshold": 0.35,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 26,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.7647
+    },
+    {
+      "threshold": 0.36,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 29,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.8529
+    },
+    {
+      "threshold": 0.37,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 30,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.8824
+    },
+    {
+      "threshold": 0.38,
+      "hit": 31,
+      "falseHit": 2,
+      "coldFalseHit": 31,
+      "miss": 1,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0588,
+      "coldFalseHitRate": 0.9118
+    },
+    {
+      "threshold": 0.39,
+      "hit": 31,
+      "falseHit": 3,
+      "coldFalseHit": 32,
+      "miss": 0,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0882,
+      "coldFalseHitRate": 0.9412
+    },
+    {
+      "threshold": 0.4,
+      "hit": 31,
+      "falseHit": 3,
+      "coldFalseHit": 34,
+      "miss": 0,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0882,
+      "coldFalseHitRate": 1.0
+    },
+    {
+      "threshold": 0.41,
+      "hit": 31,
+      "falseHit": 3,
+      "coldFalseHit": 34,
+      "miss": 0,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0882,
+      "coldFalseHitRate": 1.0
+    },
+    {
+      "threshold": 0.42,
+      "hit": 31,
+      "falseHit": 3,
+      "coldFalseHit": 34,
+      "miss": 0,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0882,
+      "coldFalseHitRate": 1.0
+    },
+    {
+      "threshold": 0.43,
+      "hit": 31,
+      "falseHit": 3,
+      "coldFalseHit": 34,
+      "miss": 0,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0882,
+      "coldFalseHitRate": 1.0
+    },
+    {
+      "threshold": 0.44,
+      "hit": 31,
+      "falseHit": 3,
+      "coldFalseHit": 34,
+      "miss": 0,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0882,
+      "coldFalseHitRate": 1.0
+    },
+    {
+      "threshold": 0.45,
+      "hit": 31,
+      "falseHit": 3,
+      "coldFalseHit": 34,
+      "miss": 0,
+      "hitRate": 0.9118,
+      "falseHitRate": 0.0882,
+      "coldFalseHitRate": 1.0
+    }
+  ],
+  "probes": [
+    {
+      "probeId": "i01-v1",
+      "intentId": "i01",
+      "axis": "표현",
+      "query": "청주 관광지 추천",
+      "top1IntentId": "i01",
+      "top1Query": "청주 가볼 만한 곳",
+      "top1Distance": 0.0996,
+      "top1Correct": true,
+      "ownDistance": 0.0996,
+      "nearestWrongIntentId": "i08",
+      "nearestWrongQuery": "충북 박물관 추천",
+      "nearestWrongDistance": 0.2624
+    },
+    {
+      "probeId": "i01-v2",
+      "intentId": "i01",
+      "axis": "띄어쓰기",
+      "query": "청주에서 가볼만한곳",
+      "top1IntentId": "i01",
+      "top1Query": "청주 가볼 만한 곳",
+      "top1Distance": 0.0158,
+      "top1Correct": true,
+      "ownDistance": 0.0158,
+      "nearestWrongIntentId": "i02",
+      "nearestWrongQuery": "충주 가볼 만한 곳",
+      "nearestWrongDistance": 0.2057
+    },
+    {
+      "probeId": "i02-v1",
+      "intentId": "i02",
+      "axis": "표현",
+      "query": "충주 관광지 추천",
+      "top1IntentId": "i02",
+      "top1Query": "충주 가볼 만한 곳",
+      "top1Distance": 0.079,
+      "top1Correct": true,
+      "ownDistance": 0.079,
+      "nearestWrongIntentId": "i08",
+      "nearestWrongQuery": "충북 박물관 추천",
+      "nearestWrongDistance": 0.2215
+    },
+    {
+      "probeId": "i02-v2",
+      "intentId": "i02",
+      "axis": "구어체",
+      "query": "충주 놀러 갈 만한 데",
+      "top1IntentId": "i02",
+      "top1Query": "충주 가볼 만한 곳",
+      "top1Distance": 0.144,
+      "top1Correct": true,
+      "ownDistance": 0.144,
+      "nearestWrongIntentId": "i01",
+      "nearestWrongQuery": "청주 가볼 만한 곳",
+      "nearestWrongDistance": 0.2617
+    },
+    {
+      "probeId": "i03-v1",
+      "intentId": "i03",
+      "axis": "지역표기",
+      "query": "충청북도 캠핑장 알려줘",
+      "top1IntentId": "i03",
+      "top1Query": "충북 캠핑장 추천",
+      "top1Distance": 0.1257,
+      "top1Correct": true,
+      "ownDistance": 0.1257,
+      "nearestWrongIntentId": "i04",
+      "nearestWrongQuery": "강원 캠핑장 추천",
+      "nearestWrongDistance": 0.2934
+    },
+    {
+      "probeId": "i03-v2",
+      "intentId": "i03",
+      "axis": "문장형",
+      "query": "충북에서 캠핑하기 좋은 곳",
+      "top1IntentId": "i03",
+      "top1Query": "충북 캠핑장 추천",
+      "top1Distance": 0.0731,
+      "top1Correct": true,
+      "ownDistance": 0.0731,
+      "nearestWrongIntentId": "i08",
+      "nearestWrongQuery": "충북 박물관 추천",
+      "nearestWrongDistance": 0.2652
+    },
+    {
+      "probeId": "i04-v1",
+      "intentId": "i04",
+      "axis": "지역표기",
+      "query": "강원도 캠핑장 알려줘",
+      "top1IntentId": "i04",
+      "top1Query": "강원 캠핑장 추천",
+      "top1Distance": 0.1304,
+      "top1Correct": true,
+      "ownDistance": 0.1304,
+      "nearestWrongIntentId": "i03",
+      "nearestWrongQuery": "충북 캠핑장 추천",
+      "nearestWrongDistance": 0.2908
+    },
+    {
+      "probeId": "i05-v1",
+      "intentId": "i05",
+      "axis": "문장형",
+      "query": "겨울 축제 뭐가 있어?",
+      "top1IntentId": "i05",
+      "top1Query": "겨울에 열리는 축제 알려줘",
+      "top1Distance": 0.0857,
+      "top1Correct": true,
+      "ownDistance": 0.0857,
+      "nearestWrongIntentId": "i06",
+      "nearestWrongQuery": "여름에 열리는 축제 알려줘",
+      "nearestWrongDistance": 0.311
+    },
+    {
+      "probeId": "i05-v2",
+      "intentId": "i05",
+      "axis": "표현",
+      "query": "겨울철 축제 추천",
+      "top1IntentId": "i05",
+      "top1Query": "겨울에 열리는 축제 알려줘",
+      "top1Distance": 0.1178,
+      "top1Correct": true,
+      "ownDistance": 0.1178,
+      "nearestWrongIntentId": "i06",
+      "nearestWrongQuery": "여름에 열리는 축제 알려줘",
+      "nearestWrongDistance": 0.294
+    },
+    {
+      "probeId": "i06-v1",
+      "intentId": "i06",
+      "axis": "문장형",
+      "query": "여름 축제 뭐가 있어?",
+      "top1IntentId": "i06",
+      "top1Query": "여름에 열리는 축제 알려줘",
+      "top1Distance": 0.0753,
+      "top1Correct": true,
+      "ownDistance": 0.0753,
+      "nearestWrongIntentId": "i05",
+      "nearestWrongQuery": "겨울에 열리는 축제 알려줘",
+      "nearestWrongDistance": 0.3133
+    },
+    {
+      "probeId": "i07-v1",
+      "intentId": "i07",
+      "axis": "지역표기",
+      "query": "충청북도에서 하는 축제",
+      "top1IntentId": "i07",
+      "top1Query": "충북 축제 일정",
+      "top1Distance": 0.1313,
+      "top1Correct": true,
+      "ownDistance": 0.1313,
+      "nearestWrongIntentId": "i08",
+      "nearestWrongQuery": "충북 박물관 추천",
+      "nearestWrongDistance": 0.3181
+    },
+    {
+      "probeId": "i08-v1",
+      "intentId": "i08",
+      "axis": "문장형",
+      "query": "충청북도 박물관 어디 있어?",
+      "top1IntentId": "i08",
+      "top1Query": "충북 박물관 추천",
+      "top1Distance": 0.1483,
+      "top1Correct": true,
+      "ownDistance": 0.1483,
+      "nearestWrongIntentId": "i07",
+      "nearestWrongQuery": "충북 축제 일정",
+      "nearestWrongDistance": 0.3469
+    },
+    {
+      "probeId": "i09-v1",
+      "intentId": "i09",
+      "axis": "표현",
+      "query": "어린이랑 갈 만한 실내 장소",
+      "top1IntentId": "i09",
+      "top1Query": "아이와 함께 가기 좋은 실내 시설",
+      "top1Distance": 0.1392,
+      "top1Correct": true,
+      "ownDistance": 0.1392,
+      "nearestWrongIntentId": "i23",
+      "nearestWrongQuery": "반려동물과 함께 갈 수 있는 곳",
+      "nearestWrongDistance": 0.357
+    },
+    {
+      "probeId": "i09-v2",
+      "intentId": "i09",
+      "axis": "구어체",
+      "query": "애들 데리고 갈 실내 관광지",
+      "top1IntentId": "i09",
+      "top1Query": "아이와 함께 가기 좋은 실내 시설",
+      "top1Distance": 0.2722,
+      "top1Correct": true,
+      "ownDistance": 0.2722,
+      "nearestWrongIntentId": "i20",
+      "nearestWrongQuery": "비 오는 날 갈 만한 곳",
+      "nearestWrongDistance": 0.3514
+    },
+    {
+      "probeId": "i10-v1",
+      "intentId": "i10",
+      "axis": "표현",
+      "query": "혼자 여행하기 좋은 장소",
+      "top1IntentId": "i10",
+      "top1Query": "혼자 조용히 쉴 수 있는 곳",
+      "top1Distance": 0.2425,
+      "top1Correct": true,
+      "ownDistance": 0.2425,
+      "nearestWrongIntentId": "i14",
+      "nearestWrongQuery": "제주도 여행지 추천",
+      "nearestWrongDistance": 0.3214
+    },
+    {
+      "probeId": "i11-v1",
+      "intentId": "i11",
+      "axis": "표현",
+      "query": "바다 전망이 좋은 해변",
+      "top1IntentId": "i11",
+      "top1Query": "바다가 보이는 해수욕장",
+      "top1Distance": 0.2665,
+      "top1Correct": true,
+      "ownDistance": 0.2665,
+      "nearestWrongIntentId": "i14",
+      "nearestWrongQuery": "제주도 여행지 추천",
+      "nearestWrongDistance": 0.3646
+    },
+    {
+      "probeId": "i11-v2",
+      "intentId": "i11",
+      "axis": "축약",
+      "query": "해수욕장 추천해줘",
+      "top1IntentId": "i11",
+      "top1Query": "바다가 보이는 해수욕장",
+      "top1Distance": 0.2124,
+      "top1Correct": true,
+      "ownDistance": 0.2124,
+      "nearestWrongIntentId": "i14",
+      "nearestWrongQuery": "제주도 여행지 추천",
+      "nearestWrongDistance": 0.3142
+    },
+    {
+      "probeId": "i12-v1",
+      "intentId": "i12",
+      "axis": "상위어",
+      "query": "문화재가 있는 장소",
+      "top1IntentId": "i12",
+      "top1Query": "역사 유적을 볼 수 있는 곳",
+      "top1Distance": 0.2666,
+      "top1Correct": true,
+      "ownDistance": 0.2666,
+      "nearestWrongIntentId": "i08",
+      "nearestWrongQuery": "충북 박물관 추천",
+      "nearestWrongDistance": 0.3957
+    },
+    {
+      "probeId": "i12-v2",
+      "intentId": "i12",
+      "axis": "표현",
+      "query": "유적지 관광 추천",
+      "top1IntentId": "i14",
+      "top1Query": "제주도 여행지 추천",
+      "top1Distance": 0.2347,
+      "top1Correct": false,
+      "ownDistance": 0.2441,
+      "nearestWrongIntentId": "i14",
+      "nearestWrongQuery": "제주도 여행지 추천",
+      "nearestWrongDistance": 0.2347
+    },
+    {
+      "probeId": "i13-v1",
+      "intentId": "i13",
+      "axis": "구어체",
+      "query": "온천욕 할 수 있는 데",
+      "top1IntentId": "i13",
+      "top1Query": "온천에서 쉴 수 있는 곳",
+      "top1Distance": 0.1631,
+      "top1Correct": true,
+      "ownDistance": 0.1631,
+      "nearestWrongIntentId": "i10",
+      "nearestWrongQuery": "혼자 조용히 쉴 수 있는 곳",
+      "nearestWrongDistance": 0.3771
+    },
+    {
+      "probeId": "i13-v2",
+      "intentId": "i13",
+      "axis": "표현",
+      "query": "온천 여행지 추천",
+      "top1IntentId": "i13",
+      "top1Query": "온천에서 쉴 수 있는 곳",
+      "top1Distance": 0.2189,
+      "top1Correct": true,
+      "ownDistance": 0.2189,
+      "nearestWrongIntentId": "i14",
+      "nearestWrongQuery": "제주도 여행지 추천",
+      "nearestWrongDistance": 0.24
+    },
+    {
+      "probeId": "i14-v1",
+      "intentId": "i14",
+      "axis": "지역표기",
+      "query": "제주 가볼 만한 관광지",
+      "top1IntentId": "i14",
+      "top1Query": "제주도 여행지 추천",
+      "top1Distance": 0.1185,
+      "top1Correct": true,
+      "ownDistance": 0.1185,
+      "nearestWrongIntentId": "i01",
+      "nearestWrongQuery": "청주 가볼 만한 곳",
+      "nearestWrongDistance": 0.3011
+    },
+    {
+      "probeId": "i15-v1",
+      "intentId": "i15",
+      "axis": "표현",
+      "query": "산 오르기 좋은 곳 추천",
+      "top1IntentId": "i15",
+      "top1Query": "등산하기 좋은 산",
+      "top1Distance": 0.1951,
+      "top1Correct": true,
+      "ownDistance": 0.1951,
+      "nearestWrongIntentId": "i16",
+      "nearestWrongQuery": "걷기 좋은 산책로",
+      "nearestWrongDistance": 0.2964
+    },
+    {
+      "probeId": "i15-v2",
+      "intentId": "i15",
+      "axis": "축약",
+      "query": "등산 코스 알려줘",
+      "top1IntentId": "i15",
+      "top1Query": "등산하기 좋은 산",
+      "top1Distance": 0.2111,
+      "top1Correct": true,
+      "ownDistance": 0.2111,
+      "nearestWrongIntentId": "i16",
+      "nearestWrongQuery": "걷기 좋은 산책로",
+      "nearestWrongDistance": 0.3963
+    },
+    {
+      "probeId": "i16-v1",
+      "intentId": "i16",
+      "axis": "표현",
+      "query": "산책하기 좋은 둘레길 추천",
+      "top1IntentId": "i16",
+      "top1Query": "걷기 좋은 산책로",
+      "top1Distance": 0.2027,
+      "top1Correct": true,
+      "ownDistance": 0.2027,
+      "nearestWrongIntentId": "i15",
+      "nearestWrongQuery": "등산하기 좋은 산",
+      "nearestWrongDistance": 0.3119
+    },
+    {
+      "probeId": "i17-v1",
+      "intentId": "i17",
+      "axis": "표현",
+      "query": "가을 단풍 명소 추천",
+      "top1IntentId": "i17",
+      "top1Query": "단풍 구경하기 좋은 곳",
+      "top1Distance": 0.1608,
+      "top1Correct": true,
+      "ownDistance": 0.1608,
+      "nearestWrongIntentId": "i14",
+      "nearestWrongQuery": "제주도 여행지 추천",
+      "nearestWrongDistance": 0.3287
+    },
+    {
+      "probeId": "i18-v1",
+      "intentId": "i18",
+      "axis": "표현",
+      "query": "봄 벚꽃 명소 추천",
+      "top1IntentId": "i18",
+      "top1Query": "벚꽃 구경하기 좋은 곳",
+      "top1Distance": 0.1829,
+      "top1Correct": true,
+      "ownDistance": 0.1829,
+      "nearestWrongIntentId": "i14",
+      "nearestWrongQuery": "제주도 여행지 추천",
+      "nearestWrongDistance": 0.3571
+    },
+    {
+      "probeId": "i19-v1",
+      "intentId": "i19",
+      "axis": "표현",
+      "query": "밤에 가기 좋은 야경 명소",
+      "top1IntentId": "i19",
+      "top1Query": "야경이 예쁜 곳",
+      "top1Distance": 0.1643,
+      "top1Correct": true,
+      "ownDistance": 0.1643,
+      "nearestWrongIntentId": "i02",
+      "nearestWrongQuery": "충주 가볼 만한 곳",
+      "nearestWrongDistance": 0.3261
+    },
+    {
+      "probeId": "i20-v1",
+      "intentId": "i20",
+      "axis": "표현",
+      "query": "우천 시 실내 관광지 추천",
+      "top1IntentId": "i08",
+      "top1Query": "충북 박물관 추천",
+      "top1Distance": 0.3816,
+      "top1Correct": false,
+      "ownDistance": 0.4296,
+      "nearestWrongIntentId": "i08",
+      "nearestWrongQuery": "충북 박물관 추천",
+      "nearestWrongDistance": 0.3816
+    },
+    {
+      "probeId": "i21-v1",
+      "intentId": "i21",
+      "axis": "문장형",
+      "query": "대전에서 가볼 만한 곳",
+      "top1IntentId": "i21",
+      "top1Query": "대전 관광지",
+      "top1Distance": 0.1392,
+      "top1Correct": true,
+      "ownDistance": 0.1392,
+      "nearestWrongIntentId": "i01",
+      "nearestWrongQuery": "청주 가볼 만한 곳",
+      "nearestWrongDistance": 0.2805
+    },
+    {
+      "probeId": "i22-v1",
+      "intentId": "i22",
+      "axis": "문장형",
+      "query": "부산에서 가볼 만한 곳",
+      "top1IntentId": "i22",
+      "top1Query": "부산 관광지",
+      "top1Distance": 0.1821,
+      "top1Correct": true,
+      "ownDistance": 0.1821,
+      "nearestWrongIntentId": "i01",
+      "nearestWrongQuery": "청주 가볼 만한 곳",
+      "nearestWrongDistance": 0.3145
+    },
+    {
+      "probeId": "i23-v1",
+      "intentId": "i23",
+      "axis": "표현",
+      "query": "강아지 데리고 갈 만한 여행지",
+      "top1IntentId": "i23",
+      "top1Query": "반려동물과 함께 갈 수 있는 곳",
+      "top1Distance": 0.2872,
+      "top1Correct": true,
+      "ownDistance": 0.2872,
+      "nearestWrongIntentId": "i20",
+      "nearestWrongQuery": "비 오는 날 갈 만한 곳",
+      "nearestWrongDistance": 0.3248
+    },
+    {
+      "probeId": "i24-v1",
+      "intentId": "i24",
+      "axis": "구어체",
+      "query": "공짜로 볼 수 있는 곳",
+      "top1IntentId": "i12",
+      "top1Query": "역사 유적을 볼 수 있는 곳",
+      "top1Distance": 0.3083,
+      "top1Correct": false,
+      "ownDistance": 0.3276,
+      "nearestWrongIntentId": "i12",
+      "nearestWrongQuery": "역사 유적을 볼 수 있는 곳",
+      "nearestWrongDistance": 0.3083
+    },
+    {
+      "probeId": "i24-v2",
+      "intentId": "i24",
+      "axis": "표현",
+      "query": "무료 관람 가능한 곳",
+      "top1IntentId": "i24",
+      "top1Query": "입장료가 무료인 관광지",
+      "top1Distance": 0.1835,
+      "top1Correct": true,
+      "ownDistance": 0.1835,
+      "nearestWrongIntentId": "i12",
+      "nearestWrongQuery": "역사 유적을 볼 수 있는 곳",
+      "nearestWrongDistance": 0.3405
+    }
+  ]
+}

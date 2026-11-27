@@ -1,0 +1,10 @@
+﻿{
+    "manifestSha256":  "0c8c3ffcbf1098ac524ef0757dd837676742a0f53bf763e66ac5a7739edcf659",
+    "summarySha256":  "fc43898eaffe144ab3d67088c4ede5fa23255b873167a5002b13df43b1b71995",
+    "utc":  "2026-11-14T15:24:02.4171015Z",
+    "stamp":  "261114",
+    "doneSha256":  "fcb946d416f28cf6d0281e3f0d260e7d46ebf59d27c68fc86d4b1ddc1ecfe7b5",
+    "folder":  "_docs/reports/raw/261114-arrival-dx-blocking-tvirt-rps300-obs1-imp0-r1",
+    "key":  "dx-blocking-tvirt-rps300-obs1-imp0-r1",
+    "promSha256":  "74670b99abd840947f0395ad68de6da0caf467ca3431d95627fc4a26c721f80c"
+}

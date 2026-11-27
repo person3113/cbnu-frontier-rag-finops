@@ -1,0 +1,33 @@
+{
+    "rates":  {
+                  "m7i-flex.large":  {
+                                         "memory":  "8 GiB",
+                                         "priceUsdPerHour":  0.11771,
+                                         "rateCode":  "G8QSFBSEDGM5RXM8.JRTCKXETXF.6YS6EN2CT7",
+                                         "vCpu":  "2"
+                                     },
+                  "t4g.small":  {
+                                    "memory":  "2 GiB",
+                                    "priceUsdPerHour":  0.0208,
+                                    "rateCode":  "AW8AKUMZKQEQXMSZ.JRTCKXETXF.6YS6EN2CT7",
+                                    "vCpu":  "2"
+                                },
+                  "c7i-flex.large":  {
+                                         "memory":  "4 GiB",
+                                         "priceUsdPerHour":  0.09576,
+                                         "rateCode":  "DX34YRUHWYUKRW37.JRTCKXETXF.6YS6EN2CT7",
+                                         "vCpu":  "2"
+                                     }
+              },
+    "queriedAt":  "2026-11-13T10:34:29.0827353Z",
+    "source":  "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Seoul)/Linux/index.json",
+    "sourceSha256":  "a2bfb4813694e62da05698fb4e687cc0069fa8be8c6e39b0df335231acea1a35",
+    "manifest":  {
+                     "serviceId":  "ec2",
+                     "accessType":  "publish",
+                     "hawkFilePublicationDate":  "2026-11-10T17:38:52Z",
+                     "ETLIngestionTriggerDate":  "2026-11-10T17:38:52Z",
+                     "currencyCode":  "USD",
+                     "source":  "ec2-ondemand-without-sec-sel"
+                 }
+}

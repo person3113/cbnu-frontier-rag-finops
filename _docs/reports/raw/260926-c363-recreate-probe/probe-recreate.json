@@ -1,0 +1,78 @@
+{
+  "issue": 363,
+  "generatedAt": "2026-09-26T09:33:30+09:00",
+  "chroma": {
+    "host": "localhost",
+    "port": 8001,
+    "server": "1.0.0"
+  },
+  "embeddingModel": "dragonkue/multilingual-e5-small-ko-v2",
+  "parameters": {
+    "steps": 300,
+    "repeats": 3,
+    "queryThreads": 4,
+    "warmup": 24,
+    "variants": 15,
+    "s0Insertions": 5234
+  },
+  "roundContext": [
+    {
+      "variant": "충주 놀러 갈 만한 데",
+      "offsetSeconds": 9.2,
+      "entriesBefore": 123
+    },
+    {
+      "variant": "겨울철 축제 추천",
+      "offsetSeconds": 9.22,
+      "entriesBefore": 124
+    },
+    {
+      "variant": "충청북도 캠핑장 알려줘",
+      "offsetSeconds": 9.36,
+      "entriesBefore": 126
+    },
+    {
+      "variant": "청주 관광지 추천",
+      "offsetSeconds": 9.42,
+      "entriesBefore": 130
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "recreate",
+      "repeat": 1,
+      "deletedBefore": 5258,
+      "finalCount": 324,
+      "queries": 23910,
+      "seconds": 259.0,
+      "anomalies": 0,
+      "steps": [],
+      "variants": [],
+      "anomalyRows": []
+    },
+    {
+      "scenario": "recreate",
+      "repeat": 2,
+      "deletedBefore": 5258,
+      "finalCount": 324,
+      "queries": 23947,
+      "seconds": 260.0,
+      "anomalies": 0,
+      "steps": [],
+      "variants": [],
+      "anomalyRows": []
+    },
+    {
+      "scenario": "recreate",
+      "repeat": 3,
+      "deletedBefore": 5258,
+      "finalCount": 324,
+      "queries": 23938,
+      "seconds": 259.3,
+      "anomalies": 0,
+      "steps": [],
+      "variants": [],
+      "anomalyRows": []
+    }
+  ]
+}

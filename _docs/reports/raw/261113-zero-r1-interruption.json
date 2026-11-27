@@ -1,0 +1,14 @@
+{
+  "interruptedAt": "2026-11-13T03:44:27.874090+00:00",
+  "reason": "User leaving and network disconnect expected; stopped local launcher before bulk requests and destroyed managed compute.",
+  "issue": 485,
+  "draftPr": 486,
+  "codeCommit": "a9f666c",
+  "pilotManifest": "_docs/reports/raw/261113-zero-manifest-m7-pilot.json",
+  "pilotLedgerEntries": 0,
+  "actualArrivalRequestsSent": 0,
+  "selectedRate": null,
+  "mainRoundsExecuted": 0,
+  "finalActiveInstances": [],
+  "resume": "Use a fresh RunId; do not treat this interrupted setup as a passed pilot. Recheck remaining cumulative45-minute/500-KRW budget before startup; first setup used approximately10minutes. Preserve source commit/generator hashes or build a fresh manifest."
+}

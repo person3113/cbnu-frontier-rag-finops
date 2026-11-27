@@ -1,0 +1,115 @@
+{
+  "issue": 364,
+  "command": "isolated",
+  "generatedAt": "2026-09-25T18:12:01+09:00",
+  "ragResult": "_docs\\reports\\raw\\260925-c364-delete-probe\\rag.json",
+  "nearestDistancePercentiles": {
+    "p50": 0.2694,
+    "p90": 0.3328,
+    "p99": 0.3749,
+    "p99.9": 0.412
+  },
+  "unreachable": [
+    {
+      "id": "2519149#0",
+      "unreachableInRuns": [
+        0,
+        140,
+        500,
+        5000
+      ],
+      "nearestDistance": 0.4211,
+      "percentile": 99.95
+    },
+    {
+      "id": "2514424#0",
+      "unreachableInRuns": [
+        0,
+        140,
+        2000
+      ],
+      "nearestDistance": 0.4307,
+      "percentile": 99.99
+    },
+    {
+      "id": "1956010#1",
+      "unreachableInRuns": [
+        0,
+        140,
+        500
+      ],
+      "nearestDistance": 0.4143,
+      "percentile": 99.92
+    },
+    {
+      "id": "126425#1",
+      "unreachableInRuns": [
+        500,
+        2000,
+        5000
+      ],
+      "nearestDistance": 0.4251,
+      "percentile": 99.96
+    },
+    {
+      "id": "2744480#0",
+      "unreachableInRuns": [
+        0,
+        500
+      ],
+      "nearestDistance": 0.3352,
+      "percentile": 90.92
+    },
+    {
+      "id": "1954341#0",
+      "unreachableInRuns": [
+        140,
+        2000
+      ],
+      "nearestDistance": 0.2909,
+      "percentile": 65.5
+    },
+    {
+      "id": "2740087#0",
+      "unreachableInRuns": [
+        500,
+        2000
+      ],
+      "nearestDistance": 0.3525,
+      "percentile": 96.08
+    },
+    {
+      "id": "2908949#0",
+      "unreachableInRuns": [
+        500,
+        5000
+      ],
+      "nearestDistance": 0.386,
+      "percentile": 99.48
+    },
+    {
+      "id": "125926#1",
+      "unreachableInRuns": [
+        0
+      ],
+      "nearestDistance": 0.3928,
+      "percentile": 99.69
+    },
+    {
+      "id": "1955405#1",
+      "unreachableInRuns": [
+        140
+      ],
+      "nearestDistance": 0.3487,
+      "percentile": 95.23
+    },
+    {
+      "id": "1619527#0",
+      "unreachableInRuns": [
+        500
+      ],
+      "nearestDistance": 0.3526,
+      "percentile": 96.1
+    }
+  ]
+}

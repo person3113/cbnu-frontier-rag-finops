@@ -1,0 +1,99 @@
+{
+  "manifestVersion": 1,
+  "createdAt": "2026-11-10T00:39:17Z",
+  "issue": 458,
+  "note": "#406 대표 A·C·D 비교 기준선 (m3: m2 이미지 cd9fb8c0이 ECR 3세대 정책으로 만료돼, apps/api·apps/ai/app diff 0인 main 78773861 이미지로 고정)",
+  "repoHead": "78773861ef2fd021eaf100c390611d8506644f0a",
+  "images": {
+    "api": {
+      "repository": "cbnu-frontier-api",
+      "tag": "78773861ef2fd021eaf100c390611d8506644f0a",
+      "digest": "sha256:cfd1297a911e051a50345bea7407173e9c0a53b59e94ebd56ff6fa8f1332f5fe"
+    },
+    "ai": {
+      "repository": "cbnu-frontier-ai",
+      "tag": "78773861ef2fd021eaf100c390611d8506644f0a",
+      "digest": "sha256:ea6a43d579e3eb228c0498e0dd78f63863d229a2db00e68d0e7d06e3d3aa9316"
+    }
+  },
+  "inputs": {
+    "queries": {
+      "file": "load-queries.txt",
+      "sha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+      "lines": 100
+    },
+    "chunks": {
+      "dir": "data\\raw\\measurement-459-m1-261106",
+      "files": {
+        "cultural-events.jsonl": "1e4c080816ca249f61e2125d92eef4e999aa2312f34588005c1812553eb1423a",
+        "tourist-spots.jsonl": "7e9cbc72a92bf205c7421a20b23b94d1b3d0f1ff00f1b5b5d26e83451e5f2881"
+      },
+      "combinedSha256": "bfc4ddf7acabd5662f5970ca59348b0b0f6f21abdd782ff454cc8980ae308ac0",
+      "expectedDocuments": 25873
+    },
+    "scenarioSha256": "ec60de404d4af5a00fe37b2524f62767fcae409111570e3decea1b4e547f8dc4"
+  },
+  "profile": {
+    "vusers": 1000,
+    "processes": 10,
+    "durationSec": 870,
+    "rampInit": 100,
+    "rampStep": 100,
+    "rampIntervalMs": 30000,
+    "thinkMs": 3000,
+    "thinkJitterMs": 500,
+    "windowSec": [
+      390,
+      870
+    ],
+    "maxRequests": 348000
+  },
+  "stub": {
+    "LLM_STUB_LATENCY_MS": "1100",
+    "EMBEDDING_MAX_CONCURRENCY": "2",
+    "RETRIEVAL_MAX_DISTANCE": "2.0"
+  },
+  "hosts": {
+    "app": "m7i-flex.large",
+    "ai": "c7i-flex.large",
+    "edge": "t4g.small",
+    "loadgen": "c7i-flex.large",
+    "broker": "c7i-flex.large",
+    "obs": "t4g.small"
+  },
+  "runtime": {
+    "apiBaseImage": "eclipse-temurin:25-jre",
+    "apiMemLimit": "2048m",
+    "apiMaxRamPercentage": "75.0",
+    "waitTimeout": "PT5S",
+    "aiRequestTimeout": "PT4S",
+    "retry": "1",
+    "capacity": "10",
+    "connectionPools": "hikari=default(10, 추천 경로 미사용) · ai-client=JDK HttpClient 기본(상한 없음)",
+    "jvmVersion": "25.0.5+8-LTS",
+    "jvmPinnedFrom": "261110-config-dx-blocking-tvirt-vu1000-obs1-imp0-r1.json"
+  },
+  "observability": {
+    "prometheusImage": "prom/prometheus:v3.5.0",
+    "grafanaImage": "grafana/grafana:12.2.0",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "4s",
+    "dockerStatsIntervalSec": 3,
+    "cloudwatchPeriodSec": 300
+  },
+  "limits": {
+    "issueRounds": {
+      "416": 4,
+      "459": 8,
+      "460": 10,
+      "406": 6,
+      "461": 4
+    },
+    "totalRounds": 32,
+    "roundMaxSeconds": 1200,
+    "roundMaxRequests": 500000,
+    "totalMaxRequests": 16000000,
+    "smokeRounds": 12,
+    "stackWallClockHours": 16
+  }
+}

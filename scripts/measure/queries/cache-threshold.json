@@ -1,0 +1,209 @@
+{
+  "version": "cache-threshold-v1",
+  "note": "#32(Q-5) 시맨틱 캐시 임계값 T 회차의 입력. 의도(intent) 하나가 캐시에 심긴 질의 1건과 같은 의도의 변형 질의들로 이루어진다. 정답은 라벨링이 아니라 '의도 묶음' 설계 자체에서 나온다 — 변형 질의의 top-1이 자기 의도의 캐시 엔트리면 히트, 다른 의도면 오히트다. confusable은 채점에 쓰지 않고 오히트의 성격을 분류하는 라벨이다.",
+  "axes": {
+    "표현": "같은 뜻의 다른 어휘·조사·어미",
+    "문장형": "질문문 ↔ 키워드 나열",
+    "구어체": "말하듯 줄인 표기",
+    "띄어쓰기": "표기 차이만",
+    "상위어": "구체어 ↔ 상위 범주어",
+    "지역표기": "충북 ↔ 충청북도 같은 같은 지역의 다른 표기",
+    "축약": "수식어를 덜어낸 같은 요청"
+  },
+  "intents": [
+    {
+      "id": "i01",
+      "cached": "청주 가볼 만한 곳",
+      "confusable": ["i02"],
+      "confusableAxis": "지역",
+      "note": "#275 s01",
+      "variants": [
+        { "id": "i01-v1", "query": "청주 관광지 추천", "axis": "표현" },
+        { "id": "i01-v2", "query": "청주에서 가볼만한곳", "axis": "띄어쓰기" }
+      ]
+    },
+    {
+      "id": "i02",
+      "cached": "충주 가볼 만한 곳",
+      "confusable": ["i01"],
+      "confusableAxis": "지역",
+      "variants": [
+        { "id": "i02-v1", "query": "충주 관광지 추천", "axis": "표현" },
+        { "id": "i02-v2", "query": "충주 놀러 갈 만한 데", "axis": "구어체" }
+      ]
+    },
+    {
+      "id": "i03",
+      "cached": "충북 캠핑장 추천",
+      "confusable": ["i04"],
+      "confusableAxis": "지역",
+      "note": "#275 s09의 위험 쌍",
+      "variants": [
+        { "id": "i03-v1", "query": "충청북도 캠핑장 알려줘", "axis": "지역표기" },
+        { "id": "i03-v2", "query": "충북에서 캠핑하기 좋은 곳", "axis": "문장형" }
+      ]
+    },
+    {
+      "id": "i04",
+      "cached": "강원 캠핑장 추천",
+      "confusable": ["i03"],
+      "confusableAxis": "지역",
+      "variants": [{ "id": "i04-v1", "query": "강원도 캠핑장 알려줘", "axis": "지역표기" }]
+    },
+    {
+      "id": "i05",
+      "cached": "겨울에 열리는 축제 알려줘",
+      "confusable": ["i06"],
+      "confusableAxis": "시기",
+      "note": "#275 s03",
+      "variants": [
+        { "id": "i05-v1", "query": "겨울 축제 뭐가 있어?", "axis": "문장형" },
+        { "id": "i05-v2", "query": "겨울철 축제 추천", "axis": "표현" }
+      ]
+    },
+    {
+      "id": "i06",
+      "cached": "여름에 열리는 축제 알려줘",
+      "confusable": ["i05"],
+      "confusableAxis": "시기",
+      "variants": [{ "id": "i06-v1", "query": "여름 축제 뭐가 있어?", "axis": "문장형" }]
+    },
+    {
+      "id": "i07",
+      "cached": "충북 축제 일정",
+      "confusable": ["i08"],
+      "confusableAxis": "범주",
+      "note": "#275 s11",
+      "variants": [{ "id": "i07-v1", "query": "충청북도에서 하는 축제", "axis": "지역표기" }]
+    },
+    {
+      "id": "i08",
+      "cached": "충북 박물관 추천",
+      "confusable": ["i07"],
+      "confusableAxis": "범주",
+      "variants": [{ "id": "i08-v1", "query": "충청북도 박물관 어디 있어?", "axis": "문장형" }]
+    },
+    {
+      "id": "i09",
+      "cached": "아이와 함께 가기 좋은 실내 시설",
+      "confusable": ["i10", "i20"],
+      "confusableAxis": "대상",
+      "note": "#275 s02 · s12",
+      "variants": [
+        { "id": "i09-v1", "query": "어린이랑 갈 만한 실내 장소", "axis": "표현" },
+        { "id": "i09-v2", "query": "애들 데리고 갈 실내 관광지", "axis": "구어체" }
+      ]
+    },
+    {
+      "id": "i10",
+      "cached": "혼자 조용히 쉴 수 있는 곳",
+      "confusable": ["i09"],
+      "confusableAxis": "대상",
+      "variants": [{ "id": "i10-v1", "query": "혼자 여행하기 좋은 장소", "axis": "표현" }]
+    },
+    {
+      "id": "i11",
+      "cached": "바다가 보이는 해수욕장",
+      "note": "#275 s04",
+      "variants": [
+        { "id": "i11-v1", "query": "바다 전망이 좋은 해변", "axis": "표현" },
+        { "id": "i11-v2", "query": "해수욕장 추천해줘", "axis": "축약" }
+      ]
+    },
+    {
+      "id": "i12",
+      "cached": "역사 유적을 볼 수 있는 곳",
+      "note": "#275 s06 — 같은 의도인데 가장 멀었던 쌍",
+      "variants": [
+        { "id": "i12-v1", "query": "문화재가 있는 장소", "axis": "상위어" },
+        { "id": "i12-v2", "query": "유적지 관광 추천", "axis": "표현" }
+      ]
+    },
+    {
+      "id": "i13",
+      "cached": "온천에서 쉴 수 있는 곳",
+      "note": "#275 s07",
+      "variants": [
+        { "id": "i13-v1", "query": "온천욕 할 수 있는 데", "axis": "구어체" },
+        { "id": "i13-v2", "query": "온천 여행지 추천", "axis": "표현" }
+      ]
+    },
+    {
+      "id": "i14",
+      "cached": "제주도 여행지 추천",
+      "note": "#275 s08",
+      "variants": [{ "id": "i14-v1", "query": "제주 가볼 만한 관광지", "axis": "지역표기" }]
+    },
+    {
+      "id": "i15",
+      "cached": "등산하기 좋은 산",
+      "confusable": ["i16"],
+      "confusableAxis": "범주",
+      "variants": [
+        { "id": "i15-v1", "query": "산 오르기 좋은 곳 추천", "axis": "표현" },
+        { "id": "i15-v2", "query": "등산 코스 알려줘", "axis": "축약" }
+      ]
+    },
+    {
+      "id": "i16",
+      "cached": "걷기 좋은 산책로",
+      "confusable": ["i15"],
+      "confusableAxis": "범주",
+      "variants": [{ "id": "i16-v1", "query": "산책하기 좋은 둘레길 추천", "axis": "표현" }]
+    },
+    {
+      "id": "i17",
+      "cached": "단풍 구경하기 좋은 곳",
+      "confusable": ["i18"],
+      "confusableAxis": "시기",
+      "variants": [{ "id": "i17-v1", "query": "가을 단풍 명소 추천", "axis": "표현" }]
+    },
+    {
+      "id": "i18",
+      "cached": "벚꽃 구경하기 좋은 곳",
+      "confusable": ["i17"],
+      "confusableAxis": "시기",
+      "variants": [{ "id": "i18-v1", "query": "봄 벚꽃 명소 추천", "axis": "표현" }]
+    },
+    {
+      "id": "i19",
+      "cached": "야경이 예쁜 곳",
+      "variants": [{ "id": "i19-v1", "query": "밤에 가기 좋은 야경 명소", "axis": "표현" }]
+    },
+    {
+      "id": "i20",
+      "cached": "비 오는 날 갈 만한 곳",
+      "confusable": ["i09"],
+      "confusableAxis": "조건",
+      "variants": [{ "id": "i20-v1", "query": "우천 시 실내 관광지 추천", "axis": "표현" }]
+    },
+    {
+      "id": "i21",
+      "cached": "대전 관광지",
+      "confusable": ["i22"],
+      "confusableAxis": "지역",
+      "note": "#275 s14",
+      "variants": [{ "id": "i21-v1", "query": "대전에서 가볼 만한 곳", "axis": "문장형" }]
+    },
+    {
+      "id": "i22",
+      "cached": "부산 관광지",
+      "confusable": ["i21"],
+      "confusableAxis": "지역",
+      "variants": [{ "id": "i22-v1", "query": "부산에서 가볼 만한 곳", "axis": "문장형" }]
+    },
+    {
+      "id": "i23",
+      "cached": "반려동물과 함께 갈 수 있는 곳",
+      "variants": [{ "id": "i23-v1", "query": "강아지 데리고 갈 만한 여행지", "axis": "표현" }]
+    },
+    {
+      "id": "i24",
+      "cached": "입장료가 무료인 관광지",
+      "variants": [
+        { "id": "i24-v1", "query": "공짜로 볼 수 있는 곳", "axis": "구어체" },
+        { "id": "i24-v2", "query": "무료 관람 가능한 곳", "axis": "표현" }
+      ]
+    }
+  ]
+}

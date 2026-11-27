@@ -1,0 +1,231 @@
+{
+  "before": {
+    "source": "local:http://localhost:8080,http://localhost:8000",
+    "capturedAt": "2026-09-23T15:12:38Z",
+    "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+    "applied": {
+      "dispatch": {
+        "ai_request_timeout": "PT4S",
+        "capacity": "10",
+        "dlq_capacity": "100",
+        "impl": "inmemory",
+        "parallelism": "3",
+        "retry": "1",
+        "wait_timeout": "PT5S"
+      },
+      "aiCircuit": {
+        "enabled": "true",
+        "failure_rate_threshold": "50",
+        "minimum_number_of_calls": "5",
+        "permitted_calls_in_half_open": "3",
+        "sliding_window_size": "10",
+        "wait_duration_in_open_state": "PT10S"
+      },
+      "cache": {
+        "lookup_enabled": "false",
+        "lookup_parallelism": "16",
+        "lookup_timeout": "PT0.3S",
+        "ttl": "PT24H"
+      },
+      "llm": {
+        "provider": "stub",
+        "stub_latency_ms": "1100"
+      },
+      "embedding": {
+        "backend": "stub",
+        "max_concurrency": "2"
+      },
+      "tomcatThreadsConfigMax": 200.0,
+      "tomcatConnectionsConfigMax": 8192.0
+    },
+    "queue": {
+      "depth": {
+        "impl=inmemory": 0.0
+      },
+      "waitSeconds": {
+        "impl=inmemory": 0.0
+      },
+      "waitCount": {
+        "impl=inmemory": 0.0
+      },
+      "processSeconds": {
+        "impl=inmemory": 0.0
+      },
+      "processCount": {
+        "impl=inmemory": 0.0
+      },
+      "dispatch": {
+        "impl=inmemory,outcome=accepted": 0.0,
+        "impl=inmemory,outcome=rejected": 0.0
+      },
+      "retry": {
+        "impl=inmemory": 0.0
+      },
+      "dlq": {
+        "impl=inmemory": 0.0
+      }
+    },
+    "waiting": {
+      "pending": 0.0,
+      "waitTimeout": {
+        "(라벨 없음)": 0.0
+      },
+      "resultOrphaned": {
+        "(라벨 없음)": 0.0
+      }
+    },
+    "degraded": null,
+    "threads": {
+      "tomcatBusy": 1.0,
+      "tomcatCurrent": 10.0,
+      "tomcatConnections": 2.0,
+      "hikariActive": 0.0,
+      "hikariIdle": 10.0,
+      "hikariPending": 0.0,
+      "hikariMax": 10.0
+    },
+    "aiCircuit": {
+      "state": 0.0,
+      "transitions": {
+        "to=closed": 0.0,
+        "to=half_open": 0.0,
+        "to=open": 0.0
+      },
+      "calls": {
+        "outcome=failure": 0.0,
+        "outcome=short_circuited": 0.0,
+        "outcome=success": 0.0
+      }
+    },
+    "aiServer": {
+      "outcome": null,
+      "degraded": null,
+      "llmCall": null,
+      "cacheLookup": null
+    },
+    "roundKey": {
+      "impl": "inmemory",
+      "arm": "c",
+      "vusers": 800,
+      "parallelism": null
+    }
+  },
+  "after": {
+    "source": "local:http://localhost:8080,http://localhost:8000",
+    "capturedAt": "2026-09-23T15:20:56Z",
+    "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+    "applied": {
+      "dispatch": {
+        "ai_request_timeout": "PT4S",
+        "capacity": "10",
+        "dlq_capacity": "100",
+        "impl": "inmemory",
+        "parallelism": "3",
+        "retry": "1",
+        "wait_timeout": "PT5S"
+      },
+      "aiCircuit": {
+        "enabled": "true",
+        "failure_rate_threshold": "50",
+        "minimum_number_of_calls": "5",
+        "permitted_calls_in_half_open": "3",
+        "sliding_window_size": "10",
+        "wait_duration_in_open_state": "PT10S"
+      },
+      "cache": {
+        "lookup_enabled": "false",
+        "lookup_parallelism": "16",
+        "lookup_timeout": "PT0.3S",
+        "ttl": "PT24H"
+      },
+      "llm": {
+        "provider": "stub",
+        "stub_latency_ms": "1100"
+      },
+      "embedding": {
+        "backend": "stub",
+        "max_concurrency": "2"
+      },
+      "tomcatThreadsConfigMax": 200.0,
+      "tomcatConnectionsConfigMax": 8192.0
+    },
+    "queue": {
+      "depth": {
+        "impl=inmemory": 0.0
+      },
+      "waitSeconds": {
+        "impl=inmemory": 3564.217065545
+      },
+      "waitCount": {
+        "impl=inmemory": 1191.0
+      },
+      "processSeconds": {
+        "impl=inmemory": 1346.820848786
+      },
+      "processCount": {
+        "impl=inmemory": 1191.0
+      },
+      "dispatch": {
+        "impl=inmemory,outcome=accepted": 1191.0,
+        "impl=inmemory,outcome=rejected": 20231.0
+      },
+      "retry": {
+        "impl=inmemory": 0.0
+      },
+      "dlq": {
+        "impl=inmemory": 0.0
+      }
+    },
+    "waiting": {
+      "pending": 0.0,
+      "waitTimeout": {
+        "(라벨 없음)": 51.0
+      },
+      "resultOrphaned": {
+        "(라벨 없음)": 50.0
+      }
+    },
+    "degraded": {
+      "reason=QUEUE_SATURATED": 20231.0,
+      "reason=WAIT_TIMEOUT": 51.0
+    },
+    "threads": {
+      "tomcatBusy": 1.0,
+      "tomcatCurrent": 29.0,
+      "tomcatConnections": 2.0,
+      "hikariActive": 0.0,
+      "hikariIdle": 10.0,
+      "hikariPending": 0.0,
+      "hikariMax": 10.0
+    },
+    "aiCircuit": {
+      "state": 0.0,
+      "transitions": {
+        "to=closed": 0.0,
+        "to=half_open": 0.0,
+        "to=open": 0.0
+      },
+      "calls": {
+        "outcome=failure": 0.0,
+        "outcome=short_circuited": 0.0,
+        "outcome=success": 1191.0
+      }
+    },
+    "aiServer": {
+      "outcome": {
+        "outcome=ANSWERED": 1191.0
+      },
+      "degraded": null,
+      "llmCall": {
+        "outcome=success,provider=stub": 1191.0
+      },
+      "cacheLookup": null
+    },
+    "roundKey": {
+      "impl": "inmemory",
+      "arm": "c",
+      "vusers": 800,
+      "parallelism": null
+    }
+  }
+}

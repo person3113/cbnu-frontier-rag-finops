@@ -1,0 +1,6 @@
+# 복사해서 terraform.tfvars로 쓴다. terraform.tfvars는 .gitignore에 있다.
+alert_email = "you@example.com"
+
+# 계정 결제 통화가 KRW라면 아래 둘을 함께 바꾼다.
+# budget_currency = "KRW"
+# krw_per_usd     = 1

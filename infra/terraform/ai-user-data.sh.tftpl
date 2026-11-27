@@ -1,0 +1,311 @@
+#!/bin/bash
+#
+# AI 인스턴스 부팅 스크립트(#341). ai.tf가 templatefile()로 읽어 user_data에 넣는다.
+#
+# 상위(호출자): infra/terraform/ai.tf (aws_instance.ai)
+# 하위(협력 모듈): AL2023의 AWS CLI v2 · 인스턴스 프로파일, ssm.tf(앱과 같은 `.env`), ecr.tf(ai 이미지),
+#                  S3 `deploy/`로 실려 오는 compose 두 개(docker-compose.yml · docker-compose.ai.yml)
+# 워크플로우 단계: Spot 기동 -> [NAT 대기 · 배포 · 벡터 복원] -> 부팅 기록을 S3에 남김 -> 앱의 Spring이 8000으로 부른다
+#
+# **뼈대는 app-user-data.sh.tftpl이다.** 배포가 부팅 경로에 있는 이유, 결과를 S3로 돌려주는 이유,
+# `set -e`를 쓰지 않는 이유가 전부 같다 — 그 파일 머리말을 본다. 여기서는 **다른 점만** 적는다.
+#
+#   - 원본 복원(`source/`)이 없다. 수집 원본은 서빙 경로가 읽지 않는다.
+#   - 회수 감시(#151)가 없다. 이 인스턴스에서 올릴 상태가 없다 — 벡터는 S3 스냅샷에서 **받기만**
+#     하고, 여기서 새로 쓰는 것은 캐시뿐인데 그건 앱 인스턴스의 Redis에 있다. 브로커와 같은 판단이다.
+#   - 회차 스냅샷 에이전트(#210)가 없다. AI 지표는 앱 인스턴스의 에이전트가 이 인스턴스의 8000으로
+#     긁는다 — 스냅샷 한 건이 두 호스트에 나뉘면 시점을 맞출 수 없다.
+#   - **SSM `.env`는 앱과 같은 경로를 읽는다.** arm 노브(`LLM_PROVIDER` 등)가 AI 쪽 설정이라
+#     여기서 읽혀야 회차 조건이 성립한다. 경로를 나누면 한 회차의 arm이 두 곳에 적힌다.
+set -uxo pipefail
+
+BUCKET="${state_bucket}"
+REGION="${region}"
+
+# 전부 여기서 초기화한다. 배포가 중간에 끝나도 마지막 부팅 기록이 없는 변수를 읽고 죽지 않게 —
+# 기본값이 곧 "거기까지 못 갔다"는 기록이다(app-user-data.sh.tftpl과 같은 이유).
+APP_DIR=/opt/app
+COMPOSE_DIR="$APP_DIR/compose"
+ENV_FILE="$APP_DIR/.env"
+SSM_PATH="${ssm_path}"
+ECR_AI_URL="${ecr_ai_url}"
+
+# 앱 인스턴스와 같은 버전이다. 회차 간 동일성의 이유도 같다(app-user-data.sh.tftpl).
+COMPOSE_VERSION=5.5.1
+
+# 볼륨 이름이 `compose_chroma-data`가 되어 앱 인스턴스 · 로컬과 같다 — 벡터 복원이 그 이름에 푼다.
+COMPOSE_PROJECT=compose
+VECTOR_VOLUME="$${COMPOSE_PROJECT}_chroma-data"
+CHUNKER_VERSION=v1
+
+DEPLOY_STATUS="not-started"
+DEPLOY_SECONDS=0
+IMAGE_TAG="unknown"
+SECRETS_UNSET=""
+HEALTH_STATUS="0/0"
+HEALTH_WAITED=0
+VECTOR_STATUS="not-started"
+PULL_SECONDS=0
+UP_SECONDS=0
+
+TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+IID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-id)
+# Spot으로 떴는지 온디맨드로 떴는지(#307). 이유는 app-user-data.sh.tftpl의 같은 줄에 있다.
+LIFECYCLE=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-life-cycle)
+LIFECYCLE=$${LIFECYCLE:-unknown}
+
+# ---- 아웃바운드가 열릴 때까지 ----
+# dnf · Compose 플러그인 · 공개 레지스트리의 chroma 이미지가 앞단 NAT을 탄다.
+NAT_WAITED=0
+until curl -s -o /dev/null --max-time 5 https://checkip.amazonaws.com; do
+  if [ "$NAT_WAITED" -ge 600 ]; then
+    break
+  fi
+  sleep 10
+  NAT_WAITED=$((NAT_WAITED + 10))
+done
+
+fetch_compose_files() {
+  install -d -m 0755 "$COMPOSE_DIR" || return 1
+  for NAME in docker-compose.yml docker-compose.ai.yml; do
+    aws s3 cp "s3://$BUCKET/${deploy_prefix}/$NAME" "$COMPOSE_DIR/$NAME" \
+      --region "$REGION" --only-show-errors || return 1
+  done
+}
+
+install_docker() {
+  dnf install -y docker || return 1
+  systemctl enable --now docker || return 1
+  local waited=0
+  until docker info >/dev/null 2>&1; do
+    [ "$waited" -ge 60 ] && return 1
+    sleep 3
+    waited=$((waited + 3))
+  done
+}
+
+install_compose_plugin() {
+  install -d -m 0755 /usr/local/lib/docker/cli-plugins || return 1
+  curl -fsSL --retry 3 --max-time 180 \
+    "https://github.com/docker/compose/releases/download/v$COMPOSE_VERSION/docker-compose-linux-x86_64" \
+    -o /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  chmod 0755 /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  docker compose version || return 1
+}
+
+# SSM -> `.env`. 파라미터 이름의 마지막 마디가 환경변수 이름이다(ssm.tf).
+# NOTE: 이 함수 안에서만 `set +x`다 — 비밀값이 cloud-init 로그에 평문으로 찍히지 않게 한다.
+write_env_file() {
+  set +x
+
+  install -d -m 0700 "$APP_DIR" || { set -x; return 1; }
+  : >"$ENV_FILE" || { set -x; return 1; }
+  chmod 0600 "$ENV_FILE" || { set -x; return 1; }
+
+  if ! aws ssm get-parameters-by-path --path "$SSM_PATH" --recursive --with-decryption \
+    --region "$REGION" --query 'Parameters[].[Name,Value]' --output text >/tmp/ssm-params.tsv; then
+    rm -f /tmp/ssm-params.tsv
+    set -x
+    return 1
+  fi
+
+  while IFS=$'\t' read -r NAME VALUE; do
+    [ -n "$NAME" ] || continue
+    KEY="$${NAME##*/}"
+    if [ "$VALUE" = "${unset_placeholder}" ]; then
+      SECRETS_UNSET="$SECRETS_UNSET $KEY"
+    fi
+    printf '%s=%s\n' "$KEY" "$VALUE" >>"$ENV_FILE"
+  done </tmp/ssm-params.tsv
+  rm -f /tmp/ssm-params.tsv
+
+  SECRETS_UNSET="$${SECRETS_UNSET# }"
+  IMAGE_TAG=$(sed -n 's/^IMAGE_TAG=//p' "$ENV_FILE" | tail -1)
+  IMAGE_TAG="$${IMAGE_TAG:-latest}"
+
+  AI_IMAGE="$ECR_AI_URL:$IMAGE_TAG"
+  # APP_HOST는 docker-compose.ai.yml의 Redis 노드 목록이 쓴다. 앱의 고정 사설 IP다(network.tf).
+  printf 'AI_IMAGE=%s\nAPP_HOST=%s\n' "$AI_IMAGE" "${app_host}" >>"$ENV_FILE"
+
+  set -x
+}
+
+# ---- Chroma 벡터 인덱스 ----
+#
+# #341 이전에는 앱 인스턴스 부팅이 하던 일이다. 규칙은 그대로 옮겼다.
+#
+# BUSINESS: **버전 가드를 지킨다**(ADR-014 · ARCHITECTURE.md 7절). 스냅샷 경로에는
+#           `<모델>@<리비전>/<chunkerVersion>`이 박혀 있고, 현재 설정과 다르면 되살리지 않고
+#           기록만 남긴다. 낡은 벡터를 조용히 되살리는 쪽이 지우는 쪽보다 위험하다 —
+#           모델이 바뀌면 같은 공간에서 비교할 수 없으므로 검색은 틀린 채로 동작한다.
+#
+# 모델·리비전의 원본은 apps/ai/app/config.py다. 저장소가 없으니 **방금 pull한 ai 이미지에게
+# 직접 묻는다** — `.env`를 같이 넘겨 환경변수 오버라이드까지 반영한 최종값을 받는다.
+# 스냅샷이 없는 것(`skipped-no-snapshot`, 적재를 안 돌렸다)과 버전이 안 맞는 것
+# (`skipped-version-mismatch`, 모델이 바뀌었다)은 다음 행동이 달라 기록에서 가른다.
+# 남은 파일 위에 덮으면 두 시점이 겹친 인덱스가 되므로 비우고 푼다(restore-state.ps1과 같은 규약).
+restore_vectors() {
+  local embed_id vector_key
+
+  embed_id=$(docker run --rm --env-file "$ENV_FILE" --entrypoint python "$AI_IMAGE" \
+    -c 'from app.config import get_settings; s = get_settings(); print(s.embedding_model + "@" + s.embedding_revision)' \
+    2>/dev/null | tail -1)
+  if [ -z "$embed_id" ]; then
+    VECTOR_STATUS="skipped-unknown-embedding"
+    return 0
+  fi
+
+  vector_key="rag/$embed_id/$CHUNKER_VERSION/chroma.tar.gz"
+  if ! aws s3api head-object --bucket "$BUCKET" --key "$vector_key" --region "$REGION" \
+    >/dev/null 2>&1; then
+    if [ -n "$(aws s3 ls "s3://$BUCKET/rag/" --region "$REGION" 2>/dev/null | head -1)" ]; then
+      VECTOR_STATUS="skipped-version-mismatch"
+    else
+      VECTOR_STATUS="skipped-no-snapshot"
+    fi
+    return 0
+  fi
+
+  install -d -m 0755 "$APP_DIR/vector" || { VECTOR_STATUS="failed-stage-dir"; return 0; }
+  aws s3 cp "s3://$BUCKET/$vector_key" "$APP_DIR/vector/chroma.tar.gz" \
+    --region "$REGION" --only-show-errors || { VECTOR_STATUS="failed-download"; return 0; }
+
+  $COMPOSE create || { VECTOR_STATUS="failed-volume"; return 0; }
+
+  docker run --rm \
+    -v "$VECTOR_VOLUME:/data" \
+    -v "$APP_DIR/vector:/backup:ro" \
+    alpine:3.21 \
+    sh -c 'rm -rf /data/..?* /data/.[!.]* /data/* && tar xzf /backup/chroma.tar.gz -C /data' ||
+    { VECTOR_STATUS="failed-extract"; return 0; }
+
+  VECTOR_STATUS="restored"
+}
+
+count_healthy() {
+  local cid state
+  HEALTHY=0
+  TOTAL=0
+  for cid in $($COMPOSE ps --quiet); do
+    TOTAL=$((TOTAL + 1))
+    state=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$cid")
+    [ "$state" = "healthy" ] && HEALTHY=$((HEALTHY + 1))
+  done
+}
+
+deploy_stack() {
+  local step_started
+
+  install_docker || { DEPLOY_STATUS="failed-docker-install"; return 1; }
+  install_compose_plugin || { DEPLOY_STATUS="failed-compose-plugin"; return 1; }
+  fetch_compose_files || { DEPLOY_STATUS="failed-compose-files"; return 1; }
+  write_env_file || { DEPLOY_STATUS="failed-ssm-env"; return 1; }
+
+  COMPOSE="docker compose --env-file $ENV_FILE --project-name $COMPOSE_PROJECT"
+  COMPOSE="$COMPOSE -f $COMPOSE_DIR/docker-compose.yml -f $COMPOSE_DIR/docker-compose.ai.yml"
+
+  aws ecr get-login-password --region "$REGION" |
+    docker login --username AWS --password-stdin "$${ECR_AI_URL%%/*}" ||
+    { DEPLOY_STATUS="failed-ecr-login"; return 1; }
+
+  step_started=$(date +%s)
+  # NOTE: 로컬 호출자에게 EC2 콘솔 읽기 권한이 없어도 실패 원문을 회수할 수 있게 남긴다(#289).
+  if ! $COMPOSE pull 2>&1 | tee "$APP_DIR/image-pull.log"; then
+    aws s3 cp "$APP_DIR/image-pull.log" "s3://$BUCKET/boot/$IID-pull.log" \
+      --region "$REGION" --only-show-errors
+    DEPLOY_STATUS="failed-pull"
+    return 1
+  fi
+  PULL_SECONDS=$(( $(date +%s) - step_started ))
+
+  # 컨테이너를 띄우기 **전에** 되살린다(app-user-data.sh.tftpl과 같은 이유).
+  restore_vectors
+
+  step_started=$(date +%s)
+  $COMPOSE up -d || { DEPLOY_STATUS="failed-up"; return 1; }
+  UP_SECONDS=$(( $(date +%s) - step_started ))
+
+  while [ "$HEALTH_WAITED" -lt 300 ]; do
+    count_healthy
+    if [ "$TOTAL" -gt 0 ] && [ "$HEALTHY" -eq "$TOTAL" ]; then
+      break
+    fi
+    sleep 10
+    HEALTH_WAITED=$((HEALTH_WAITED + 10))
+  done
+
+  count_healthy
+  HEALTH_STATUS="$HEALTHY/$TOTAL"
+  if [ "$TOTAL" -eq 0 ] || [ "$HEALTHY" -ne "$TOTAL" ]; then
+    DEPLOY_STATUS="unhealthy"
+    return 1
+  fi
+
+  DEPLOY_STATUS="ok"
+}
+
+DEPLOY_STARTED=$(date +%s)
+deploy_stack
+DEPLOY_SECONDS=$(( $(date +%s) - DEPLOY_STARTED ))
+
+# ---- 측정 작업 (#339 · #341) ----
+#
+# 앱 인스턴스와 같은 길이다(ADR-033). **Chroma 옆에서 돌아야 하는 작업만 여기로 온다** —
+# 어느 작업이 이 인스턴스 몫인지는 ai.tf의 `ai_measure_jobs`가 정한다. `ai-capacity`는 앱과
+# 이쪽 양쪽에서 돌고, 이쪽 인자에는 ai.tf가 `--role ai`를 붙여 둔다(#344).
+# 에이전트는 버킷 이름을 `/etc/default/round-snapshot-agent`에서 읽는데, 이 인스턴스에는 그 파일이
+# 없으므로 같은 값을 환경변수로 넘긴다(에이전트는 파일이 없으면 환경을 그대로 쓴다).
+MEASURE_JOB="${measure_job}"
+MEASURE_STATUS="none"
+if [ -n "$MEASURE_JOB" ]; then
+  if [ "$DEPLOY_STATUS" != "ok" ]; then
+    MEASURE_STATUS="skipped-deploy-$DEPLOY_STATUS"
+  elif aws s3 cp "s3://$BUCKET/measure/$MEASURE_JOB/assets/$MEASURE_JOB-agent.sh" \
+    "/usr/local/bin/$MEASURE_JOB-agent.sh" --region "$REGION" --only-show-errors; then
+    chmod 0755 "/usr/local/bin/$MEASURE_JOB-agent.sh"
+    if systemd-run --unit "measure-$MEASURE_JOB" --collect \
+      --setenv=STATE_BUCKET="$BUCKET" --setenv=AWS_REGION="$REGION" /bin/bash -c \
+      "/usr/local/bin/$MEASURE_JOB-agent.sh ${measure_job_args} >/var/log/$MEASURE_JOB.log 2>&1"; then
+      MEASURE_STATUS="started"
+    else
+      MEASURE_STATUS="start-failed"
+    fi
+  else
+    MEASURE_STATUS="fetch-failed"
+  fi
+fi
+
+# ---- 부팅 기록 ----
+# 앱 인스턴스와 같은 `boot/<인스턴스 ID>.json`이다. `role`로 어느 인스턴스의 기록인지 가른다.
+MEM_TOTAL_MB=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
+MEM_AVAILABLE_MB=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+
+cat >/tmp/boot-record.json <<JSON
+{
+  "role": "ai",
+  "instanceId": "$IID",
+  "lifecycle": "$LIFECYCLE",
+  "natWaitSeconds": $NAT_WAITED,
+  "imageTag": "$IMAGE_TAG",
+  "composeRevision": "${compose_revision}",
+  "deployStatus": "$DEPLOY_STATUS",
+  "deploySeconds": $DEPLOY_SECONDS,
+  "pullSeconds": $PULL_SECONDS,
+  "upSeconds": $UP_SECONDS,
+  "containersHealthy": "$HEALTH_STATUS",
+  "healthWaitSeconds": $HEALTH_WAITED,
+  "secretsUnset": "$SECRETS_UNSET",
+  "vectors": "$VECTOR_STATUS",
+  "memTotalMb": $${MEM_TOTAL_MB:-0},
+  "memAvailableMb": $${MEM_AVAILABLE_MB:-0},
+  "measureJob": "$MEASURE_JOB",
+  "measureStatus": "$MEASURE_STATUS",
+  "bootedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+}
+JSON
+
+aws s3 cp /tmp/boot-record.json "s3://$BUCKET/boot/$IID.json" \
+  --region "$REGION" --only-show-errors

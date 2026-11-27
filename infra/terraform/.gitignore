@@ -1,0 +1,13 @@
+# 로컬 state를 쓴다 (#15 결정). state에는 리소스 식별자와 경우에 따라 비밀값이
+# 평문으로 들어가므로 절대 커밋하지 않는다.
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# 알림 수신 주소가 들어간다.
+terraform.tfvars
+*.auto.tfvars
+
+# 저장된 플랜. 변수 값이 그대로 들어 있고 계정 ID도 포함된다.
+tfplan
+*.tfplan

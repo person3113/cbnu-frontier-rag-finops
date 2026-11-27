@@ -1,0 +1,930 @@
+{
+  "issue": 290,
+  "specVersion": "v0.28-retrieval-region-filter",
+  "method": "UTC second precision; [start+390,start+870); Tests-weighted means; 30s histogram buckets; whole-round server deltas",
+  "verifiedSummarySources": 111,
+  "rounds": [
+    {
+      "date": "260924",
+      "key": "inmemory-c-vu1000",
+      "windowEpochSeconds": [
+        1790246200,
+        1790246680
+      ],
+      "samples": 240,
+      "tests": 157773,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 328.69375,
+      "meanIncludingDegradedMs": 41.10518863810667,
+      "nonDegradedHistogram": {
+        "n": 1155,
+        "lowerMs": 4270.12987012987,
+        "upperMs": 5270.12987012987
+      },
+      "windowOutcomes": {
+        "ANSWERED": 1155,
+        "DEGRADED:QUEUE_SATURATED": 150418,
+        "DEGRADED:WAIT_TIMEOUT": 101
+      },
+      "classificationCount": 151674,
+      "allOutcomes": {
+        "ANSWERED": 2021,
+        "DEGRADED:QUEUE_SATURATED": 231307,
+        "DEGRADED:WAIT_TIMEOUT": 276
+      },
+      "server": {
+        "dispatchAttempts": 233604,
+        "degraded": {
+          "QUEUE_SATURATED": 231307,
+          "WAIT_TIMEOUT": 276,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 2021,
+        "process": 2297,
+        "aiOutcomes": 2297,
+        "orphaned": 276,
+        "queueWaitMeanMs": 3686.748242862865,
+        "pendingAfter": 0
+      },
+      "kafka": null,
+      "runtime": "25.0.4+7-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "7764c9aa8a0a0337cc9986c6df8ebe211cea44ec6f8a17be0152ca31e8bfc317",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    },
+    {
+      "date": "261007",
+      "key": "kafka-c-vu1000",
+      "windowEpochSeconds": [
+        1791334719,
+        1791335199
+      ],
+      "samples": 240,
+      "tests": 56381,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 117.46041666666666,
+      "meanIncludingDegradedMs": 5512.387597346626,
+      "nonDegradedHistogram": {
+        "n": 0,
+        "lowerMs": null,
+        "upperMs": null
+      },
+      "windowOutcomes": {
+        "DEGRADED:WAIT_TIMEOUT": 32823
+      },
+      "classificationCount": 32823,
+      "allOutcomes": {
+        "ANSWERED": 18,
+        "DEGRADED:WAIT_TIMEOUT": 50368
+      },
+      "server": {
+        "dispatchAttempts": 84017,
+        "degraded": {
+          "QUEUE_SATURATED": 0,
+          "WAIT_TIMEOUT": 83962,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 55,
+        "process": 2473,
+        "aiOutcomes": 2293,
+        "orphaned": 2238,
+        "queueWaitMeanMs": 5522.164179248735,
+        "pendingAfter": 0
+      },
+      "kafka": {
+        "recommendation-api": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 84020
+        },
+        "recommendation-api-reply": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 2296
+        }
+      },
+      "runtime": "25.0.4.1+1-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "7764c9aa8a0a0337cc9986c6df8ebe211cea44ec6f8a17be0152ca31e8bfc317",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    },
+    {
+      "date": "261023",
+      "key": "inmemory-c-vu1000",
+      "windowEpochSeconds": [
+        1792716753,
+        1792717233
+      ],
+      "samples": 240,
+      "tests": 157820,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 328.7916666666667,
+      "meanIncludingDegradedMs": 41.14885581675332,
+      "nonDegradedHistogram": {
+        "n": 1132,
+        "lowerMs": 4291.519434628975,
+        "upperMs": 5291.519434628975
+      },
+      "windowOutcomes": {
+        "ANSWERED": 1132,
+        "DEGRADED:QUEUE_SATURATED": 148122,
+        "DEGRADED:WAIT_TIMEOUT": 100
+      },
+      "classificationCount": 149354,
+      "allOutcomes": {
+        "DEGRADED:QUEUE_SATURATED": 231429,
+        "ANSWERED": 2078,
+        "DEGRADED:WAIT_TIMEOUT": 210
+      },
+      "server": {
+        "dispatchAttempts": 233717,
+        "degraded": {
+          "QUEUE_SATURATED": 231429,
+          "WAIT_TIMEOUT": 210,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 2078,
+        "process": 2288,
+        "aiOutcomes": 2288,
+        "orphaned": 210,
+        "queueWaitMeanMs": 3707.2429956783217,
+        "pendingAfter": 0
+      },
+      "kafka": null,
+      "runtime": "25.0.4.1+1-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    },
+    {
+      "date": "261023",
+      "key": "inmemory-c-vu1000-p6",
+      "windowEpochSeconds": [
+        1792718597,
+        1792719077
+      ],
+      "samples": 240,
+      "tests": 157281,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 327.66875,
+      "meanIncludingDegradedMs": 50.49997816646637,
+      "nonDegradedHistogram": {
+        "n": 2531,
+        "lowerMs": 2723.03437376531,
+        "upperMs": 3481.8253654681944
+      },
+      "windowOutcomes": {
+        "ANSWERED": 2531,
+        "DEGRADED:QUEUE_SATURATED": 150840
+      },
+      "classificationCount": 153371,
+      "allOutcomes": {
+        "ANSWERED": 4555,
+        "DEGRADED:QUEUE_SATURATED": 228200
+      },
+      "server": {
+        "dispatchAttempts": 232755,
+        "degraded": {
+          "QUEUE_SATURATED": 228200,
+          "WAIT_TIMEOUT": 0,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 4555,
+        "process": 4555,
+        "aiOutcomes": 4555,
+        "orphaned": 0,
+        "queueWaitMeanMs": 1854.0974208526893,
+        "pendingAfter": 0
+      },
+      "kafka": null,
+      "runtime": "25.0.4.1+1-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    },
+    {
+      "date": "261024",
+      "key": "inmemory-c-vu1000-p12",
+      "windowEpochSeconds": [
+        1792771406,
+        1792771886
+      ],
+      "samples": 240,
+      "tests": 156486,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 326.0125,
+      "meanIncludingDegradedMs": 69.45868627225441,
+      "nonDegradedHistogram": {
+        "n": 5171,
+        "lowerMs": 1899.342486946432,
+        "upperMs": 2333.832914329917
+      },
+      "windowOutcomes": {
+        "ANSWERED": 5171,
+        "DEGRADED:QUEUE_SATURATED": 150345
+      },
+      "classificationCount": 155516,
+      "allOutcomes": {
+        "ANSWERED": 9143,
+        "DEGRADED:QUEUE_SATURATED": 221888
+      },
+      "server": {
+        "dispatchAttempts": 231031,
+        "degraded": {
+          "QUEUE_SATURATED": 221888,
+          "WAIT_TIMEOUT": 0,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 9143,
+        "process": 9143,
+        "aiOutcomes": 9143,
+        "orphaned": 0,
+        "queueWaitMeanMs": 918.0521965802252,
+        "pendingAfter": 0
+      },
+      "kafka": null,
+      "runtime": "25.0.4.1+1-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    },
+    {
+      "date": "261024",
+      "key": "kafka-c-vu1000",
+      "windowEpochSeconds": [
+        1792773981,
+        1792774461
+      ],
+      "samples": 240,
+      "tests": 56385,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 117.46875,
+      "meanIncludingDegradedMs": 5509.899290112617,
+      "nonDegradedHistogram": {
+        "n": 1,
+        "lowerMs": 5000,
+        "upperMs": 6000
+      },
+      "windowOutcomes": {
+        "DEGRADED:WAIT_TIMEOUT": 56026,
+        "ANSWERED": 1
+      },
+      "classificationCount": 56027,
+      "allOutcomes": {
+        "ANSWERED": 49,
+        "DEGRADED:WAIT_TIMEOUT": 83965
+      },
+      "server": {
+        "dispatchAttempts": 84014,
+        "degraded": {
+          "QUEUE_SATURATED": 0,
+          "WAIT_TIMEOUT": 83965,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 49,
+        "process": 2429,
+        "aiOutcomes": 2282,
+        "orphaned": 2233,
+        "queueWaitMeanMs": 5526.863896304319,
+        "pendingAfter": 0
+      },
+      "kafka": {
+        "recommendation-api": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 84017
+        },
+        "recommendation-api-reply": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 2285
+        }
+      },
+      "runtime": "25.0.4.1+1-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    },
+    {
+      "date": "261024",
+      "key": "kafka-c-vu1000-p6",
+      "windowEpochSeconds": [
+        1792775896,
+        1792776376
+      ],
+      "samples": 240,
+      "tests": 56357,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 117.41041666666666,
+      "meanIncludingDegradedMs": 5509.9817510158455,
+      "nonDegradedHistogram": {
+        "n": 14,
+        "lowerMs": 5000,
+        "upperMs": 6000
+      },
+      "windowOutcomes": {
+        "DEGRADED:WAIT_TIMEOUT": 55530,
+        "ANSWERED": 14
+      },
+      "classificationCount": 55544,
+      "allOutcomes": {
+        "ANSWERED": 175,
+        "DEGRADED:WAIT_TIMEOUT": 83917
+      },
+      "server": {
+        "dispatchAttempts": 84092,
+        "degraded": {
+          "QUEUE_SATURATED": 0,
+          "WAIT_TIMEOUT": 83917,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 175,
+        "process": 4715,
+        "aiOutcomes": 4586,
+        "orphaned": 4410,
+        "queueWaitMeanMs": 5493.423250298494,
+        "pendingAfter": 0
+      },
+      "kafka": {
+        "recommendation-api": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 84095
+        },
+        "recommendation-api-reply": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 4589
+        }
+      },
+      "runtime": "25.0.4.1+1-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    },
+    {
+      "date": "261024",
+      "key": "kafka-c-vu1000-p12",
+      "windowEpochSeconds": [
+        1792777816,
+        1792778296
+      ],
+      "samples": 240,
+      "tests": 56361,
+      "errors": 0,
+      "errorRate": 0,
+      "tps": 117.41875,
+      "meanIncludingDegradedMs": 5510.017113997269,
+      "nonDegradedHistogram": {
+        "n": 184,
+        "lowerMs": 5005.434782608696,
+        "upperMs": 6010.869565217391
+      },
+      "windowOutcomes": {
+        "ANSWERED": 184,
+        "DEGRADED:WAIT_TIMEOUT": 54825
+      },
+      "classificationCount": 55009,
+      "allOutcomes": {
+        "ANSWERED": 897,
+        "DEGRADED:WAIT_TIMEOUT": 82707
+      },
+      "server": {
+        "dispatchAttempts": 84102,
+        "degraded": {
+          "QUEUE_SATURATED": 0,
+          "WAIT_TIMEOUT": 83204,
+          "AI_PATH_FAILED": 0
+        },
+        "nonDegraded": 898,
+        "process": 9266,
+        "aiOutcomes": 9168,
+        "orphaned": 8270,
+        "queueWaitMeanMs": 5425.231589006658,
+        "pendingAfter": 0
+      },
+      "kafka": {
+        "recommendation-api": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 84105
+        },
+        "recommendation-api-reply": {
+          "memberIdsUnchanged": true,
+          "lagAfter": 0,
+          "logEndDelta": 9171
+        }
+      },
+      "runtime": "25.0.4.1+1-LTS",
+      "heap": 1610612736,
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200,
+        "tomcatConnectionsConfigMax": 8192
+      },
+      "load": {
+        "agentCount": 1,
+        "vuserPerAgent": 1000,
+        "processes": 10,
+        "threads": 100,
+        "duration": 870000,
+        "samplingInterval": 2,
+        "useRampUp": true,
+        "rampUpType": "THREAD",
+        "rampUpInitCount": 10,
+        "rampUpInitSleepTime": 0,
+        "rampUpStep": 10,
+        "rampUpIncrementInterval": 30000
+      },
+      "scriptSha": "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+      "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1"
+    }
+  ],
+  "sourcesSha256CanonicalLf": {
+    "261024-parallelism-sweep-summary.json": "18b6931c5ce45177f74c01cfd6eda3f9ac6cb04437d0ed0e0961115b50dcb5ec",
+    "260924-ngrinder-inmemory-c-vu1000.json": "9abc004652ca25b97703446fc3093b2da314dc20ff41b928075d2468b23c1ca4",
+    "260924-queue-inmemory-c-vu1000.csv": "f57ea3fa48cc41590c0cba4a316901dc14300a2dff3757311e770c6a633d2742",
+    "260924-outcome-inmemory-c-vu1000.csv": "d227aef5e46051b07c4162eba9a39111646b182735ce2cf751b839581aa2c317",
+    "260924-latency-inmemory-c-vu1000.csv": "c0505c6453323a41777245730ba25e433c184dcfed5c20bee07293059e700b6a",
+    "260924-config-inmemory-c-vu1000.json": "e3cdfd1b0b55dc600429a83bc22ce27b7c86151a0bc24671e202c3d9cbf8d1f1",
+    "260924-metrics-api-inmemory-c-vu1000-before.txt": "0f5e96e0805fb829f73f0ac8bb976c6a007adb0500f5178694616d0a80f3f87d",
+    "260924-runparam-inmemory-c-vu1000.txt": "1257f2bdd333d47fadce1442a72168f4e40800883d90b38ccf4325ea64fe85c3",
+    "261007-ngrinder-kafka-c-vu1000.json": "b5bde0244c68e54dfc8551040cedf65ec282220fc33564263faa9d256ef50a10",
+    "261007-queue-kafka-c-vu1000.csv": "9d0c4ce0104f45e5b06bc5ee2d97e8447c254b3f64c56ee19f32c5cb5e74a67c",
+    "261007-outcome-kafka-c-vu1000.csv": "c9af2a7dfd47eea0804bb6da0cbe5828bd8b04ed4b646d835e84f7394af70155",
+    "261007-latency-kafka-c-vu1000.csv": "0b62522e6d07b440541aa3bcf15135de1911c6bec9648045ac6c5836b7433a2c",
+    "261007-config-kafka-c-vu1000.json": "61a2efacac6e82164c2e57f1a38c291fb04fe8a9f4e0137351b359a9f64f725c",
+    "261007-metrics-api-kafka-c-vu1000-before.txt": "312ad79c844472ea9dce9e4d8f3c01ce1463a7d8ad9d1dcdae4bf24284b22e55",
+    "261007-runparam-kafka-c-vu1000.txt": "16b3bfe2639730fd4e5206bd1374a15c4351764035aa3143a8e1e38b1416acd1",
+    "261007-kafka-kafka-c-vu1000-before.json": "e75f117cc315dcead7af672bd550594ceed8f394f529671bca5393d0597cfc47",
+    "261007-kafka-kafka-c-vu1000-after.json": "a707ca57ff2d67061115c1295f466a6828a9d9f9038ac197db217eed5259f008",
+    "261023-ngrinder-inmemory-c-vu1000.json": "f25d767cad5638dcb65c4b7dae44e14ab4a61e0a7d5b9c1f98a36c065c27a15b",
+    "261023-queue-inmemory-c-vu1000.csv": "5ddc416c9d142f599ff6929f384fe4d94a599f93f569cec3556b39d11f64d139",
+    "261023-outcome-inmemory-c-vu1000.csv": "995c1d3b2600b72e0e517bf7afcf9e7e06db5da8f7399fbda8c26b6b0e3e2fdd",
+    "261023-latency-inmemory-c-vu1000.csv": "e8f6bfe8539b5f36cb945588bb902cae8155da97a1643303dc0d7cdc080e417f",
+    "261023-config-inmemory-c-vu1000.json": "e9616009eff2aaffa0c4007648fb50d94c0d07132429968a7095fe2575e4387c",
+    "261023-metrics-api-inmemory-c-vu1000-before.txt": "1e642199b4f362fce1d066fdf9963b9daf1d672aadafb6c8878ac72b4b437608",
+    "261023-runparam-inmemory-c-vu1000.txt": "6e85a6cd2c77fc0f429c2b9bcdd7e47e70f2274c2599b9faeb178bbf49361e85",
+    "261023-ai-capacity-q289-r2-inmemory-p3/q289-r2-inmemory-p3-host-before.txt": "d4f3876146f1f179482086c4f96c7e620da37211bd7a4c9478c6b27a5200e5b2",
+    "261023-ai-capacity-q289-r2-inmemory-p3/q289-r2-inmemory-p3-preflight-remote.txt": "ea8586c34bc251fc0f473facdb8e80c1a66f42d458dd37481420a718ab2c00e9",
+    "261023-ai-capacity-q289-r2-inmemory-p3/ai/q289-r2-inmemory-p3-ai-chunks.sha256": "32d5654291d8fe6514fddbb7db62387ec5c65bf00e2cb6f1d6feea14b15a968c",
+    "261023-ai-capacity-q289-r2-inmemory-p3/ai/q289-r2-inmemory-p3-ai-corpus.txt": "0a87c2a3e5d727fc37dabafbb953ffe87d627c7fa789ba658a79282d8cd6fba0",
+    "261023-ngrinder-inmemory-c-vu1000-p6.json": "007a73d15fbfc5f9b5f50aa64a5265c4cbc9b5f61637a9501bbb7c913835c494",
+    "261023-queue-inmemory-c-vu1000-p6.csv": "362ccef7407cdfdc96c4b0b4b09963e2ee73d677349461faf161b7825440eb56",
+    "261023-outcome-inmemory-c-vu1000-p6.csv": "bb2ba148ad6a26383fab0a5703487a93d4f9db9c91224e8ea16c297c9b526abd",
+    "261023-latency-inmemory-c-vu1000-p6.csv": "f000a8603aa818fbbd48c4e8d410533cf8ac7cbc532d11300a350f17976bcce0",
+    "261023-config-inmemory-c-vu1000-p6.json": "777cfbe1c384f28a0c1f1d41607425274372ed40ab5b00a0c8e5aa801d11d944",
+    "261023-metrics-api-inmemory-c-vu1000-p6-before.txt": "a2147f33f66d63a82cc3b57f2276fd229c80cbccce5dc29d6c22ef553bf66c9b",
+    "261023-runparam-inmemory-c-vu1000-p6.txt": "6dc2fb13db7a303df56727935a60411039236bf1436273aa487b764cd22ca5f4",
+    "261023-ai-capacity-q289-r2-inmemory-p6/q289-r2-inmemory-p6-host-before.txt": "faf79d8a2af2009be3682b2a56434169019dd61bb020abf7b5b0df9e33253f60",
+    "261023-ai-capacity-q289-r2-inmemory-p6/q289-r2-inmemory-p6-preflight-remote.txt": "b34d586e0965625de561a2263474e92ab81b4410bf3a490058022f50030ecdec",
+    "261023-ai-capacity-q289-r2-inmemory-p6/ai/q289-r2-inmemory-p6-ai-chunks.sha256": "32d5654291d8fe6514fddbb7db62387ec5c65bf00e2cb6f1d6feea14b15a968c",
+    "261023-ai-capacity-q289-r2-inmemory-p6/ai/q289-r2-inmemory-p6-ai-corpus.txt": "23e62fd8728ef5c8faaea94db107f33c2e1223de8404cf7fce632fb63e9ad51a",
+    "261024-ngrinder-inmemory-c-vu1000-p12.json": "72a7ef5d86a22edcd36e3d053b8cb31c7ac9bde9142cc1afc07bcc49c3d43988",
+    "261024-queue-inmemory-c-vu1000-p12.csv": "0371026f28d61680d59bdf28ec9ec70befc6fe389511013ad044d4e03767e81d",
+    "261024-outcome-inmemory-c-vu1000-p12.csv": "92ff8cea62ef9ec1beee90c1303648b6c6614adda07f7ecb443da68ff97d7ef5",
+    "261024-latency-inmemory-c-vu1000-p12.csv": "fe80a595a12524c0f48631b4ff97e2444310d2415b21dbb501711233b2777b70",
+    "261024-config-inmemory-c-vu1000-p12.json": "343fa4587c7f4b1ffcf5022710feac4eb94fd05a9d55b10ccc5cdf4e6b64b386",
+    "261024-metrics-api-inmemory-c-vu1000-p12-before.txt": "3efa2a6ac60510209d486e1c1f33387b4da930e1b553f669621001e1d554e010",
+    "261024-runparam-inmemory-c-vu1000-p12.txt": "f8459a92e72d17f935762fdc99f951cd7bbde53957ed45636d172da7d4f44a96",
+    "261024-ai-capacity-q289-r5-inmemory-p12/q289-r5-inmemory-p12-host-before.txt": "32cdfaf2b632e0d0ab69115bf140f724f4f99596fe20ff273b1f999d30970bb3",
+    "261024-ai-capacity-q289-r5-inmemory-p12/q289-r5-inmemory-p12-preflight-remote.txt": "b34d586e0965625de561a2263474e92ab81b4410bf3a490058022f50030ecdec",
+    "261024-ai-capacity-q289-r5-inmemory-p12/ai/q289-r5-inmemory-p12-ai-chunks.sha256": "32d5654291d8fe6514fddbb7db62387ec5c65bf00e2cb6f1d6feea14b15a968c",
+    "261024-ai-capacity-q289-r5-inmemory-p12/ai/q289-r5-inmemory-p12-ai-corpus.txt": "8299b53eda23640a53b1efada75bfaa465b36f9debb0908b22dc507077f01bd0",
+    "261024-ngrinder-kafka-c-vu1000.json": "c7bf725f503edc4dc3859ec3f9d70dd07a78b71f72d5bf7d418b4b3a8fc5f917",
+    "261024-queue-kafka-c-vu1000.csv": "48779bb920951557fc277df54fb633c76a6a1975ffa9892cfb436afe9872724d",
+    "261024-outcome-kafka-c-vu1000.csv": "0692aaea507e88dcc05c57334f0fd74328c131c01cef9d70baf9600ba72d303e",
+    "261024-latency-kafka-c-vu1000.csv": "ed0333d8f5f905057ec831cb7b00db67c6e449cc0ac8f3532787f4ce417cf0c0",
+    "261024-config-kafka-c-vu1000.json": "79c040ace2c24f1eeb27378875d1c91e8a778ceab1084a24b9338384eab48e6d",
+    "261024-metrics-api-kafka-c-vu1000-before.txt": "6b7be30471a6c0e1d7e56e335aaf5668f7ffe07e6a957f6dc11b9e36f4ffd2ce",
+    "261024-runparam-kafka-c-vu1000.txt": "c8453d4a76afe31523b86b970d2b56e6469e12473e5dcde0b9496d7d6c3740de",
+    "261024-ai-capacity-q289-r5-kafka-p3/q289-r5-kafka-p3-host-before.txt": "f8ddf44933d2cba6a83f57eb79d92ad21e8d9f1048b7e60dbce572d80f237b37",
+    "261024-ai-capacity-q289-r5-kafka-p3/q289-r5-kafka-p3-preflight-remote.txt": "d614e2bc7e8f55f49abffa3b0b7781b85c642b4ef347e068121167b97acbfe67",
+    "261024-ai-capacity-q289-r5-kafka-p3/ai/q289-r5-kafka-p3-ai-chunks.sha256": "32d5654291d8fe6514fddbb7db62387ec5c65bf00e2cb6f1d6feea14b15a968c",
+    "261024-ai-capacity-q289-r5-kafka-p3/ai/q289-r5-kafka-p3-ai-corpus.txt": "9f2ed4fd3e9d39c2c99a5b7d28c1cba28b6dd44b1b7c563c4c720796130232f6",
+    "261024-kafka-kafka-c-vu1000-before.json": "7270eedb6cf7c092c3929ca5f5445faf39d1ef4a1851308da0bdaf65484f7dc1",
+    "261024-kafka-kafka-c-vu1000-after.json": "2e906d8d532946014a48985f1542b25f01ab783e61ebe01692fa4b5ef91dfd67",
+    "261024-ngrinder-kafka-c-vu1000-p6.json": "dd805eb0feb3fe9f2565ce70e8f676a97fb0cebd39fa42251e23d289ed589976",
+    "261024-queue-kafka-c-vu1000-p6.csv": "a3ef026a0fc89a4f04df9e93fea3521e6b2b2e5adce54b89f74d355c1a30157f",
+    "261024-outcome-kafka-c-vu1000-p6.csv": "24db3c8386c165fbe13d99a839d3f7e1c9ef7baacbcd935e3b1e55f020a66e75",
+    "261024-latency-kafka-c-vu1000-p6.csv": "e5f22aab3aebd722d3f7892fea89a14170ebd32e3afa1840f59bb4adb6e9c61a",
+    "261024-config-kafka-c-vu1000-p6.json": "9717f3e390bf67795667279f347de0fcf4410195f9d62eb100fa952680858834",
+    "261024-metrics-api-kafka-c-vu1000-p6-before.txt": "b16b60554f85aa4b3413a6c5ee4eba81a53f6fcc3ee852988d21e1343a4ff070",
+    "261024-runparam-kafka-c-vu1000-p6.txt": "8d5b45c0d061f5210e0263b7c31401b551c58338969b9934c81786910211a5c4",
+    "261024-ai-capacity-q289-r5-kafka-p6/q289-r5-kafka-p6-host-before.txt": "e455ad3d925f1632d2bf307af3a5fa7246efc788c5703a0cbffcd2fbfd01c14b",
+    "261024-ai-capacity-q289-r5-kafka-p6/q289-r5-kafka-p6-preflight-remote.txt": "eaf885fdf579603b694051df4b276ba26ad4477f8ad30b1222d4adbfb8762fa4",
+    "261024-ai-capacity-q289-r5-kafka-p6/ai/q289-r5-kafka-p6-ai-chunks.sha256": "32d5654291d8fe6514fddbb7db62387ec5c65bf00e2cb6f1d6feea14b15a968c",
+    "261024-ai-capacity-q289-r5-kafka-p6/ai/q289-r5-kafka-p6-ai-corpus.txt": "6512984b177cdb8940ca4ed73453967b213fc51315dba17bde4bbcebcb04b93e",
+    "261024-kafka-kafka-c-vu1000-p6-before.json": "012f713f345737326727b35c411228f2184db26a9a047ad308621f9fa94370f2",
+    "261024-kafka-kafka-c-vu1000-p6-after.json": "9cb6532a496484a07eb48efe6736c3670deccce9f181e407cc13018834a9b2e6",
+    "261024-ngrinder-kafka-c-vu1000-p12.json": "fe500adb1ed23e42e50152fa4cc54083adcc33a5994f64e3d9950097ea77f3b4",
+    "261024-queue-kafka-c-vu1000-p12.csv": "e2b671cf8c23758aa74ba95ad37b19f5c799507f78b5cb2b98ac85702b526c35",
+    "261024-outcome-kafka-c-vu1000-p12.csv": "0943c5c959c3909892848992e5290127680031660255fe5dd2aeaf248d55a5ac",
+    "261024-latency-kafka-c-vu1000-p12.csv": "ac4a91b1f9881293ed0b52f0216ecc2b67ecc44a157715b3b5b5a7da7bc5026b",
+    "261024-config-kafka-c-vu1000-p12.json": "345cab9a93fa1fb7e6dcef8ab8b91fc992f2b4a7c7b5c53a0bbbd3fad3c473e9",
+    "261024-metrics-api-kafka-c-vu1000-p12-before.txt": "50c580541e532e6c236bdbd073aa11974126ff8acc4c5dad88415aa992e14086",
+    "261024-runparam-kafka-c-vu1000-p12.txt": "f427a0843b88baa68b0af66571a8e7cb44182e86f38baeb2f01f83cf31390a6d",
+    "261024-ai-capacity-q289-r5-kafka-p12/q289-r5-kafka-p12-host-before.txt": "a882b06a37b13f8294f54b53294cbc83ec9812f8baf080726e8ab5368bcafc45",
+    "261024-ai-capacity-q289-r5-kafka-p12/q289-r5-kafka-p12-preflight-remote.txt": "ee015ec9a67fe6451507dfea80ab72b21ff0590fd453f0987c1e1f71532f41a7",
+    "261024-ai-capacity-q289-r5-kafka-p12/ai/q289-r5-kafka-p12-ai-chunks.sha256": "32d5654291d8fe6514fddbb7db62387ec5c65bf00e2cb6f1d6feea14b15a968c",
+    "261024-ai-capacity-q289-r5-kafka-p12/ai/q289-r5-kafka-p12-ai-corpus.txt": "922f1adc188fd576c5375af88ff02d1078a36086a8a0cbcb475b41a50fd605cd",
+    "261024-kafka-kafka-c-vu1000-p12-before.json": "4e3cabaf506fb0d00ab59f9f1ca94198c066661d0b62a0cb0f39b80a486c9560",
+    "261024-kafka-kafka-c-vu1000-p12-after.json": "3f898d5306ff4b7ca347a88a76cb632908a6aaddbfd0cfc7b912b8c793411bfd"
+  }
+}

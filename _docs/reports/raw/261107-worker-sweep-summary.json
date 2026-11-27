@@ -1,0 +1,6285 @@
+{
+  "generatedAt": "2026-11-07T09:38:52Z",
+  "manifest": "C:\\Users\\perso\\Desktop\\project\\260901-cbnu-frontier-rag-finops\\_docs\\reports\\raw\\261107-diag-manifest-m2.json",
+  "ledger": "C:\\Users\\perso\\Desktop\\project\\260901-cbnu-frontier-rag-finops\\_docs\\reports\\raw\\diag-ledger.jsonl",
+  "roundCounts": {
+    "issue460Executed": 8,
+    "issue460Cap": 10,
+    "reusedFrom416": 2,
+    "totalAnalyzed": 10
+  },
+  "inmemorySweep": {
+    "steps": [
+      {
+        "parallelism": 12,
+        "roundKey": "dx-inmemory-t200-p12-vu1000-obs1-imp0-r1",
+        "effectiveAnsweredTPS": 10.714583,
+        "effectiveAnsweredRate": 0.032887,
+        "answeredMeanMs": 2048.34,
+        "answeredP95UpperMs": 2500,
+        "tpsGainPct": null,
+        "rateGainPp": null,
+        "p95Improved": null,
+        "stalledStep": false,
+        "consecutiveStalled": 0
+      },
+      {
+        "parallelism": 24,
+        "roundKey": "dx-inmemory-t200-p24-vu1000-obs1-imp0-r1",
+        "effectiveAnsweredTPS": 21.433333,
+        "effectiveAnsweredRate": 0.06665,
+        "answeredMeanMs": 1588.43,
+        "answeredP95UpperMs": 2000,
+        "tpsGainPct": 100.04,
+        "rateGainPp": 3.3763,
+        "p95Improved": true,
+        "stalledStep": false,
+        "consecutiveStalled": 0,
+        "circuitOpenDelta": 0.0
+      },
+      {
+        "parallelism": 48,
+        "roundKey": "dx-inmemory-t200-p48-vu1000-obs1-imp0-r1",
+        "effectiveAnsweredTPS": 42.697917,
+        "effectiveAnsweredRate": 0.136172,
+        "answeredMeanMs": 1359.24,
+        "answeredP95UpperMs": 1500,
+        "tpsGainPct": 99.21,
+        "rateGainPp": 6.9522,
+        "p95Improved": true,
+        "stalledStep": false,
+        "consecutiveStalled": 0,
+        "circuitOpenDelta": 0.0
+      },
+      {
+        "parallelism": 96,
+        "roundKey": "dx-inmemory-t200-p96-vu1000-obs1-imp0-r1",
+        "effectiveAnsweredTPS": 83.816667,
+        "effectiveAnsweredRate": 0.281595,
+        "answeredMeanMs": 1264.44,
+        "answeredP95UpperMs": 1500,
+        "tpsGainPct": 96.3,
+        "rateGainPp": 14.5423,
+        "p95Improved": false,
+        "stalledStep": false,
+        "consecutiveStalled": 0,
+        "circuitOpenDelta": 0.0
+      },
+      {
+        "parallelism": 192,
+        "roundKey": "dx-inmemory-t200-p192-vu1000-obs1-imp0-r1",
+        "effectiveAnsweredTPS": 90.125,
+        "effectiveAnsweredRate": 0.33914,
+        "answeredMeanMs": 2243.26,
+        "answeredP95UpperMs": 4000,
+        "tpsGainPct": 7.53,
+        "rateGainPp": 5.7545,
+        "p95Improved": false,
+        "stalledStep": false,
+        "consecutiveStalled": 0,
+        "circuitOpenDelta": 0.0
+      },
+      {
+        "parallelism": 384,
+        "roundKey": "dx-inmemory-t200-p384-vu1000-obs1-imp0-r1",
+        "effectiveAnsweredTPS": 108.91875,
+        "effectiveAnsweredRate": 0.48955,
+        "answeredMeanMs": 2979.77,
+        "answeredP95UpperMs": 4000,
+        "tpsGainPct": 20.85,
+        "rateGainPp": 15.041,
+        "p95Improved": false,
+        "stalledStep": false,
+        "consecutiveStalled": 0,
+        "circuitOpenDelta": 7.0
+      }
+    ],
+    "stoppedAtParallelism": null,
+    "stopReason": null,
+    "upperBoundReachedWithoutPlateau": true
+  },
+  "inmemoryCandidate": {
+    "impl": "inmemory",
+    "parallelism": 96,
+    "provisionalParallelism": 96,
+    "confirmed": true,
+    "peakEffectiveAnsweredTPS": 83.8167,
+    "reason": "confirmed_with_r2"
+  },
+  "kafkaCandidate": {
+    "impl": "kafka",
+    "parallelism": null,
+    "provisionalParallelism": 96,
+    "confirmed": false,
+    "reason": "no_point_within_2000ms_latency_target"
+  },
+  "representativeComparison": {
+    "inmemoryRepresentativePoints": [
+      12,
+      96
+    ],
+    "kafkaComparedPoints": [
+      12,
+      96
+    ],
+    "sameCandidateParallelismCompared": true,
+    "note": "자체 큐 기준점 p12와 후보 p96 동일 병렬도에서 Kafka 대조 완료"
+  },
+  "rounds": [
+    {
+      "stamp": "261101",
+      "issue": 416,
+      "roundKey": "dx-inmemory-t200-p12-vu1000-obs1-imp0-r1",
+      "impl": "inmemory",
+      "threads": 200,
+      "parallelism": 12,
+      "rep": 1,
+      "status": "sample_workers",
+      "problems": [],
+      "warnings": [
+        "exact_sample_workers:5/10"
+      ],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 12,
+        "matchesParallelism": true,
+        "file": "i416-dx-inmemory-t200-p12-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "skipped",
+        "reason": "impl=inmemory"
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1793531469,
+        "endEpochSec": 1793531949,
+        "durationSec": 480,
+        "roundStartEpochSec": 1793531079,
+        "roundEndEpochSec": 1793531949
+      },
+      "answeredTPS": null,
+      "effectiveAnsweredTPS": 10.714583,
+      "effectiveAnsweredTPSSource": "prometheus_480s_server_counter_delta",
+      "effectiveAnsweredRate": 0.032887,
+      "observedAnsweredPerSecond": 5.325,
+      "observed": {
+        "windowCoverage": "sample_workers",
+        "workerProcessCount": 5,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 78215,
+        "answeredCount": 2556,
+        "noEvidenceCount": 0,
+        "degradedCount": 75659,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 75659
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 5.325,
+        "workerScaledAnsweredPerSecond": 10.65,
+        "degradedPerSecond": 157.622917,
+        "answeredRate": 0.032679,
+        "degradedRate": 0.967321,
+        "errorRate": 0.0,
+        "answeredMeanMs": 2048.34,
+        "includingDegradedMeanMs": 68.8
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing",
+          "missing_or_unexpected_process"
+        ],
+        "processCount": 5,
+        "finalProcessCount": 5,
+        "logAllTotalCount": 114690,
+        "controllerReportedTotalCount": 227551
+      },
+      "outcomeWindow": {
+        "total": 74903,
+        "answered": 2449,
+        "answeredTps": 5.102083,
+        "answeredRate": 0.032696,
+        "byLabel": {
+          "ANSWERED": 2449,
+          "DEGRADED:QUEUE_SATURATED": 72454
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 2450,
+        "upperMs": 2500,
+        "sampleCount": 2449
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 156394,
+        "errors": 0,
+        "httpTps": 325.8208,
+        "meanMs": 69.35
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 5143.0,
+        "queueProcessPerSec": 10.7146,
+        "queueProcessMeanMs": 1119.85,
+        "queueWaitCount": 5143.0,
+        "queueWaitPerSec": 10.7146,
+        "queueWaitMeanMs": 929.79,
+        "degradedTotal": 151243.0,
+        "degradedPerSec": 315.0896,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 151243.0
+        },
+        "waitTimeoutTotal": 0.0,
+        "queueExpiredByStage": {
+          "ai": 0.0,
+          "queue": 0.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 0.0,
+        "aiDurationCount": 5140.0,
+        "aiDurationPerSec": 10.7083,
+        "aiDurationMeanMs": 1116.43,
+        "inmemoryAnsweredCountEst": 5143.0,
+        "inmemoryAnsweredPerSecEst": 10.714583,
+        "inmemoryAnsweredRateEst": 0.032887
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 9.9896,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 9.0,
+          "max": 10.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 12.0,
+          "p50": 12.0,
+          "p95": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 21.9792,
+          "p50": 22.0,
+          "p95": 22.0,
+          "min": 21.0,
+          "max": 22.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 9.9792,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 9.0,
+          "max": 10.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 930.0281,
+          "p50": 929.0351,
+          "p95": 938.5378,
+          "min": 922.5087,
+          "max": 940.0798
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1120.1871,
+          "p50": 1118.7268,
+          "p95": 1130.4688,
+          "min": 1113.3099,
+          "max": 1132.2405
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0729,
+          "p50": 1.0,
+          "p95": 2.0,
+          "min": 1.0,
+          "max": 3.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 11.5417,
+          "p50": 12.0,
+          "p95": 12.0,
+          "min": 10.0,
+          "max": 12.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 31.6146,
+          "p50": 31.0,
+          "p95": 36.0,
+          "min": 28.0,
+          "max": 39.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 7.0296,
+          "p50": 6.6532,
+          "p95": 8.6869,
+          "min": 5.2261,
+          "max": 14.6535
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 43.1168,
+          "p50": 52.0932,
+          "p95": 62.4991,
+          "min": 7.036,
+          "max": 63.9793
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 80.2781,
+          "p50": 80.4709,
+          "p95": 114.4214,
+          "min": 41.5081,
+          "max": 115.6672
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 5.2264,
+          "p50": 5.239,
+          "p95": 7.4493,
+          "min": 2.7023,
+          "max": 7.5304
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 129.6458,
+          "p50": 129.471,
+          "p95": 130.6447,
+          "min": 128.7672,
+          "max": 130.678
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 0.7633,
+          "p50": 0.72,
+          "p95": 1.24,
+          "min": 0.32,
+          "max": 1.56
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 11.9479,
+          "p50": 12.0,
+          "p95": 12.0,
+          "min": 11.0,
+          "max": 12.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1475.0,
+          "p50": 1475.0,
+          "p95": 1475.0,
+          "min": 1475.0,
+          "max": 1475.0
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 156.3372,
+          "p50": 156.4844,
+          "p95": 156.6094,
+          "min": 155.8594,
+          "max": 156.6094
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.0456,
+          "p50": 0.0452,
+          "p95": 0.0492,
+          "min": 0.0436,
+          "max": 0.0508
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 43.0795,
+            "p50": 52.2321,
+            "p95": 61.4082,
+            "min": 6.9343,
+            "max": 61.7229
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6434.1311,
+            "p50": 6429.6055,
+            "p95": 6492.8828,
+            "min": 6332.543,
+            "max": 6497.457
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 13.1707,
+                "p50": 12.63,
+                "p95": 16.36,
+                "min": 9.6,
+                "max": 39.93
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 389.8,
+                "p50": 389.0,
+                "p95": 394.8,
+                "min": 385.9,
+                "max": 395.0
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 19.0332,
+                "p50": 18.9941,
+                "p95": 19.2773,
+                "min": 18.8428,
+                "max": 19.2871
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3644,
+                "p50": 0.15,
+                "p95": 2.37,
+                "min": 0.11,
+                "max": 2.71
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.6837,
+                "p50": 5.824,
+                "p95": 5.824,
+                "min": 5.324,
+                "max": 5.824
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.4209,
+                "p50": 1.456,
+                "p95": 1.456,
+                "min": 1.331,
+                "max": 1.456
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4207,
+                "p50": 0.15,
+                "p95": 2.66,
+                "min": 0.11,
+                "max": 2.74
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.6634,
+                "p50": 5.613,
+                "p95": 5.809,
+                "min": 5.305,
+                "max": 5.809
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.4158,
+                "p50": 1.4033,
+                "p95": 1.4523,
+                "min": 1.3262,
+                "max": 1.4523
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3638,
+                "p50": 0.0,
+                "p95": 3.02,
+                "min": 0.0,
+                "max": 3.23
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 59.706,
+                "p50": 59.9,
+                "p95": 60.15,
+                "min": 58.42,
+                "max": 60.42
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 23.3227,
+                "p50": 23.3984,
+                "p95": 23.4961,
+                "min": 22.8203,
+                "max": 23.6016
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3928,
+                "p50": 0.16,
+                "p95": 2.68,
+                "min": 0.1,
+                "max": 2.8
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.6901,
+                "p50": 5.793,
+                "p95": 5.793,
+                "min": 5.293,
+                "max": 6.043
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.4225,
+                "p50": 1.4483,
+                "p95": 1.4483,
+                "min": 1.3233,
+                "max": 1.5108
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 87,
+            "mean": 14.8004,
+            "p50": 14.7511,
+            "p95": 22.8417,
+            "min": 6.8654,
+            "max": 31.5742
+          },
+          "memAvailableMiB": {
+            "samples": 87,
+            "mean": 2824.2111,
+            "p50": 2828.5547,
+            "p95": 2839.7383,
+            "min": 2759.9062,
+            "max": 2844.4336
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 7.2926,
+                "p50": 4.53,
+                "p95": 28.5,
+                "min": 2.56,
+                "max": 39.73
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 135.6384,
+                "p50": 135.7,
+                "p95": 135.9,
+                "min": 135.1,
+                "max": 136.2
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 8.8306,
+                "p50": 8.8346,
+                "p95": 8.8477,
+                "min": 8.7956,
+                "max": 8.8672
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 14.1721,
+                "p50": 13.58,
+                "p95": 23.54,
+                "min": 4.53,
+                "max": 26.47
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 257.5942,
+                "p50": 258.1,
+                "p95": 258.7,
+                "min": 254.2,
+                "max": 259.3
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 50.3114,
+                "p50": 50.4102,
+                "p95": 50.5273,
+                "min": 49.6484,
+                "max": 50.6445
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 86,
+            "mean": 21.4647,
+            "p50": 19.44,
+            "p95": 42.83,
+            "min": 9.28,
+            "max": 55.21
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 8,
+            "averagePct": 38.45,
+            "maximumPct": 57.6
+          },
+          "ai": {
+            "datapoints": 8,
+            "averagePct": 14.24,
+            "maximumPct": 54.54
+          },
+          "broker": null,
+          "edge": {
+            "datapoints": 16,
+            "averagePct": 5.53,
+            "maximumPct": 48.51
+          },
+          "obs": {
+            "datapoints": 8,
+            "averagePct": 2.18,
+            "maximumPct": 52.98
+          },
+          "gen-controller": {
+            "datapoints": 8,
+            "averagePct": 5.49,
+            "maximumPct": 63.09
+          },
+          "gen-agent": {
+            "datapoints": 8,
+            "averagePct": 8.13,
+            "maximumPct": 50.65
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261101",
+      "issue": 416,
+      "roundKey": "dx-kafka-t200-p12-vu1000-obs1-imp0-r1",
+      "impl": "kafka",
+      "threads": 200,
+      "parallelism": 12,
+      "rep": 1,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 0,
+        "matchesParallelism": true,
+        "file": "i416-dx-kafka-t200-p12-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "verified",
+        "before": {
+          "topicPartitions": {
+            "recommendation-command": 12,
+            "recommendation-result": 12,
+            "recommendation-dlq": 12
+          },
+          "offsetsTopicPresent": true,
+          "groups": {
+            "recommendation-api": {
+              "state": "Stable",
+              "memberCount": 12,
+              "assignedPartitionCount": 12,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 0,
+              "currentOffsetSum": 0,
+              "lagTotal": 0
+            },
+            "recommendation-api-reply": {
+              "state": "Stable",
+              "memberCount": 12,
+              "assignedPartitionCount": 12,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 0,
+              "currentOffsetSum": 0,
+              "lagTotal": 0
+            }
+          },
+          "consumer": {
+            "maxPollRecords": 37,
+            "maxPollIntervalMs": 300000,
+            "sessionTimeoutMs": 45000,
+            "heartbeatIntervalMs": 3000,
+            "origin": "computed",
+            "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+            "inputs": {
+              "aiRequestTimeout": "PT4S",
+              "retry": "1"
+            }
+          },
+          "settle": {
+            "attempts": 1,
+            "waitedSeconds": 30.8,
+            "lagDrained": null
+          },
+          "guardRequests": {
+            "url": "http://15.165.49.148/api/v1/recommendations",
+            "sent": 3,
+            "outcomes": {
+              "ANSWERED": 3
+            },
+            "processCountBeforeGuard": 0.0,
+            "processCountAfterGuard": 3.0
+          }
+        },
+        "after": {
+          "topicPartitions": {
+            "recommendation-command": 12,
+            "recommendation-result": 12,
+            "recommendation-dlq": 12
+          },
+          "offsetsTopicPresent": true,
+          "groups": {
+            "recommendation-api": {
+              "state": "Stable",
+              "memberCount": 12,
+              "assignedPartitionCount": 12,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 83556,
+              "currentOffsetSum": 83556,
+              "lagTotal": 0
+            },
+            "recommendation-api-reply": {
+              "state": "Stable",
+              "memberCount": 12,
+              "assignedPartitionCount": 12,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 9072,
+              "currentOffsetSum": 9072,
+              "lagTotal": 0
+            }
+          },
+          "consumer": {
+            "maxPollRecords": 37,
+            "maxPollIntervalMs": 300000,
+            "sessionTimeoutMs": 45000,
+            "heartbeatIntervalMs": 3000,
+            "origin": "computed",
+            "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+            "inputs": {
+              "aiRequestTimeout": "PT4S",
+              "retry": "1"
+            }
+          },
+          "settle": {
+            "attempts": 1,
+            "waitedSeconds": 39.5,
+            "lagDrained": true
+          },
+          "guardRequests": null
+        },
+        "offsetDelta": {
+          "commandLogEndDelta": 83556,
+          "replyLogEndDelta": 9072
+        }
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1793534097,
+        "endEpochSec": 1793534577,
+        "durationSec": 480,
+        "roundStartEpochSec": 1793533707,
+        "roundEndEpochSec": 1793534578
+      },
+      "answeredTPS": 0.347917,
+      "effectiveAnsweredTPS": 0.347917,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.00296,
+      "observedAnsweredPerSecond": 0.347917,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 56428,
+        "answeredCount": 167,
+        "noEvidenceCount": 0,
+        "degradedCount": 56261,
+        "degradedByReason": {
+          "WAIT_TIMEOUT": 56261
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 0.347917,
+        "workerScaledAnsweredPerSecond": 0.347917,
+        "degradedPerSecond": 117.210417,
+        "answeredRate": 0.00296,
+        "degradedRate": 0.99704,
+        "errorRate": 0.0,
+        "answeredMeanMs": 5784.4,
+        "includingDegradedMeanMs": 5511.19
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing",
+          "missing_final"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 5,
+        "logAllTotalCount": 83410,
+        "controllerReportedTotalCount": 82411
+      },
+      "outcomeWindow": {
+        "total": 56385,
+        "answered": 167,
+        "answeredTps": 0.347917,
+        "answeredRate": 0.002962,
+        "byLabel": {
+          "DEGRADED:WAIT_TIMEOUT": 56218,
+          "ANSWERED": 167
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 5950,
+        "upperMs": 6000,
+        "sampleCount": 167
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 56376,
+        "errors": 0,
+        "httpTps": 117.45,
+        "meanMs": 5511.15
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 5140.0,
+        "queueProcessPerSec": 10.7083,
+        "queueProcessMeanMs": 1120.18,
+        "queueWaitCount": 56406.0,
+        "queueWaitPerSec": 117.5125,
+        "queueWaitMeanMs": 5455.16,
+        "degradedTotal": 56219.0,
+        "degradedPerSec": 117.1229,
+        "degradedByReason": {
+          "WAIT_TIMEOUT": 56219.0
+        },
+        "waitTimeoutTotal": 56219.0,
+        "queueExpiredByStage": {
+          "ai": 95.0,
+          "queue": 51171.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 51266.0,
+        "aiDurationCount": 5135.0,
+        "aiDurationPerSec": 10.6979,
+        "aiDurationMeanMs": 1116.81,
+        "inmemoryAnsweredCountEst": null,
+        "inmemoryAnsweredPerSecEst": null,
+        "inmemoryAnsweredRateEst": null
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 52.8646,
+          "p50": 52.0,
+          "p95": 91.0,
+          "min": 7.0,
+          "max": 111.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 12.0,
+          "p50": 12.0,
+          "p95": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 631.8646,
+          "p50": 632.0,
+          "p95": 673.0,
+          "min": 590.0,
+          "max": 681.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 619.8646,
+          "p50": 620.0,
+          "p95": 661.0,
+          "min": 578.0,
+          "max": 669.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 5455.19,
+          "p50": 5455.0886,
+          "p95": 5462.3377,
+          "min": 5441.5101,
+          "max": 5469.9696
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1120.2528,
+          "p50": 1120.3223,
+          "p95": 1121.9584,
+          "min": 1118.13,
+          "max": 1122.3804
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 159.0104,
+          "p50": 160.0,
+          "p95": 162.0,
+          "min": 149.0,
+          "max": 163.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 654.2917,
+          "p50": 655.0,
+          "p95": 697.0,
+          "min": 617.0,
+          "max": 706.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 6.2455,
+          "p50": 5.9347,
+          "p95": 8.6481,
+          "min": 4.9246,
+          "max": 9.6872
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 43.483,
+          "p50": 51.6209,
+          "p95": 62.139,
+          "min": 6.534,
+          "max": 66.6334
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 203.4564,
+          "p50": 206.8083,
+          "p95": 256.3853,
+          "min": 148.0,
+          "max": 268.8398
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 13.2459,
+          "p50": 13.4641,
+          "p95": 16.6918,
+          "min": 9.6354,
+          "max": 17.5026
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 146.7078,
+          "p50": 146.5551,
+          "p95": 147.5889,
+          "min": 145.7121,
+          "max": 147.5984
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 2.9588,
+          "p50": 3.04,
+          "p95": 4.32,
+          "min": 1.44,
+          "max": 4.96
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 11.9688,
+          "p50": 12.0,
+          "p95": 12.0,
+          "min": 11.0,
+          "max": 12.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1475.0,
+          "p50": 1475.0,
+          "p95": 1475.0,
+          "min": 1475.0,
+          "max": 1475.0
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 157.2721,
+          "p50": 157.2344,
+          "p95": 157.4844,
+          "min": 156.9844,
+          "max": 157.4844
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.045,
+          "p50": 0.0448,
+          "p95": 0.0484,
+          "min": 0.0432,
+          "max": 0.0492
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 43.4968,
+            "p50": 51.7552,
+            "p95": 61.0912,
+            "min": 6.962,
+            "max": 65.3676
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6200.5039,
+            "p50": 6196.0586,
+            "p95": 6270.8242,
+            "min": 6121.207,
+            "max": 6294.2383
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 13.3509,
+                "p50": 11.33,
+                "p95": 28.07,
+                "min": 8.65,
+                "max": 50.32
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 620.2384,
+                "p50": 600.1,
+                "p95": 647.8,
+                "min": 597.8,
+                "max": 649.3
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 30.2851,
+                "p50": 29.3018,
+                "p95": 31.6309,
+                "min": 29.1895,
+                "max": 31.7041
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4119,
+                "p50": 0.0,
+                "p95": 2.99,
+                "min": 0.0,
+                "max": 3.39
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 59.9952,
+                "p50": 59.93,
+                "p95": 60.21,
+                "min": 59.93,
+                "max": 60.49
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 23.4356,
+                "p50": 23.4102,
+                "p95": 23.5195,
+                "min": 23.4102,
+                "max": 23.6289
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3843,
+                "p50": 0.16,
+                "p95": 2.63,
+                "min": 0.11,
+                "max": 2.97
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.674,
+                "p50": 5.578,
+                "p95": 5.816,
+                "min": 5.316,
+                "max": 5.816
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.4185,
+                "p50": 1.3945,
+                "p95": 1.454,
+                "min": 1.329,
+                "max": 1.454
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.442,
+                "p50": 0.16,
+                "p95": 2.66,
+                "min": 0.13,
+                "max": 2.83
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.6472,
+                "p50": 5.547,
+                "p95": 5.797,
+                "min": 5.297,
+                "max": 5.84
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.4118,
+                "p50": 1.3867,
+                "p95": 1.4492,
+                "min": 1.3242,
+                "max": 1.46
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4697,
+                "p50": 0.16,
+                "p95": 2.67,
+                "min": 0.14,
+                "max": 2.99
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.6411,
+                "p50": 5.562,
+                "p95": 5.789,
+                "min": 5.289,
+                "max": 5.789
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.4103,
+                "p50": 1.3905,
+                "p95": 1.4472,
+                "min": 1.3222,
+                "max": 1.4472
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 15.169,
+            "p50": 13.3213,
+            "p95": 22.6988,
+            "min": 9.6189,
+            "max": 25.0227
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 2814.3467,
+            "p50": 2815.8203,
+            "p95": 2828.8086,
+            "min": 2775.0312,
+            "max": 2833.2305
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 87,
+                "mean": 6.3256,
+                "p50": 4.52,
+                "p95": 28.15,
+                "min": 2.7,
+                "max": 34.6
+              },
+              "memoryMiB": {
+                "samples": 87,
+                "mean": 136.7644,
+                "p50": 136.8,
+                "p95": 137.1,
+                "min": 136.3,
+                "max": 137.2
+              },
+              "memoryLimitPct": {
+                "samples": 87,
+                "mean": 8.9039,
+                "p50": 8.9062,
+                "p95": 8.9258,
+                "min": 8.8737,
+                "max": 8.9323
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 87,
+                "mean": 15.2359,
+                "p50": 14.37,
+                "p95": 20.99,
+                "min": 9.97,
+                "max": 22.59
+              },
+              "memoryMiB": {
+                "samples": 87,
+                "mean": 262.5885,
+                "p50": 262.7,
+                "p95": 263.5,
+                "min": 260.1,
+                "max": 263.6
+              },
+              "memoryLimitPct": {
+                "samples": 87,
+                "mean": 51.2868,
+                "p50": 51.3086,
+                "p95": 51.4648,
+                "min": 50.8008,
+                "max": 51.4844
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 87,
+            "mean": 21.5615,
+            "p50": 19.66,
+            "p95": 41.43,
+            "min": 14.3,
+            "max": 48.86
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 7,
+            "averagePct": 40.51,
+            "maximumPct": 56.79
+          },
+          "ai": {
+            "datapoints": 7,
+            "averagePct": 15.16,
+            "maximumPct": 54.52
+          },
+          "broker": {
+            "datapoints": 7,
+            "averagePct": 38.46,
+            "maximumPct": 47.54
+          },
+          "edge": {
+            "datapoints": 25,
+            "averagePct": 4.2,
+            "maximumPct": 48.51
+          },
+          "obs": {
+            "datapoints": 17,
+            "averagePct": 1.45,
+            "maximumPct": 52.98
+          },
+          "gen-controller": {
+            "datapoints": 17,
+            "averagePct": 3.23,
+            "maximumPct": 63.09
+          },
+          "gen-agent": {
+            "datapoints": 17,
+            "averagePct": 5.8,
+            "maximumPct": 52.43
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-inmemory-t200-p24-vu1000-obs1-imp0-r1",
+      "impl": "inmemory",
+      "threads": 200,
+      "parallelism": 24,
+      "rep": 1,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 24,
+        "matchesParallelism": true,
+        "file": "i460-dx-inmemory-t200-p24-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "skipped",
+        "reason": "impl=inmemory"
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794027036,
+        "endEpochSec": 1794027516,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794026646,
+        "roundEndEpochSec": 1794027517
+      },
+      "answeredTPS": 21.433333,
+      "effectiveAnsweredTPS": 21.433333,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.06665,
+      "observedAnsweredPerSecond": 21.433333,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 154358,
+        "answeredCount": 10288,
+        "noEvidenceCount": 0,
+        "degradedCount": 144070,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 144070
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 21.433333,
+        "workerScaledAnsweredPerSecond": 21.433333,
+        "degradedPerSecond": 300.145833,
+        "answeredRate": 0.06665,
+        "degradedRate": 0.93335,
+        "errorRate": 0.0,
+        "answeredMeanMs": 1588.43,
+        "includingDegradedMeanMs": 109.81
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 10,
+        "logAllTotalCount": 226817,
+        "controllerReportedTotalCount": 225454
+      },
+      "outcomeWindow": {
+        "total": 147001,
+        "answered": 9828,
+        "answeredTps": 20.475,
+        "answeredRate": 0.066857,
+        "byLabel": {
+          "ANSWERED": 9828,
+          "DEGRADED:QUEUE_SATURATED": 137173
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 1950,
+        "upperMs": 2000,
+        "sampleCount": 9828
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 154367,
+        "errors": 0,
+        "httpTps": 321.5979,
+        "meanMs": 109.69
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 10285.0,
+        "queueProcessPerSec": 21.4271,
+        "queueProcessMeanMs": 1120.38,
+        "queueWaitCount": 10285.0,
+        "queueWaitPerSec": 21.4271,
+        "queueWaitMeanMs": 463.28,
+        "degradedTotal": 144057.0,
+        "degradedPerSec": 300.1187,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 144057.0
+        },
+        "waitTimeoutTotal": 0.0,
+        "queueExpiredByStage": {
+          "ai": 0.0,
+          "queue": 0.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 0.0,
+        "aiDurationCount": 10274.0,
+        "aiDurationPerSec": 21.4042,
+        "aiDurationMeanMs": 1117.14,
+        "inmemoryAnsweredCountEst": 10285.0,
+        "inmemoryAnsweredPerSecEst": 21.427083,
+        "inmemoryAnsweredRateEst": 0.066638
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 9.8854,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 8.0,
+          "max": 10.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 24.0,
+          "p50": 24.0,
+          "p95": 24.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 33.9062,
+          "p50": 34.0,
+          "p95": 34.0,
+          "min": 32.0,
+          "max": 34.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 9.9062,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 8.0,
+          "max": 10.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 463.5125,
+          "p50": 463.1702,
+          "p95": 468.0381,
+          "min": 458.7591,
+          "max": 469.2077
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1120.8627,
+          "p50": 1119.3959,
+          "p95": 1131.4674,
+          "min": 1113.5399,
+          "max": 1132.9616
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0208,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 10.5,
+          "p50": 10.0,
+          "p95": 11.0,
+          "min": 10.0,
+          "max": 11.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 45.9375,
+          "p50": 46.0,
+          "p95": 51.0,
+          "min": 40.0,
+          "max": 60.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 7.218,
+          "p50": 6.8756,
+          "p95": 9.0361,
+          "min": 5.746,
+          "max": 11.011
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 46.7721,
+          "p50": 52.8802,
+          "p95": 62.1177,
+          "min": 7.2226,
+          "max": 64.5356
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 77.4886,
+          "p50": 75.6385,
+          "p95": 108.8288,
+          "min": 43.6541,
+          "max": 112.6322
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 5.0448,
+          "p50": 4.9244,
+          "p95": 7.0852,
+          "min": 2.8421,
+          "max": 7.3328
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 128.6065,
+          "p50": 128.5147,
+          "p95": 129.0824,
+          "min": 127.9138,
+          "max": 129.1078
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 0.9733,
+          "p50": 0.88,
+          "p95": 1.4399,
+          "min": 0.72,
+          "max": 1.9198
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 23.9583,
+          "p50": 24.0,
+          "p95": 24.0,
+          "min": 23.0,
+          "max": 24.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1475.0,
+          "p50": 1475.0,
+          "p95": 1475.0,
+          "min": 1475.0,
+          "max": 1475.0
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 157.9609,
+          "p50": 157.9844,
+          "p95": 158.4844,
+          "min": 157.4844,
+          "max": 158.4844
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.0847,
+          "p50": 0.0844,
+          "p95": 0.0912,
+          "min": 0.0764,
+          "max": 0.0916
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 46.7504,
+            "p50": 52.7403,
+            "p95": 62.298,
+            "min": 7.6994,
+            "max": 63.7255
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6548.7343,
+            "p50": 6551.7773,
+            "p95": 6574.3867,
+            "min": 6484.8906,
+            "max": 6577.875
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 14.4442,
+                "p50": 13.1,
+                "p95": 25.29,
+                "min": 4.96,
+                "max": 27.74
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 379.7116,
+                "p50": 379.8,
+                "p95": 380.0,
+                "min": 378.9,
+                "max": 380.1
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 18.5406,
+                "p50": 18.5449,
+                "p95": 18.5547,
+                "min": 18.501,
+                "max": 18.5596
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3978,
+                "p50": 0.16,
+                "p95": 2.59,
+                "min": 0.1,
+                "max": 2.67
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2785,
+                "p50": 5.277,
+                "p95": 5.277,
+                "min": 5.277,
+                "max": 5.402
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3196,
+                "p50": 1.3193,
+                "p95": 1.3193,
+                "min": 1.3193,
+                "max": 1.3505
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4065,
+                "p50": 0.15,
+                "p95": 2.48,
+                "min": 0.11,
+                "max": 2.72
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.3574,
+                "p50": 5.305,
+                "p95": 5.305,
+                "min": 5.305,
+                "max": 9.809
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3393,
+                "p50": 1.3262,
+                "p95": 1.3262,
+                "min": 1.3262,
+                "max": 2.4522
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.2807,
+                "p50": 0.15,
+                "p95": 2.33,
+                "min": 0.1,
+                "max": 2.57
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2759,
+                "p50": 5.273,
+                "p95": 5.273,
+                "min": 5.273,
+                "max": 5.523
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.319,
+                "p50": 1.3182,
+                "p95": 1.3182,
+                "min": 1.3182,
+                "max": 1.3807
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.2722,
+                "p50": 0.0,
+                "p95": 2.65,
+                "min": 0.0,
+                "max": 3.18
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 58.9491,
+                "p50": 58.89,
+                "p95": 58.89,
+                "min": 58.89,
+                "max": 63.82
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 23.027,
+                "p50": 23.0039,
+                "p95": 23.0039,
+                "min": 23.0039,
+                "max": 24.9297
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 23.4674,
+            "p50": 23.2159,
+            "p95": 32.7338,
+            "min": 13.4509,
+            "max": 36.9134
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 2806.3682,
+            "p50": 2809.5117,
+            "p95": 2821.8711,
+            "min": 2765.8359,
+            "max": 2823.9961
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 87,
+                "mean": 10.8306,
+                "p50": 8.28,
+                "p95": 34.6,
+                "min": 6.24,
+                "max": 37.38
+              },
+              "memoryMiB": {
+                "samples": 87,
+                "mean": 136.8126,
+                "p50": 136.5,
+                "p95": 137.2,
+                "min": 135.9,
+                "max": 148.5
+              },
+              "memoryLimitPct": {
+                "samples": 87,
+                "mean": 8.9071,
+                "p50": 8.8867,
+                "p95": 8.9323,
+                "min": 8.8477,
+                "max": 9.668
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 87,
+                "mean": 27.2877,
+                "p50": 26.13,
+                "p95": 43.41,
+                "min": 11.29,
+                "max": 45.8
+              },
+              "memoryMiB": {
+                "samples": 87,
+                "mean": 261.4287,
+                "p50": 261.9,
+                "p95": 263.5,
+                "min": 258.7,
+                "max": 263.6
+              },
+              "memoryLimitPct": {
+                "samples": 87,
+                "mean": 51.0603,
+                "p50": 51.1523,
+                "p95": 51.4648,
+                "min": 50.5273,
+                "max": 51.4844
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 87,
+            "mean": 38.1183,
+            "p50": 34.97,
+            "p95": 55.15,
+            "min": 19.19,
+            "max": 71.24
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 6,
+            "averagePct": 43.13,
+            "maximumPct": 62.15
+          },
+          "ai": {
+            "datapoints": 6,
+            "averagePct": 20.83,
+            "maximumPct": 54.83
+          },
+          "broker": null,
+          "edge": {
+            "datapoints": 6,
+            "averagePct": 10.05,
+            "maximumPct": 58.85
+          },
+          "obs": {
+            "datapoints": 6,
+            "averagePct": 2.56,
+            "maximumPct": 51.86
+          },
+          "gen-controller": {
+            "datapoints": 5,
+            "averagePct": 4.25,
+            "maximumPct": 46.57
+          },
+          "gen-agent": {
+            "datapoints": 5,
+            "averagePct": 9.54,
+            "maximumPct": 49.15
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-inmemory-t200-p48-vu1000-obs1-imp0-r1",
+      "impl": "inmemory",
+      "threads": 200,
+      "parallelism": 48,
+      "rep": 1,
+      "status": "sample_workers",
+      "problems": [],
+      "warnings": [
+        "exact_sample_workers:9/10"
+      ],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 48,
+        "matchesParallelism": true,
+        "file": "i460-dx-inmemory-t200-p48-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "skipped",
+        "reason": "impl=inmemory"
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794028950,
+        "endEpochSec": 1794029430,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794028560,
+        "roundEndEpochSec": 1794029431
+      },
+      "answeredTPS": null,
+      "effectiveAnsweredTPS": 42.697917,
+      "effectiveAnsweredTPSSource": "prometheus_480s_server_counter_delta",
+      "effectiveAnsweredRate": 0.136172,
+      "observedAnsweredPerSecond": 38.345833,
+      "observed": {
+        "windowCoverage": "sample_workers",
+        "workerProcessCount": 9,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 135481,
+        "answeredCount": 18406,
+        "noEvidenceCount": 0,
+        "degradedCount": 117075,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 117075
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 38.345833,
+        "workerScaledAnsweredPerSecond": 42.606481,
+        "degradedPerSecond": 243.90625,
+        "answeredRate": 0.135857,
+        "degradedRate": 0.864143,
+        "errorRate": 0.0,
+        "answeredMeanMs": 1359.24,
+        "includingDegradedMeanMs": 188.4
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing",
+          "missing_final",
+          "missing_or_unexpected_process"
+        ],
+        "processCount": 9,
+        "finalProcessCount": 0,
+        "logAllTotalCount": 186410,
+        "controllerReportedTotalCount": 218518
+      },
+      "outcomeWindow": {
+        "total": 150516,
+        "answered": 20494,
+        "answeredTps": 42.695833,
+        "answeredRate": 0.136158,
+        "byLabel": {
+          "ANSWERED": 20494,
+          "DEGRADED:QUEUE_SATURATED": 130022
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 1450,
+        "upperMs": 1500,
+        "sampleCount": 20494
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 150544,
+        "errors": 0,
+        "httpTps": 313.6333,
+        "meanMs": 188.82
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 20495.0,
+        "queueProcessPerSec": 42.6979,
+        "queueProcessMeanMs": 1124.37,
+        "queueWaitCount": 20495.0,
+        "queueWaitPerSec": 42.6979,
+        "queueWaitMeanMs": 230.34,
+        "degradedTotal": 130013.0,
+        "degradedPerSec": 270.8604,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 130013.0
+        },
+        "waitTimeoutTotal": 0.0,
+        "queueExpiredByStage": {
+          "ai": 0.0,
+          "queue": 0.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 0.0,
+        "aiDurationCount": 20496.0,
+        "aiDurationPerSec": 42.7,
+        "aiDurationMeanMs": 1120.9,
+        "inmemoryAnsweredCountEst": 20495.0,
+        "inmemoryAnsweredPerSecEst": 42.697917,
+        "inmemoryAnsweredRateEst": 0.136172
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 9.7812,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 7.0,
+          "max": 10.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 48.0,
+          "p50": 48.0,
+          "p95": 48.0,
+          "min": 48.0,
+          "max": 48.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 57.7812,
+          "p50": 58.0,
+          "p95": 58.0,
+          "min": 55.0,
+          "max": 58.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 9.7812,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 7.0,
+          "max": 10.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 230.4254,
+          "p50": 229.9859,
+          "p95": 233.2267,
+          "min": 226.9734,
+          "max": 234.1565
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1124.8221,
+          "p50": 1123.3587,
+          "p95": 1137.9049,
+          "min": 1114.4927,
+          "max": 1141.8877
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0312,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 12.875,
+          "p50": 13.0,
+          "p95": 13.0,
+          "min": 10.0,
+          "max": 13.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 72.8646,
+          "p50": 73.0,
+          "p95": 80.0,
+          "min": 66.0,
+          "max": 82.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 8.6857,
+          "p50": 8.6294,
+          "p95": 9.879,
+          "min": 7.0281,
+          "max": 11.3886
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 50.5108,
+          "p50": 55.2827,
+          "p95": 64.6678,
+          "min": 9.3416,
+          "max": 70.3176
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 97.638,
+          "p50": 101.9612,
+          "p95": 123.8684,
+          "min": 48.0061,
+          "max": 126.2769
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 6.3566,
+          "p50": 6.6381,
+          "p95": 8.0644,
+          "min": 3.1254,
+          "max": 8.2212
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 128.2425,
+          "p50": 128.2088,
+          "p95": 128.6419,
+          "min": 127.7181,
+          "max": 128.6608
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 1.4771,
+          "p50": 1.4801,
+          "p95": 1.96,
+          "min": 0.9998,
+          "max": 2.0
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 47.8125,
+          "p50": 48.0,
+          "p95": 48.0,
+          "min": 46.0,
+          "max": 48.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1475.0466,
+          "p50": 1475.0,
+          "p95": 1475.8887,
+          "min": 1475.0,
+          "max": 1475.9005
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 159.7448,
+          "p50": 159.7305,
+          "p95": 160.1055,
+          "min": 159.3555,
+          "max": 160.1055
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.1544,
+          "p50": 0.1532,
+          "p95": 0.1688,
+          "min": 0.1404,
+          "max": 0.1724
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 50.5574,
+            "p50": 55.2962,
+            "p95": 61.6135,
+            "min": 10.8715,
+            "max": 66.4623
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6508.9041,
+            "p50": 6513.9141,
+            "p95": 6537.3125,
+            "min": 6434.1016,
+            "max": 6545.6445
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 17.4609,
+                "p50": 16.5,
+                "p95": 26.13,
+                "min": 13.72,
+                "max": 31.55
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 404.8176,
+                "p50": 404.8,
+                "p95": 405.2,
+                "min": 404.0,
+                "max": 405.4
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 19.7665,
+                "p50": 19.7656,
+                "p95": 19.7852,
+                "min": 19.7266,
+                "max": 19.7949
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.4159,
+                "p50": 0.16,
+                "p95": 2.59,
+                "min": 0.12,
+                "max": 2.91
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 5.2812,
+                "p50": 5.277,
+                "p95": 5.277,
+                "min": 5.277,
+                "max": 5.527
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 1.3203,
+                "p50": 1.3193,
+                "p95": 1.3193,
+                "min": 1.3193,
+                "max": 1.3818
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.3296,
+                "p50": 0.0,
+                "p95": 3.13,
+                "min": 0.0,
+                "max": 3.34
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 58.9579,
+                "p50": 58.75,
+                "p95": 58.75,
+                "min": 58.75,
+                "max": 63.63
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 23.0304,
+                "p50": 22.9492,
+                "p95": 22.9492,
+                "min": 22.9492,
+                "max": 24.8555
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.4427,
+                "p50": 0.17,
+                "p95": 2.88,
+                "min": 0.12,
+                "max": 3.03
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 5.2925,
+                "p50": 5.277,
+                "p95": 5.281,
+                "min": 5.277,
+                "max": 6.555
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 1.3231,
+                "p50": 1.3193,
+                "p95": 1.3202,
+                "min": 1.3193,
+                "max": 1.6387
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.4587,
+                "p50": 0.17,
+                "p95": 2.76,
+                "min": 0.12,
+                "max": 2.94
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 5.3545,
+                "p50": 5.297,
+                "p95": 5.297,
+                "min": 5.297,
+                "max": 9.938
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 1.3386,
+                "p50": 1.3242,
+                "p95": 1.3242,
+                "min": 1.3242,
+                "max": 2.4845
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 39.6595,
+            "p50": 38.0995,
+            "p95": 52.509,
+            "min": 24.4385,
+            "max": 62.8263
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 2812.0158,
+            "p50": 2814.9258,
+            "p95": 2825.7344,
+            "min": 2768.7461,
+            "max": 2827.3164
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 19.2223,
+                "p50": 15.34,
+                "p95": 43.0,
+                "min": 12.2,
+                "max": 51.23
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 138.9221,
+                "p50": 138.7,
+                "p95": 139.1,
+                "min": 138.2,
+                "max": 151.5
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 9.0444,
+                "p50": 9.0299,
+                "p95": 9.056,
+                "min": 8.9974,
+                "max": 9.8633
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 51.0756,
+                "p50": 50.27,
+                "p95": 73.14,
+                "min": 26.44,
+                "max": 86.93
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 263.7616,
+                "p50": 263.9,
+                "p95": 264.9,
+                "min": 262.4,
+                "max": 269.2
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 51.5159,
+                "p50": 51.543,
+                "p95": 51.7383,
+                "min": 51.25,
+                "max": 52.5781
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 86,
+            "mean": 70.2979,
+            "p50": 67.15,
+            "p95": 102.76,
+            "min": 41.48,
+            "max": 121.71
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 7,
+            "averagePct": 40.26,
+            "maximumPct": 58.77
+          },
+          "ai": {
+            "datapoints": 7,
+            "averagePct": 24.16,
+            "maximumPct": 58.2
+          },
+          "broker": null,
+          "edge": {
+            "datapoints": 13,
+            "averagePct": 8.06,
+            "maximumPct": 58.85
+          },
+          "obs": {
+            "datapoints": 13,
+            "averagePct": 1.72,
+            "maximumPct": 51.86
+          },
+          "gen-controller": {
+            "datapoints": 12,
+            "averagePct": 2.48,
+            "maximumPct": 46.57
+          },
+          "gen-agent": {
+            "datapoints": 12,
+            "averagePct": 7.25,
+            "maximumPct": 49.15
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-inmemory-t200-p96-vu1000-obs1-imp0-r1",
+      "impl": "inmemory",
+      "threads": 200,
+      "parallelism": 96,
+      "rep": 1,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 96,
+        "matchesParallelism": true,
+        "file": "i460-dx-inmemory-t200-p96-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "skipped",
+        "reason": "impl=inmemory"
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794031636,
+        "endEpochSec": 1794032116,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794031246,
+        "roundEndEpochSec": 1794032116
+      },
+      "answeredTPS": 83.816667,
+      "effectiveAnsweredTPS": 83.816667,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.281595,
+      "observedAnsweredPerSecond": 83.816667,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 142872,
+        "answeredCount": 40232,
+        "noEvidenceCount": 0,
+        "degradedCount": 102640,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 102640
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 83.816667,
+        "workerScaledAnsweredPerSecond": 83.816667,
+        "degradedPerSecond": 213.833333,
+        "answeredRate": 0.281595,
+        "degradedRate": 0.718405,
+        "errorRate": 0.0,
+        "answeredMeanMs": 1264.44,
+        "includingDegradedMeanMs": 359.19
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 10,
+        "logAllTotalCount": 208068,
+        "controllerReportedTotalCount": 206692
+      },
+      "outcomeWindow": {
+        "total": 138984,
+        "answered": 39226,
+        "answeredTps": 81.720833,
+        "answeredRate": 0.282234,
+        "byLabel": {
+          "ANSWERED": 39226,
+          "DEGRADED:QUEUE_SATURATED": 99758
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 1450,
+        "upperMs": 1500,
+        "sampleCount": 39226
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 142909,
+        "errors": 0,
+        "httpTps": 297.7271,
+        "meanMs": 359.22
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 40228.0,
+        "queueProcessPerSec": 83.8083,
+        "queueProcessMeanMs": 1145.46,
+        "queueWaitCount": 40228.0,
+        "queueWaitPerSec": 83.8083,
+        "queueWaitMeanMs": 114.3,
+        "degradedTotal": 102653.0,
+        "degradedPerSec": 213.8604,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 102653.0
+        },
+        "waitTimeoutTotal": 0.0,
+        "queueExpiredByStage": {
+          "ai": 0.0,
+          "queue": 0.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 0.0,
+        "aiDurationCount": 40234.0,
+        "aiDurationPerSec": 83.8208,
+        "aiDurationMeanMs": 1141.25,
+        "inmemoryAnsweredCountEst": 40228.0,
+        "inmemoryAnsweredPerSecEst": 83.808333,
+        "inmemoryAnsweredRateEst": 0.281549
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 9.6458,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 6.0,
+          "max": 10.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 96.0,
+          "p50": 96.0,
+          "p95": 96.0,
+          "min": 96.0,
+          "max": 96.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 105.6354,
+          "p50": 106.0,
+          "p95": 106.0,
+          "min": 102.0,
+          "max": 106.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 9.6354,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 6.0,
+          "max": 10.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 114.4275,
+          "p50": 113.8441,
+          "p95": 119.0651,
+          "min": 111.2715,
+          "max": 121.1003
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1146.6466,
+          "p50": 1141.1301,
+          "p95": 1186.4572,
+          "min": 1122.7631,
+          "max": 1203.789
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0312,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 16.1667,
+          "p50": 17.0,
+          "p95": 17.0,
+          "min": 13.0,
+          "max": 17.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 124.6771,
+          "p50": 125.0,
+          "p95": 133.0,
+          "min": 115.0,
+          "max": 135.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 10.5129,
+          "p50": 10.1898,
+          "p95": 12.7,
+          "min": 8.7349,
+          "max": 16.6831
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 52.2461,
+          "p50": 56.5206,
+          "p95": 66.4501,
+          "min": 11.1388,
+          "max": 70.1165
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 93.0218,
+          "p50": 92.5615,
+          "p95": 125.9054,
+          "min": 57.4226,
+          "max": 128.2296
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 6.0561,
+          "p50": 6.0261,
+          "p95": 8.197,
+          "min": 3.7384,
+          "max": 8.3483
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 129.5452,
+          "p50": 129.6921,
+          "p95": 130.1688,
+          "min": 128.877,
+          "max": 130.2024
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 2.8492,
+          "p50": 2.8,
+          "p95": 3.8,
+          "min": 1.5598,
+          "max": 4.6806
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 95.7396,
+          "p50": 96.0,
+          "p95": 96.0,
+          "min": 93.0,
+          "max": 96.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1482.5342,
+          "p50": 1475.0,
+          "p95": 1536.9266,
+          "min": 1475.0,
+          "max": 1588.9344
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 162.8372,
+          "p50": 162.7383,
+          "p95": 163.2383,
+          "min": 162.2383,
+          "max": 163.2383
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.2764,
+          "p50": 0.2756,
+          "p95": 0.2876,
+          "min": 0.2652,
+          "max": 0.2908
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 52.2386,
+            "p50": 56.6936,
+            "p95": 65.9876,
+            "min": 11.8231,
+            "max": 67.2662
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6476.3973,
+            "p50": 6478.3047,
+            "p95": 6510.4062,
+            "min": 6406.1953,
+            "max": 6519.6016
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 20.9715,
+                "p50": 19.71,
+                "p95": 28.36,
+                "min": 8.52,
+                "max": 59.11
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 419.1767,
+                "p50": 419.0,
+                "p95": 421.5,
+                "min": 416.6,
+                "max": 421.7
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 20.4676,
+                "p50": 20.459,
+                "p95": 20.5811,
+                "min": 20.3418,
+                "max": 20.5908
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.412,
+                "p50": 0.16,
+                "p95": 2.88,
+                "min": 0.12,
+                "max": 3.04
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.3239,
+                "p50": 5.273,
+                "p95": 5.273,
+                "min": 5.273,
+                "max": 9.652
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.331,
+                "p50": 1.3182,
+                "p95": 1.3182,
+                "min": 1.3182,
+                "max": 2.413
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3341,
+                "p50": 0.0,
+                "p95": 3.03,
+                "min": 0.0,
+                "max": 3.3
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 58.98,
+                "p50": 58.98,
+                "p95": 58.98,
+                "min": 58.98,
+                "max": 58.98
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 23.0391,
+                "p50": 23.0391,
+                "p95": 23.0391,
+                "min": 23.0391,
+                "max": 23.0391
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4313,
+                "p50": 0.17,
+                "p95": 2.84,
+                "min": 0.11,
+                "max": 2.99
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2892,
+                "p50": 5.285,
+                "p95": 5.285,
+                "min": 5.285,
+                "max": 5.648
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3223,
+                "p50": 1.3213,
+                "p95": 1.3213,
+                "min": 1.3213,
+                "max": 1.412
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4449,
+                "p50": 0.17,
+                "p95": 2.88,
+                "min": 0.12,
+                "max": 3.1
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.3151,
+                "p50": 5.309,
+                "p95": 5.309,
+                "min": 5.309,
+                "max": 5.832
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3288,
+                "p50": 1.3273,
+                "p95": 1.3273,
+                "min": 1.3273,
+                "max": 1.458
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 66.1782,
+            "p50": 63.3423,
+            "p95": 83.1075,
+            "min": 48.4574,
+            "max": 90.4635
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 2807.319,
+            "p50": 2810.3008,
+            "p95": 2823.7969,
+            "min": 2760.25,
+            "max": 2831.4531
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 31.5328,
+                "p50": 27.93,
+                "p95": 54.77,
+                "min": 24.37,
+                "max": 61.82
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 142.3128,
+                "p50": 141.8,
+                "p95": 142.4,
+                "min": 141.1,
+                "max": 155.4
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 9.2652,
+                "p50": 9.2318,
+                "p95": 9.2708,
+                "min": 9.1862,
+                "max": 10.1172
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 90.2149,
+                "p50": 88.13,
+                "p95": 130.99,
+                "min": 15.81,
+                "max": 142.93
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 267.3791,
+                "p50": 267.6,
+                "p95": 267.9,
+                "min": 266.2,
+                "max": 271.5
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 52.2225,
+                "p50": 52.2656,
+                "p95": 52.3242,
+                "min": 51.9922,
+                "max": 53.0273
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 86,
+            "mean": 121.7477,
+            "p50": 116.96,
+            "p95": 163.09,
+            "min": 41.68,
+            "max": 180.0
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 7,
+            "averagePct": 41.48,
+            "maximumPct": 59.54
+          },
+          "ai": {
+            "datapoints": 7,
+            "averagePct": 32.33,
+            "maximumPct": 82.1
+          },
+          "broker": null,
+          "edge": {
+            "datapoints": 22,
+            "averagePct": 6.82,
+            "maximumPct": 58.85
+          },
+          "obs": {
+            "datapoints": 22,
+            "averagePct": 1.41,
+            "maximumPct": 51.86
+          },
+          "gen-controller": {
+            "datapoints": 21,
+            "averagePct": 1.92,
+            "maximumPct": 46.57
+          },
+          "gen-agent": {
+            "datapoints": 21,
+            "averagePct": 6.0,
+            "maximumPct": 49.15
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-inmemory-t200-p192-vu1000-obs1-imp0-r1",
+      "impl": "inmemory",
+      "threads": 200,
+      "parallelism": 192,
+      "rep": 1,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 192,
+        "matchesParallelism": true,
+        "file": "i460-dx-inmemory-t200-p192-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "skipped",
+        "reason": "impl=inmemory"
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794033563,
+        "endEpochSec": 1794034043,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794033173,
+        "roundEndEpochSec": 1794034044
+      },
+      "answeredTPS": 90.125,
+      "effectiveAnsweredTPS": 90.125,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.33914,
+      "observedAnsweredPerSecond": 90.125,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 127558,
+        "answeredCount": 43260,
+        "noEvidenceCount": 0,
+        "degradedCount": 84298,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 84298
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 90.125,
+        "workerScaledAnsweredPerSecond": 90.125,
+        "degradedPerSecond": 175.620833,
+        "answeredRate": 0.33914,
+        "degradedRate": 0.66086,
+        "errorRate": 0.0,
+        "answeredMeanMs": 2243.26,
+        "includingDegradedMeanMs": 763.69
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 10,
+        "logAllTotalCount": 185189,
+        "controllerReportedTotalCount": 184014
+      },
+      "outcomeWindow": {
+        "total": 126247,
+        "answered": 43013,
+        "answeredTps": 89.610417,
+        "answeredRate": 0.340705,
+        "byLabel": {
+          "ANSWERED": 43013,
+          "DEGRADED:QUEUE_SATURATED": 83234
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 3950,
+        "upperMs": 4000,
+        "sampleCount": 43013
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 127561,
+        "errors": 0,
+        "httpTps": 265.7521,
+        "meanMs": 762.84
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 43049.0,
+        "queueProcessPerSec": 89.6854,
+        "queueProcessMeanMs": 2142.12,
+        "queueWaitCount": 43049.0,
+        "queueWaitPerSec": 89.6854,
+        "queueWaitMeanMs": 105.2,
+        "degradedTotal": 84512.0,
+        "degradedPerSec": 176.0667,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 84512.0
+        },
+        "waitTimeoutTotal": 0.0,
+        "queueExpiredByStage": {
+          "ai": 0.0,
+          "queue": 0.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 0.0,
+        "aiDurationCount": 43105.0,
+        "aiDurationPerSec": 89.8021,
+        "aiDurationMeanMs": 2131.87,
+        "inmemoryAnsweredCountEst": 43049.0,
+        "inmemoryAnsweredPerSecEst": 89.685417,
+        "inmemoryAnsweredRateEst": 0.337478
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 9.4062,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 3.0,
+          "max": 10.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 192.0,
+          "p50": 192.0,
+          "p95": 192.0,
+          "min": 192.0,
+          "max": 192.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 201.375,
+          "p50": 202.0,
+          "p95": 202.0,
+          "min": 195.0,
+          "max": 202.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 9.375,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 3.0,
+          "max": 10.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 107.9978,
+          "p50": 106.4539,
+          "p95": 134.4913,
+          "min": 83.1051,
+          "max": 136.9041
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 2192.6142,
+          "p50": 2177.8123,
+          "p95": 2681.4608,
+          "min": 1731.2677,
+          "max": 2718.1362
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0208,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 14.6771,
+          "p50": 15.0,
+          "p95": 15.0,
+          "min": 13.0,
+          "max": 15.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 224.875,
+          "p50": 224.0,
+          "p95": 236.0,
+          "min": 214.0,
+          "max": 240.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 10.346,
+          "p50": 10.2434,
+          "p95": 12.2075,
+          "min": 7.9717,
+          "max": 12.7382
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 50.6932,
+          "p50": 56.5175,
+          "p95": 65.32,
+          "min": 11.5326,
+          "max": 69.2322
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 118.3827,
+          "p50": 118.0,
+          "p95": 145.5,
+          "min": 80.549,
+          "max": 146.9964
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 7.7072,
+          "p50": 7.6823,
+          "p95": 9.4727,
+          "min": 5.2441,
+          "max": 9.5701
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 128.712,
+          "p50": 128.7576,
+          "p95": 129.1109,
+          "min": 128.1676,
+          "max": 129.1714
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 5.4496,
+          "p50": 5.4409,
+          "p95": 6.88,
+          "min": 2.3203,
+          "max": 7.5991
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 191.25,
+          "p50": 192.0,
+          "p95": 192.0,
+          "min": 177.0,
+          "max": 192.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 3171.5109,
+          "p50": 2939.2719,
+          "p95": 4476.4205,
+          "min": 2576.461,
+          "max": 4645.3629
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 168.5664,
+          "p50": 168.793,
+          "p95": 168.9102,
+          "min": 167.9102,
+          "max": 169.0352
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.4072,
+          "p50": 0.4064,
+          "p95": 0.4772,
+          "min": 0.3356,
+          "max": 0.4864
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 50.6981,
+            "p50": 56.6697,
+            "p95": 64.8768,
+            "min": 11.4338,
+            "max": 67.2072
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6466.0199,
+            "p50": 6471.6133,
+            "p95": 6491.6914,
+            "min": 6429.5117,
+            "max": 6500.1055
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 21.4367,
+                "p50": 20.3,
+                "p95": 32.5,
+                "min": 15.68,
+                "max": 37.58
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 462.6128,
+                "p50": 465.4,
+                "p95": 465.8,
+                "min": 449.0,
+                "max": 469.2
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 22.5885,
+                "p50": 22.7246,
+                "p95": 22.7441,
+                "min": 21.9238,
+                "max": 22.9102
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4142,
+                "p50": 0.16,
+                "p95": 2.67,
+                "min": 0.12,
+                "max": 2.88
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2717,
+                "p50": 5.273,
+                "p95": 5.273,
+                "min": 5.27,
+                "max": 5.273
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3179,
+                "p50": 1.3182,
+                "p95": 1.3182,
+                "min": 1.3175,
+                "max": 1.3182
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3997,
+                "p50": 0.16,
+                "p95": 2.75,
+                "min": 0.11,
+                "max": 2.99
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.309,
+                "p50": 5.309,
+                "p95": 5.309,
+                "min": 5.309,
+                "max": 5.312
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3273,
+                "p50": 1.3273,
+                "p95": 1.3273,
+                "min": 1.3273,
+                "max": 1.328
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4762,
+                "p50": 0.17,
+                "p95": 2.86,
+                "min": 0.15,
+                "max": 3.07
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2742,
+                "p50": 5.273,
+                "p95": 5.273,
+                "min": 5.273,
+                "max": 5.379
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3186,
+                "p50": 1.3182,
+                "p95": 1.3182,
+                "min": 1.3182,
+                "max": 1.3447
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.1379,
+                "p50": 0.0,
+                "p95": 0.52,
+                "min": 0.0,
+                "max": 3.45
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 58.84,
+                "p50": 58.84,
+                "p95": 58.84,
+                "min": 58.84,
+                "max": 58.84
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 22.9844,
+                "p50": 22.9844,
+                "p95": 22.9844,
+                "min": 22.9844,
+                "max": 22.9844
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 85,
+            "mean": 98.9862,
+            "p50": 99.1055,
+            "p95": 99.4667,
+            "min": 98.0322,
+            "max": 99.561
+          },
+          "memAvailableMiB": {
+            "samples": 85,
+            "mean": 2796.1877,
+            "p50": 2800.5234,
+            "p95": 2811.2383,
+            "min": 2757.1758,
+            "max": 2813.418
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 46.021,
+                "p50": 43.67,
+                "p95": 69.88,
+                "min": 23.92,
+                "max": 78.38
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 148.9512,
+                "p50": 148.3,
+                "p95": 158.2,
+                "min": 147.5,
+                "max": 161.3
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 9.6973,
+                "p50": 9.6549,
+                "p95": 10.2995,
+                "min": 9.6029,
+                "max": 10.5013
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 143.4263,
+                "p50": 149.09,
+                "p95": 160.52,
+                "min": 88.79,
+                "max": 164.82
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 271.043,
+                "p50": 271.1,
+                "p95": 272.8,
+                "min": 269.4,
+                "max": 272.9
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 52.9381,
+                "p50": 52.9492,
+                "p95": 53.2812,
+                "min": 52.6172,
+                "max": 53.3008
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 86,
+            "mean": 189.4473,
+            "p50": 194.34,
+            "p95": 226.09,
+            "min": 134.58,
+            "max": 232.74
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 6,
+            "averagePct": 47.0,
+            "maximumPct": 62.09
+          },
+          "ai": {
+            "datapoints": 6,
+            "averagePct": 53.59,
+            "maximumPct": 99.24
+          },
+          "broker": null,
+          "edge": {
+            "datapoints": 28,
+            "averagePct": 6.76,
+            "maximumPct": 58.85
+          },
+          "obs": {
+            "datapoints": 28,
+            "averagePct": 1.33,
+            "maximumPct": 51.86
+          },
+          "gen-controller": {
+            "datapoints": 27,
+            "averagePct": 1.73,
+            "maximumPct": 46.57
+          },
+          "gen-agent": {
+            "datapoints": 27,
+            "averagePct": 6.05,
+            "maximumPct": 49.15
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-inmemory-t200-p384-vu1000-obs1-imp0-r1",
+      "impl": "inmemory",
+      "threads": 200,
+      "parallelism": 384,
+      "rep": 1,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 384,
+        "matchesParallelism": true,
+        "file": "i460-dx-inmemory-t200-p384-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "skipped",
+        "reason": "impl=inmemory"
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794035553,
+        "endEpochSec": 1794036033,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794035163,
+        "roundEndEpochSec": 1794036034
+      },
+      "answeredTPS": 108.91875,
+      "effectiveAnsweredTPS": 108.91875,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.48955,
+      "observedAnsweredPerSecond": 108.91875,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 106794,
+        "answeredCount": 52281,
+        "noEvidenceCount": 0,
+        "degradedCount": 54513,
+        "degradedByReason": {
+          "AI_PATH_FAILED": 24690,
+          "QUEUE_SATURATED": 29822,
+          "WAIT_TIMEOUT": 1
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 108.91875,
+        "workerScaledAnsweredPerSecond": 108.91875,
+        "degradedPerSecond": 113.56875,
+        "answeredRate": 0.48955,
+        "degradedRate": 0.51045,
+        "errorRate": 0.0,
+        "answeredMeanMs": 2979.77,
+        "includingDegradedMeanMs": 1494.5
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 10,
+        "logAllTotalCount": 157490,
+        "controllerReportedTotalCount": 155827
+      },
+      "outcomeWindow": {
+        "total": 101279,
+        "answered": 50039,
+        "answeredTps": 104.247917,
+        "answeredRate": 0.494071,
+        "byLabel": {
+          "ANSWERED": 50039,
+          "DEGRADED:AI_PATH_FAILED": 23477,
+          "DEGRADED:QUEUE_SATURATED": 27762,
+          "DEGRADED:WAIT_TIMEOUT": 1
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 3950,
+        "upperMs": 4000,
+        "sampleCount": 50039
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 106701,
+        "errors": 0,
+        "httpTps": 222.2937,
+        "meanMs": 1505.98
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 76136.0,
+        "queueProcessPerSec": 158.6167,
+        "queueProcessMeanMs": 2013.57,
+        "queueWaitCount": 76814.0,
+        "queueWaitPerSec": 160.0292,
+        "queueWaitMeanMs": 39.29,
+        "degradedTotal": 54351.0,
+        "degradedPerSec": 113.2313,
+        "degradedByReason": {
+          "AI_PATH_FAILED": 24529.0,
+          "QUEUE_SATURATED": 29822.0,
+          "WAIT_TIMEOUT": 0.0
+        },
+        "waitTimeoutTotal": 1.0,
+        "queueExpiredByStage": {
+          "ai": 0.0,
+          "queue": 0.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 0.0,
+        "aiDurationCount": 53164.0,
+        "aiDurationPerSec": 110.7583,
+        "aiDurationMeanMs": 2930.43,
+        "inmemoryAnsweredCountEst": 51607.0,
+        "inmemoryAnsweredPerSecEst": 107.514583,
+        "inmemoryAnsweredRateEst": 0.487051
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 6.1667,
+          "p50": 8.0,
+          "p95": 10.0,
+          "min": 0.0,
+          "max": 10.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 324.8333,
+          "p50": 384.0,
+          "p95": 384.0,
+          "min": 0.0,
+          "max": 384.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 330.9479,
+          "p50": 392.0,
+          "p95": 394.0,
+          "min": 0.0,
+          "max": 394.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 6.125,
+          "p50": 8.0,
+          "p95": 10.0,
+          "min": 0.0,
+          "max": 10.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 44.0878,
+          "p50": 50.7143,
+          "p95": 69.1438,
+          "min": 4.4072,
+          "max": 70.5836
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 2217.5685,
+          "p50": 2673.1649,
+          "p95": 3129.0427,
+          "min": 347.6575,
+          "max": 3238.5218
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 20.8333,
+          "p50": 21.0,
+          "p95": 26.0,
+          "min": 15.0,
+          "max": 26.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 365.0833,
+          "p50": 419.0,
+          "p95": 427.0,
+          "min": 32.0,
+          "max": 430.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 10.3134,
+          "p50": 10.0,
+          "p95": 12.5125,
+          "min": 8.3249,
+          "max": 18.0344
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 51.1381,
+          "p50": 55.9878,
+          "p95": 63.2175,
+          "min": 11.2747,
+          "max": 66.8434
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 189.0354,
+          "p50": 180.5,
+          "p95": 244.5,
+          "min": 134.0,
+          "max": 248.5
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 12.307,
+          "p50": 11.7513,
+          "p95": 15.918,
+          "min": 8.724,
+          "max": 16.1784
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 132.3682,
+          "p50": 132.4461,
+          "p95": 132.7966,
+          "min": 131.3713,
+          "max": 132.8454
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 5.8983,
+          "p50": 5.84,
+          "p95": 8.4,
+          "min": 3.16,
+          "max": 8.88
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 326.25,
+          "p50": 383.0,
+          "p95": 384.0,
+          "min": 0.0,
+          "max": 384.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 4613.233,
+          "p50": 4738.8036,
+          "p95": 4889.4305,
+          "min": 3062.5,
+          "max": 4900.0
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 179.7626,
+          "p50": 179.3828,
+          "p95": 187.0234,
+          "min": 174.5547,
+          "max": 196.1133
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.3953,
+          "p50": 0.4592,
+          "p95": 0.518,
+          "min": 0.1232,
+          "max": 0.5216
+        }
+      },
+      "circuit": {
+        "maxState": 2.0,
+        "failureDelta": 872.0,
+        "shortCircuitedDelta": 23657.0,
+        "openTransitionDelta": 7.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 51.1391,
+            "p50": 55.7866,
+            "p95": 63.1957,
+            "min": 11.549,
+            "max": 66.4568
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6304.2051,
+            "p50": 6305.5977,
+            "p95": 6335.0391,
+            "min": 6238.9961,
+            "max": 6351.6914
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 21.6997,
+                "p50": 19.16,
+                "p95": 37.69,
+                "min": 14.24,
+                "max": 51.2
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 608.3244,
+                "p50": 609.7,
+                "p95": 627.4,
+                "min": 579.9,
+                "max": 629.2
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 29.7033,
+                "p50": 29.7705,
+                "p95": 30.6348,
+                "min": 28.3154,
+                "max": 30.7227
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4229,
+                "p50": 0.13,
+                "p95": 2.6,
+                "min": 0.1,
+                "max": 2.78
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2737,
+                "p50": 5.273,
+                "p95": 5.277,
+                "min": 5.273,
+                "max": 5.281
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3184,
+                "p50": 1.3182,
+                "p95": 1.3193,
+                "min": 1.3182,
+                "max": 1.3202
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3714,
+                "p50": 0.14,
+                "p95": 2.4,
+                "min": 0.1,
+                "max": 2.83
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.3392,
+                "p50": 5.285,
+                "p95": 5.285,
+                "min": 5.285,
+                "max": 9.949
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3348,
+                "p50": 1.3213,
+                "p95": 1.3213,
+                "min": 1.3213,
+                "max": 2.4872
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4479,
+                "p50": 0.14,
+                "p95": 2.58,
+                "min": 0.1,
+                "max": 2.69
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2994,
+                "p50": 5.301,
+                "p95": 5.301,
+                "min": 5.297,
+                "max": 5.301
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3248,
+                "p50": 1.3253,
+                "p95": 1.3253,
+                "min": 1.3242,
+                "max": 1.3253
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3774,
+                "p50": 0.0,
+                "p95": 3.1,
+                "min": 0.0,
+                "max": 3.29
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 58.68,
+                "p50": 58.68,
+                "p95": 58.68,
+                "min": 58.68,
+                "max": 58.68
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 22.9219,
+                "p50": 22.9219,
+                "p95": 22.9219,
+                "min": 22.9219,
+                "max": 22.9219
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 85.8184,
+            "p50": 98.6511,
+            "p95": 99.2042,
+            "min": 2.5067,
+            "max": 99.3722
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 2782.0373,
+            "p50": 2785.3359,
+            "p95": 2796.2305,
+            "min": 2741.8828,
+            "max": 2803.543
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 43.7391,
+                "p50": 46.24,
+                "p95": 63.39,
+                "min": 0.11,
+                "max": 73.02
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 161.1756,
+                "p50": 160.5,
+                "p95": 171.2,
+                "min": 154.4,
+                "max": 175.6
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 10.4932,
+                "p50": 10.4492,
+                "p95": 11.1458,
+                "min": 10.0521,
+                "max": 11.4323
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 122.0228,
+                "p50": 140.6,
+                "p95": 156.63,
+                "min": 0.0,
+                "max": 165.81
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 270.9895,
+                "p50": 271.0,
+                "p95": 271.9,
+                "min": 270.0,
+                "max": 272.0
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 52.9276,
+                "p50": 52.9297,
+                "p95": 53.1055,
+                "min": 52.7344,
+                "max": 53.125
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 86,
+            "mean": 165.7619,
+            "p50": 189.27,
+            "p95": 209.73,
+            "min": 0.11,
+            "max": 219.26
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 7,
+            "averagePct": 40.62,
+            "maximumPct": 58.42
+          },
+          "ai": {
+            "datapoints": 7,
+            "averagePct": 39.72,
+            "maximumPct": 99.08
+          },
+          "broker": null,
+          "edge": {
+            "datapoints": 35,
+            "averagePct": 6.45,
+            "maximumPct": 58.85
+          },
+          "obs": {
+            "datapoints": 35,
+            "averagePct": 1.27,
+            "maximumPct": 51.86
+          },
+          "gen-controller": {
+            "datapoints": 34,
+            "averagePct": 1.59,
+            "maximumPct": 46.57
+          },
+          "gen-agent": {
+            "datapoints": 34,
+            "averagePct": 5.85,
+            "maximumPct": 49.27
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-kafka-t200-p96-vu1000-obs1-imp0-r1",
+      "impl": "kafka",
+      "threads": 200,
+      "parallelism": 96,
+      "rep": 1,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 0,
+        "matchesParallelism": true,
+        "file": "i460-dx-kafka-t200-p96-vu1000-obs1-imp0-r1-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "verified",
+        "before": {
+          "topicPartitions": {
+            "recommendation-command": 96,
+            "recommendation-result": 96,
+            "recommendation-dlq": 96
+          },
+          "offsetsTopicPresent": true,
+          "groups": {
+            "recommendation-api": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 0,
+              "currentOffsetSum": 0,
+              "lagTotal": 0
+            },
+            "recommendation-api-reply": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 0,
+              "currentOffsetSum": 0,
+              "lagTotal": 0
+            }
+          },
+          "consumer": {
+            "maxPollRecords": 37,
+            "maxPollIntervalMs": 300000,
+            "sessionTimeoutMs": 45000,
+            "heartbeatIntervalMs": 3000,
+            "origin": "computed",
+            "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+            "inputs": {
+              "aiRequestTimeout": "PT4S",
+              "retry": "1"
+            }
+          },
+          "settle": {
+            "attempts": 1,
+            "waitedSeconds": 37.2,
+            "lagDrained": null
+          },
+          "guardRequests": {
+            "url": "http://16.184.24.247/api/v1/recommendations",
+            "sent": 3,
+            "outcomes": {
+              "ANSWERED": 3
+            },
+            "processCountBeforeGuard": 0.0,
+            "processCountAfterGuard": 3.0
+          }
+        },
+        "after": {
+          "topicPartitions": {
+            "recommendation-command": 96,
+            "recommendation-result": 96,
+            "recommendation-dlq": 96
+          },
+          "offsetsTopicPresent": true,
+          "groups": {
+            "recommendation-api": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 92072,
+              "currentOffsetSum": 92072,
+              "lagTotal": 0
+            },
+            "recommendation-api-reply": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 64609,
+              "currentOffsetSum": 64609,
+              "lagTotal": 0
+            }
+          },
+          "consumer": {
+            "maxPollRecords": 37,
+            "maxPollIntervalMs": 300000,
+            "sessionTimeoutMs": 45000,
+            "heartbeatIntervalMs": 3000,
+            "origin": "computed",
+            "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+            "inputs": {
+              "aiRequestTimeout": "PT4S",
+              "retry": "1"
+            }
+          },
+          "settle": {
+            "attempts": 1,
+            "waitedSeconds": 42.3,
+            "lagDrained": true
+          },
+          "guardRequests": null
+        },
+        "offsetDelta": {
+          "commandLogEndDelta": 92072,
+          "replyLogEndDelta": 64609
+        }
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794037512,
+        "endEpochSec": 1794037992,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794037122,
+        "roundEndEpochSec": 1794037993
+      },
+      "answeredTPS": 50.045833,
+      "effectiveAnsweredTPS": 50.045833,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.402102,
+      "observedAnsweredPerSecond": 50.045833,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 59741,
+        "answeredCount": 24022,
+        "noEvidenceCount": 0,
+        "degradedCount": 35719,
+        "degradedByReason": {
+          "WAIT_TIMEOUT": 35719
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 50.045833,
+        "workerScaledAnsweredPerSecond": 50.045833,
+        "degradedPerSecond": 74.414583,
+        "answeredRate": 0.402102,
+        "degradedRate": 0.597898,
+        "errorRate": 0.0,
+        "answeredMeanMs": 4387.41,
+        "includingDegradedMeanMs": 5037.39
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 10,
+        "logAllTotalCount": 92069,
+        "controllerReportedTotalCount": 90860
+      },
+      "outcomeWindow": {
+        "total": 58296,
+        "answered": 23445,
+        "answeredTps": 48.84375,
+        "answeredRate": 0.402172,
+        "byLabel": {
+          "ANSWERED": 23445,
+          "DEGRADED:WAIT_TIMEOUT": 34851
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 5950,
+        "upperMs": 6000,
+        "sampleCount": 23445
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 59707,
+        "errors": 0,
+        "httpTps": 124.3896,
+        "meanMs": 5036.51
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 39139.0,
+        "queueProcessPerSec": 81.5396,
+        "queueProcessMeanMs": 1169.73,
+        "queueWaitCount": 59721.0,
+        "queueWaitPerSec": 124.4188,
+        "queueWaitMeanMs": 4337.06,
+        "degradedTotal": 35689.0,
+        "degradedPerSec": 74.3521,
+        "degradedByReason": {
+          "WAIT_TIMEOUT": 35689.0
+        },
+        "waitTimeoutTotal": 35689.0,
+        "queueExpiredByStage": {
+          "ai": 115.0,
+          "queue": 20466.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 20581.0,
+        "aiDurationCount": 39131.0,
+        "aiDurationPerSec": 81.5229,
+        "aiDurationMeanMs": 1164.34,
+        "inmemoryAnsweredCountEst": null,
+        "inmemoryAnsweredPerSecEst": null,
+        "inmemoryAnsweredRateEst": null
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 95.375,
+          "p50": 96.0,
+          "p95": 96.0,
+          "min": 93.0,
+          "max": 96.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 639.8333,
+          "p50": 638.0,
+          "p95": 662.0,
+          "min": 608.0,
+          "max": 668.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 544.4583,
+          "p50": 543.0,
+          "p95": 567.0,
+          "min": 512.0,
+          "max": 572.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 4336.0053,
+          "p50": 4332.4513,
+          "p95": 4368.7195,
+          "min": 4282.7748,
+          "max": 4396.1209
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1169.7778,
+          "p50": 1168.3638,
+          "p95": 1197.0829,
+          "min": 1144.2434,
+          "max": 1204.5713
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0312,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 93.5938,
+          "p50": 93.0,
+          "p95": 97.0,
+          "min": 87.0,
+          "max": 97.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 651.6458,
+          "p50": 652.0,
+          "p95": 677.0,
+          "min": 621.0,
+          "max": 680.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 17.8433,
+          "p50": 17.3647,
+          "p95": 20.5128,
+          "min": 13.9653,
+          "max": 23.6789
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 59.5389,
+          "p50": 65.5311,
+          "p95": 71.7702,
+          "min": 16.9219,
+          "max": 73.4853
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 262.1086,
+          "p50": 267.0,
+          "p95": 321.5,
+          "min": 196.5,
+          "max": 332.2013
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 17.0644,
+          "p50": 17.3828,
+          "p95": 20.931,
+          "min": 12.793,
+          "max": 21.6277
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 159.0234,
+          "p50": 159.081,
+          "p95": 159.203,
+          "min": 158.6099,
+          "max": 159.245
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 9.7884,
+          "p50": 9.48,
+          "p95": 14.2783,
+          "min": 6.521,
+          "max": 15.1624
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 95.0417,
+          "p50": 95.0,
+          "p95": 96.0,
+          "min": 92.0,
+          "max": 96.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1488.3207,
+          "p50": 1481.5907,
+          "p95": 1525.7143,
+          "min": 1475.0,
+          "max": 1668.1208
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 163.2747,
+          "p50": 163.3242,
+          "p95": 163.5742,
+          "min": 162.9492,
+          "max": 163.5742
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.2975,
+          "p50": 0.2976,
+          "p95": 0.3024,
+          "min": 0.2872,
+          "max": 0.306
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 59.5881,
+            "p50": 65.0893,
+            "p95": 71.1864,
+            "min": 16.8488,
+            "max": 71.8584
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6132.851,
+            "p50": 6134.0625,
+            "p95": 6165.9844,
+            "min": 6056.1758,
+            "max": 6183.0586
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 37.87,
+                "p50": 32.91,
+                "p95": 71.08,
+                "min": 23.25,
+                "max": 76.12
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 759.6471,
+                "p50": 762.9,
+                "p95": 764.8,
+                "min": 739.1,
+                "max": 764.9
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 37.0921,
+                "p50": 37.251,
+                "p95": 37.3438,
+                "min": 36.0889,
+                "max": 37.3486
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.4241,
+                "p50": 0.17,
+                "p95": 2.88,
+                "min": 0.12,
+                "max": 3.14
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 5.3119,
+                "p50": 5.305,
+                "p95": 5.305,
+                "min": 5.305,
+                "max": 5.645
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 1.328,
+                "p50": 1.3262,
+                "p95": 1.3262,
+                "min": 1.3262,
+                "max": 1.4112
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.4165,
+                "p50": 0.16,
+                "p95": 2.98,
+                "min": 0.11,
+                "max": 3.12
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 5.277,
+                "p50": 5.277,
+                "p95": 5.277,
+                "min": 5.277,
+                "max": 5.277
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 1.3193,
+                "p50": 1.3193,
+                "p95": 1.3193,
+                "min": 1.3193,
+                "max": 1.3193
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.4316,
+                "p50": 0.17,
+                "p95": 2.88,
+                "min": 0.15,
+                "max": 3.12
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 5.2717,
+                "p50": 5.273,
+                "p95": 5.273,
+                "min": 5.27,
+                "max": 5.273
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 1.3179,
+                "p50": 1.3182,
+                "p95": 1.3182,
+                "min": 1.3175,
+                "max": 1.3182
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 0.4312,
+                "p50": 0.0,
+                "p95": 3.42,
+                "min": 0.0,
+                "max": 3.6
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 58.8246,
+                "p50": 58.77,
+                "p95": 58.78,
+                "min": 58.77,
+                "max": 62.66
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 22.9784,
+                "p50": 22.957,
+                "p95": 22.9609,
+                "min": 22.957,
+                "max": 24.4766
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 76.5121,
+            "p50": 76.0036,
+            "p95": 85.0972,
+            "min": 66.6963,
+            "max": 91.4209
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 2810.7794,
+            "p50": 2812.8047,
+            "p95": 2825.4883,
+            "min": 2758.9375,
+            "max": 2832.3867
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 31.6744,
+                "p50": 29.75,
+                "p95": 49.76,
+                "min": 24.98,
+                "max": 63.87
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 142.4442,
+                "p50": 142.2,
+                "p95": 142.6,
+                "min": 141.7,
+                "max": 153.8
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 9.2737,
+                "p50": 9.2578,
+                "p95": 9.2839,
+                "min": 9.2253,
+                "max": 10.013
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 111.2437,
+                "p50": 111.21,
+                "p95": 129.06,
+                "min": 84.45,
+                "max": 140.0
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 264.5384,
+                "p50": 264.9,
+                "p95": 265.1,
+                "min": 262.6,
+                "max": 265.1
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 51.6677,
+                "p50": 51.7383,
+                "p95": 51.7773,
+                "min": 51.2891,
+                "max": 51.7773
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 86,
+            "mean": 142.9181,
+            "p50": 141.65,
+            "p95": 162.82,
+            "min": 111.72,
+            "max": 197.91
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 9,
+            "averagePct": 53.17,
+            "maximumPct": 75.17
+          },
+          "ai": {
+            "datapoints": 9,
+            "averagePct": 29.69,
+            "maximumPct": 80.64
+          },
+          "broker": {
+            "datapoints": 9,
+            "averagePct": 43.83,
+            "maximumPct": 56.4
+          },
+          "edge": {
+            "datapoints": 36,
+            "averagePct": 5.25,
+            "maximumPct": 17.19
+          },
+          "obs": {
+            "datapoints": 36,
+            "averagePct": 0.99,
+            "maximumPct": 1.15
+          },
+          "gen-controller": {
+            "datapoints": 36,
+            "averagePct": 1.11,
+            "maximumPct": 1.7
+          },
+          "gen-agent": {
+            "datapoints": 36,
+            "averagePct": 5.09,
+            "maximumPct": 49.27
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-inmemory-t200-p96-vu1000-obs1-imp0-r2",
+      "impl": "inmemory",
+      "threads": 200,
+      "parallelism": 96,
+      "rep": 2,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 96,
+        "matchesParallelism": true,
+        "file": "i460-dx-inmemory-t200-p96-vu1000-obs1-imp0-r2-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "skipped",
+        "reason": "impl=inmemory"
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794040237,
+        "endEpochSec": 1794040717,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794039847,
+        "roundEndEpochSec": 1794040717
+      },
+      "answeredTPS": 79.48125,
+      "effectiveAnsweredTPS": 79.48125,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.26699,
+      "observedAnsweredPerSecond": 79.48125,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 142893,
+        "answeredCount": 38151,
+        "noEvidenceCount": 0,
+        "degradedCount": 104742,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 104742
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 79.48125,
+        "workerScaledAnsweredPerSecond": 79.48125,
+        "degradedPerSecond": 218.2125,
+        "answeredRate": 0.26699,
+        "degradedRate": 0.73301,
+        "errorRate": 0.0,
+        "answeredMeanMs": 1333.44,
+        "includingDegradedMeanMs": 359.17
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 10,
+        "logAllTotalCount": 207749,
+        "controllerReportedTotalCount": 206284
+      },
+      "outcomeWindow": {
+        "total": 136406,
+        "answered": 36672,
+        "answeredTps": 76.4,
+        "answeredRate": 0.268844,
+        "byLabel": {
+          "ANSWERED": 36672,
+          "DEGRADED:QUEUE_SATURATED": 99734
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 1700,
+        "upperMs": 1750,
+        "sampleCount": 36672
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 142854,
+        "errors": 0,
+        "httpTps": 297.6125,
+        "meanMs": 359.24
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 38141.0,
+        "queueProcessPerSec": 79.4604,
+        "queueProcessMeanMs": 1208.45,
+        "queueWaitCount": 38141.0,
+        "queueWaitPerSec": 79.4604,
+        "queueWaitMeanMs": 120.9,
+        "degradedTotal": 104757.0,
+        "degradedPerSec": 218.2438,
+        "degradedByReason": {
+          "QUEUE_SATURATED": 104757.0
+        },
+        "waitTimeoutTotal": 0.0,
+        "queueExpiredByStage": {
+          "ai": 0.0,
+          "queue": 0.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 0.0,
+        "aiDurationCount": 38159.0,
+        "aiDurationPerSec": 79.4979,
+        "aiDurationMeanMs": 1202.6,
+        "inmemoryAnsweredCountEst": 38141.0,
+        "inmemoryAnsweredPerSecEst": 79.460417,
+        "inmemoryAnsweredRateEst": 0.266911
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 9.7083,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 7.0,
+          "max": 10.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 96.0,
+          "p50": 96.0,
+          "p95": 96.0,
+          "min": 96.0,
+          "max": 96.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 105.6875,
+          "p50": 106.0,
+          "p95": 106.0,
+          "min": 102.0,
+          "max": 106.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 9.6875,
+          "p50": 10.0,
+          "p95": 10.0,
+          "min": 6.0,
+          "max": 10.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 121.5512,
+          "p50": 119.2111,
+          "p95": 134.8435,
+          "min": 113.7379,
+          "max": 139.0475
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1214.7478,
+          "p50": 1192.9868,
+          "p95": 1344.3952,
+          "min": 1145.3936,
+          "max": 1372.6047
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 14.6042,
+          "p50": 15.0,
+          "p95": 16.0,
+          "min": 12.0,
+          "max": 16.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 124.9688,
+          "p50": 125.0,
+          "p95": 131.0,
+          "min": 116.0,
+          "max": 136.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 9.0198,
+          "p50": 8.8176,
+          "p95": 10.4781,
+          "min": 7.3073,
+          "max": 11.0442
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 49.0012,
+          "p50": 54.1408,
+          "p95": 64.4549,
+          "min": 8.6404,
+          "max": 66.565
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 125.992,
+          "p50": 125.4787,
+          "p95": 167.0,
+          "min": 79.7875,
+          "max": 177.0
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 8.2026,
+          "p50": 8.1692,
+          "p95": 10.8724,
+          "min": 5.1945,
+          "max": 11.5234
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 128.5861,
+          "p50": 128.6243,
+          "p95": 128.985,
+          "min": 128.102,
+          "max": 129.0163
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 3.4154,
+          "p50": 3.3996,
+          "p95": 4.6,
+          "min": 1.7603,
+          "max": 5.0006
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 95.5521,
+          "p50": 96.0,
+          "p95": 96.0,
+          "min": 93.0,
+          "max": 96.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1576.4131,
+          "p50": 1492.4757,
+          "p95": 1845.1413,
+          "min": 1475.0,
+          "max": 1860.0877
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 164.7174,
+          "p50": 164.582,
+          "p95": 165.207,
+          "min": 164.207,
+          "max": 165.207
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.3409,
+          "p50": 0.3416,
+          "p95": 0.3504,
+          "min": 0.3224,
+          "max": 0.3528
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 85,
+            "mean": 49.5214,
+            "p50": 54.4723,
+            "p95": 62.9564,
+            "min": 9.7337,
+            "max": 65.7847
+          },
+          "memAvailableMiB": {
+            "samples": 85,
+            "mean": 6463.1589,
+            "p50": 6465.2344,
+            "p95": 6497.543,
+            "min": 6419.6523,
+            "max": 6511.1211
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 18.1619,
+                "p50": 17.2,
+                "p95": 29.91,
+                "min": 13.2,
+                "max": 36.75
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 462.7523,
+                "p50": 465.2,
+                "p95": 477.9,
+                "min": 441.7,
+                "max": 478.1
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 22.5953,
+                "p50": 22.7148,
+                "p95": 23.335,
+                "min": 21.5674,
+                "max": 23.3447
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3878,
+                "p50": 0.16,
+                "p95": 2.56,
+                "min": 0.1,
+                "max": 2.91
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.279,
+                "p50": 5.277,
+                "p95": 5.281,
+                "min": 5.277,
+                "max": 5.281
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3197,
+                "p50": 1.3193,
+                "p95": 1.3202,
+                "min": 1.3193,
+                "max": 1.3202
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4241,
+                "p50": 0.14,
+                "p95": 2.66,
+                "min": 0.1,
+                "max": 2.81
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.297,
+                "p50": 5.297,
+                "p95": 5.297,
+                "min": 5.297,
+                "max": 5.297
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3242,
+                "p50": 1.3242,
+                "p95": 1.3242,
+                "min": 1.3242,
+                "max": 1.3242
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3674,
+                "p50": 0.14,
+                "p95": 2.53,
+                "min": 0.11,
+                "max": 2.81
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.2789,
+                "p50": 5.273,
+                "p95": 5.277,
+                "min": 5.273,
+                "max": 5.613
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3197,
+                "p50": 1.3182,
+                "p95": 1.3193,
+                "min": 1.3182,
+                "max": 1.4033
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.5867,
+                "p50": 0.0,
+                "p95": 3.13,
+                "min": 0.0,
+                "max": 3.26
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 58.58,
+                "p50": 58.58,
+                "p95": 58.58,
+                "min": 58.58,
+                "max": 58.58
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 22.8828,
+                "p50": 22.8828,
+                "p95": 22.8828,
+                "min": 22.8828,
+                "max": 22.8828
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 85,
+            "mean": 83.4834,
+            "p50": 83.6918,
+            "p95": 99.1971,
+            "min": 62.1377,
+            "max": 99.4662
+          },
+          "memAvailableMiB": {
+            "samples": 85,
+            "mean": 2804.2647,
+            "p50": 2808.3945,
+            "p95": 2817.9688,
+            "min": 2741.7266,
+            "max": 2818.9336
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 38.3163,
+                "p50": 35.13,
+                "p95": 67.4,
+                "min": 21.69,
+                "max": 72.3
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 145.6256,
+                "p50": 144.9,
+                "p95": 154.4,
+                "min": 144.4,
+                "max": 158.4
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 9.4808,
+                "p50": 9.4336,
+                "p95": 10.0521,
+                "min": 9.401,
+                "max": 10.3125
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 116.9421,
+                "p50": 117.19,
+                "p95": 161.95,
+                "min": 77.07,
+                "max": 163.19
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 266.6709,
+                "p50": 266.9,
+                "p95": 269.2,
+                "min": 265.1,
+                "max": 269.6
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 52.0842,
+                "p50": 52.1289,
+                "p95": 52.5781,
+                "min": 51.7773,
+                "max": 52.6563
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 86,
+            "mean": 155.2584,
+            "p50": 153.59,
+            "p95": 196.77,
+            "min": 108.44,
+            "max": 229.87
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 7,
+            "averagePct": 43.93,
+            "maximumPct": 68.2
+          },
+          "ai": {
+            "datapoints": 7,
+            "averagePct": 42.45,
+            "maximumPct": 98.19
+          },
+          "broker": null,
+          "edge": {
+            "datapoints": 36,
+            "averagePct": 5.21,
+            "maximumPct": 17.1
+          },
+          "obs": {
+            "datapoints": 36,
+            "averagePct": 0.98,
+            "maximumPct": 1.15
+          },
+          "gen-controller": {
+            "datapoints": 36,
+            "averagePct": 1.08,
+            "maximumPct": 1.66
+          },
+          "gen-agent": {
+            "datapoints": 36,
+            "averagePct": 5.11,
+            "maximumPct": 50.22
+          }
+        }
+      }
+    },
+    {
+      "stamp": "261107",
+      "issue": 460,
+      "roundKey": "dx-kafka-t200-p96-vu1000-obs1-imp0-r2",
+      "impl": "kafka",
+      "threads": 200,
+      "parallelism": 96,
+      "rep": 2,
+      "status": "complete",
+      "problems": [],
+      "warnings": [],
+      "manifestProblems": [],
+      "workerCheck": {
+        "exists": true,
+        "workerCount": 0,
+        "matchesParallelism": true,
+        "file": "i460-dx-kafka-t200-p96-vu1000-obs1-imp0-r2-queue-workers.txt"
+      },
+      "kafka": {
+        "status": "verified",
+        "before": {
+          "topicPartitions": {
+            "recommendation-command": 96,
+            "recommendation-result": 96,
+            "recommendation-dlq": 96
+          },
+          "offsetsTopicPresent": true,
+          "groups": {
+            "recommendation-api": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 0,
+              "currentOffsetSum": 0,
+              "lagTotal": 0
+            },
+            "recommendation-api-reply": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 0,
+              "currentOffsetSum": 0,
+              "lagTotal": 0
+            }
+          },
+          "consumer": {
+            "maxPollRecords": 37,
+            "maxPollIntervalMs": 300000,
+            "sessionTimeoutMs": 45000,
+            "heartbeatIntervalMs": 3000,
+            "origin": "computed",
+            "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+            "inputs": {
+              "aiRequestTimeout": "PT4S",
+              "retry": "1"
+            }
+          },
+          "settle": {
+            "attempts": 1,
+            "waitedSeconds": 31.0,
+            "lagDrained": null
+          },
+          "guardRequests": {
+            "url": "http://16.184.24.247/api/v1/recommendations",
+            "sent": 3,
+            "outcomes": {
+              "ANSWERED": 3
+            },
+            "processCountBeforeGuard": 0.0,
+            "processCountAfterGuard": 3.0
+          }
+        },
+        "after": {
+          "topicPartitions": {
+            "recommendation-command": 96,
+            "recommendation-result": 96,
+            "recommendation-dlq": 96
+          },
+          "offsetsTopicPresent": true,
+          "groups": {
+            "recommendation-api": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 91586,
+              "currentOffsetSum": 91586,
+              "lagTotal": 0
+            },
+            "recommendation-api-reply": {
+              "state": "Stable",
+              "memberCount": 96,
+              "assignedPartitionCount": 96,
+              "unassignedPartitionCount": 0,
+              "logEndSum": 63273,
+              "currentOffsetSum": 63273,
+              "lagTotal": 0
+            }
+          },
+          "consumer": {
+            "maxPollRecords": 37,
+            "maxPollIntervalMs": 300000,
+            "sessionTimeoutMs": 45000,
+            "heartbeatIntervalMs": 3000,
+            "origin": "computed",
+            "formula": "max.poll.interval.ms / (ai-request-timeout * (retry + 1)), 정수로 버림, 최소 1",
+            "inputs": {
+              "aiRequestTimeout": "PT4S",
+              "retry": "1"
+            }
+          },
+          "settle": {
+            "attempts": 1,
+            "waitedSeconds": 31.0,
+            "lagDrained": true
+          },
+          "guardRequests": null
+        },
+        "offsetDelta": {
+          "commandLogEndDelta": 91586,
+          "replyLogEndDelta": 63273
+        }
+      },
+      "abort": null,
+      "window": {
+        "startEpochSec": 1794042304,
+        "endEpochSec": 1794042784,
+        "durationSec": 480,
+        "roundStartEpochSec": 1794041914,
+        "roundEndEpochSec": 1794042784
+      },
+      "answeredTPS": 46.202083,
+      "effectiveAnsweredTPS": 46.202083,
+      "effectiveAnsweredTPSSource": "exact_10_workers",
+      "effectiveAnsweredRate": 0.373866,
+      "observedAnsweredPerSecond": 46.202083,
+      "observed": {
+        "windowCoverage": "census_window",
+        "workerProcessCount": 10,
+        "expectedProcessCount": 10,
+        "observedCompletionCount": 59318,
+        "answeredCount": 22177,
+        "noEvidenceCount": 0,
+        "degradedCount": 37141,
+        "degradedByReason": {
+          "WAIT_TIMEOUT": 37141
+        },
+        "httpOrTransportErrorCount": 0,
+        "answeredPerSecond": 46.202083,
+        "workerScaledAnsweredPerSecond": 46.202083,
+        "degradedPerSecond": 77.377083,
+        "answeredRate": 0.373866,
+        "degradedRate": 0.626134,
+        "errorRate": 0.0,
+        "answeredMeanMs": 4439.52,
+        "includingDegradedMeanMs": 5090.89
+      },
+      "exactCensus": {
+        "coverage": "sample",
+        "problems": [
+          "controller_count_mismatch_or_missing"
+        ],
+        "processCount": 10,
+        "finalProcessCount": 10,
+        "logAllTotalCount": 91583,
+        "controllerReportedTotalCount": 90494
+      },
+      "outcomeWindow": {
+        "total": 56824,
+        "answered": 21164,
+        "answeredTps": 44.091667,
+        "answeredRate": 0.372448,
+        "byLabel": {
+          "ANSWERED": 21164,
+          "DEGRADED:WAIT_TIMEOUT": 35660
+        }
+      },
+      "answeredP95": {
+        "lowerMs": 5950,
+        "upperMs": 6000,
+        "sampleCount": 21164
+      },
+      "controllerWindow": {
+        "samples": 240,
+        "tests": 59324,
+        "errors": 0,
+        "httpTps": 123.5917,
+        "meanMs": 5090.87
+      },
+      "serverWindow": {
+        "spanSec": 480,
+        "queueProcessCount": 37936.0,
+        "queueProcessPerSec": 79.0333,
+        "queueProcessMeanMs": 1206.95,
+        "queueWaitCount": 59328.0,
+        "queueWaitPerSec": 123.6,
+        "queueWaitMeanMs": 4402.04,
+        "degradedTotal": 37141.0,
+        "degradedPerSec": 77.3771,
+        "degradedByReason": {
+          "WAIT_TIMEOUT": 37141.0
+        },
+        "waitTimeoutTotal": 37141.0,
+        "queueExpiredByStage": {
+          "ai": 112.0,
+          "queue": 21279.0,
+          "retry": 0.0
+        },
+        "queueExpiredTotal": 21391.0,
+        "aiDurationCount": 37938.0,
+        "aiDurationPerSec": 79.0375,
+        "aiDurationMeanMs": 1200.7,
+        "inmemoryAnsweredCountEst": null,
+        "inmemoryAnsweredPerSecEst": null,
+        "inmemoryAnsweredRateEst": null
+      },
+      "prometheus": {
+        "queueDepth": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "queueActive": {
+          "samples": 96,
+          "mean": 95.4271,
+          "p50": 96.0,
+          "p95": 96.0,
+          "min": 94.0,
+          "max": 96.0
+        },
+        "recommendationPending": {
+          "samples": 96,
+          "mean": 610.7708,
+          "p50": 609.0,
+          "p95": 638.0,
+          "min": 573.0,
+          "max": 654.0
+        },
+        "inFlightBacklogEst": {
+          "samples": 96,
+          "mean": 515.3438,
+          "p50": 514.0,
+          "p95": 542.0,
+          "min": 477.0,
+          "max": 558.0
+        },
+        "queueWaitRateMs": {
+          "samples": 96,
+          "mean": 4402.2024,
+          "p50": 4402.1494,
+          "p95": 4449.7969,
+          "min": 4308.6156,
+          "max": 4468.1549
+        },
+        "queueProcessRateMs": {
+          "samples": 96,
+          "mean": 1207.2538,
+          "p50": 1206.8318,
+          "p95": 1242.629,
+          "min": 1162.672,
+          "max": 1252.5986
+        },
+        "tomcatBusy": {
+          "samples": 96,
+          "mean": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "tomcatCurrent": {
+          "samples": 96,
+          "mean": 99.2812,
+          "p50": 102.0,
+          "p95": 102.0,
+          "min": 85.0,
+          "max": 102.0
+        },
+        "tomcatMax": {
+          "samples": 96,
+          "mean": 200.0,
+          "p50": 200.0,
+          "p95": 200.0,
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tomcatConnections": {
+          "samples": 96,
+          "mean": 649.9167,
+          "p50": 648.0,
+          "p95": 680.0,
+          "min": 615.0,
+          "max": 685.0
+        },
+        "hikariActive": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hikariPending": {
+          "samples": 96,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "apiProcessCpuPct": {
+          "samples": 96,
+          "mean": 15.2845,
+          "p50": 14.7638,
+          "p95": 18.1911,
+          "min": 10.8325,
+          "max": 21.0789
+        },
+        "apiSystemCpuPct": {
+          "samples": 96,
+          "mean": 56.1104,
+          "p50": 61.4701,
+          "p95": 69.6151,
+          "min": 12.7444,
+          "max": 75.4798
+        },
+        "apiHeapUsedMiB": {
+          "samples": 96,
+          "mean": 269.4426,
+          "p50": 270.2703,
+          "p95": 327.1974,
+          "min": 199.0,
+          "max": 336.6086
+        },
+        "apiHeapRatioPct": {
+          "samples": 96,
+          "mean": 17.5418,
+          "p50": 17.5957,
+          "p95": 21.3019,
+          "min": 12.9557,
+          "max": 21.9146
+        },
+        "apiNonHeapUsedMiB": {
+          "samples": 96,
+          "mean": 158.7345,
+          "p50": 158.7464,
+          "p95": 159.211,
+          "min": 158.3009,
+          "max": 159.2903
+        },
+        "apiGcPauseMsPerSec": {
+          "samples": 96,
+          "mean": 9.1025,
+          "p50": 9.12,
+          "p95": 11.84,
+          "min": 5.44,
+          "max": 14.8
+        },
+        "aiInFlight": {
+          "samples": 96,
+          "mean": 94.7083,
+          "p50": 95.0,
+          "p95": 96.0,
+          "min": 79.0,
+          "max": 96.0
+        },
+        "aiDurationP95Ms": {
+          "samples": 96,
+          "mean": 1559.8442,
+          "p50": 1497.8144,
+          "p95": 1739.6739,
+          "min": 1476.1851,
+          "max": 1795.3463
+        },
+        "aiRssMiB": {
+          "samples": 96,
+          "mean": 164.9232,
+          "p50": 165.3086,
+          "p95": 165.4336,
+          "min": 163.5586,
+          "max": 165.4336
+        },
+        "aiCpuCores": {
+          "samples": 96,
+          "mean": 0.3293,
+          "p50": 0.3288,
+          "p95": 0.3356,
+          "min": 0.3176,
+          "max": 0.3408
+        }
+      },
+      "circuit": {
+        "maxState": 0.0,
+        "failureDelta": 0.0,
+        "shortCircuitedDelta": 0.0,
+        "openTransitionDelta": 0.0
+      },
+      "scrape": {
+        "app": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "ai": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        },
+        "prometheus": {
+          "samples": 96,
+          "downSamples": 0,
+          "upRate": 1.0
+        }
+      },
+      "resources": {
+        "app": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 56.202,
+            "p50": 61.9176,
+            "p95": 68.851,
+            "min": 14.5815,
+            "max": 71.9895
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 6135.6552,
+            "p50": 6135.2305,
+            "p95": 6176.1445,
+            "min": 6069.5039,
+            "max": 6179.5781
+          },
+          "containers": {
+            "api": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 30.046,
+                "p50": 27.5,
+                "p95": 59.24,
+                "min": 19.53,
+                "max": 68.38
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 752.9198,
+                "p50": 751.4,
+                "p95": 759.0,
+                "min": 735.0,
+                "max": 759.2
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 36.7637,
+                "p50": 36.6895,
+                "p95": 37.0605,
+                "min": 35.8887,
+                "max": 37.0703
+              }
+            },
+            "postgres": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.3553,
+                "p50": 0.0,
+                "p95": 3.2,
+                "min": 0.0,
+                "max": 3.41
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 58.99,
+                "p50": 58.99,
+                "p95": 58.99,
+                "min": 58.99,
+                "max": 58.99
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 23.043,
+                "p50": 23.043,
+                "p95": 23.043,
+                "min": 23.043,
+                "max": 23.043
+              }
+            },
+            "redis-2": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.4034,
+                "p50": 0.15,
+                "p95": 2.7,
+                "min": 0.1,
+                "max": 2.78
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.281,
+                "p50": 5.281,
+                "p95": 5.281,
+                "min": 5.281,
+                "max": 5.281
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.3202,
+                "p50": 1.3202,
+                "p95": 1.3202,
+                "min": 1.3202,
+                "max": 1.3202
+              }
+            },
+            "redis-0": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.358,
+                "p50": 0.14,
+                "p95": 2.7,
+                "min": 0.1,
+                "max": 2.85
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.324,
+                "p50": 5.273,
+                "p95": 5.277,
+                "min": 5.273,
+                "max": 9.5
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.331,
+                "p50": 1.3182,
+                "p95": 1.3193,
+                "min": 1.3182,
+                "max": 2.375
+              }
+            },
+            "redis-1": {
+              "cpuPct": {
+                "samples": 86,
+                "mean": 0.295,
+                "p50": 0.15,
+                "p95": 2.58,
+                "min": 0.11,
+                "max": 2.9
+              },
+              "memoryMiB": {
+                "samples": 86,
+                "mean": 5.312,
+                "p50": 5.312,
+                "p95": 5.312,
+                "min": 5.312,
+                "max": 5.312
+              },
+              "memoryLimitPct": {
+                "samples": 86,
+                "mean": 1.328,
+                "p50": 1.328,
+                "p95": 1.328,
+                "min": 1.328,
+                "max": 1.328
+              }
+            }
+          }
+        },
+        "ai": {
+          "hostCpuPct": {
+            "samples": 86,
+            "mean": 85.1022,
+            "p50": 85.7524,
+            "p95": 92.2113,
+            "min": 71.4157,
+            "max": 95.7028
+          },
+          "memAvailableMiB": {
+            "samples": 86,
+            "mean": 2798.6989,
+            "p50": 2801.7305,
+            "p95": 2816.2656,
+            "min": 2735.7344,
+            "max": 2828.9648
+          },
+          "containers": {
+            "ai": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 36.8688,
+                "p50": 34.24,
+                "p95": 58.64,
+                "min": 23.81,
+                "max": 69.4
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 143.1024,
+                "p50": 143.1,
+                "p95": 143.4,
+                "min": 141.1,
+                "max": 156.0
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 9.3166,
+                "p50": 9.3164,
+                "p95": 9.3359,
+                "min": 9.1862,
+                "max": 10.1562
+              }
+            },
+            "chroma": {
+              "cpuPct": {
+                "samples": 85,
+                "mean": 123.5961,
+                "p50": 128.12,
+                "p95": 142.58,
+                "min": 80.49,
+                "max": 154.6
+              },
+              "memoryMiB": {
+                "samples": 85,
+                "mean": 265.6094,
+                "p50": 265.6,
+                "p95": 266.3,
+                "min": 265.0,
+                "max": 267.8
+              },
+              "memoryLimitPct": {
+                "samples": 85,
+                "mean": 51.8768,
+                "p50": 51.875,
+                "p95": 52.0117,
+                "min": 51.7578,
+                "max": 52.3047
+              }
+            }
+          },
+          "aiAndChromaCpuPctSum": {
+            "samples": 85,
+            "mean": 160.4649,
+            "p50": 162.28,
+            "p95": 190.19,
+            "min": 128.23,
+            "max": 209.94
+          }
+        },
+        "cloudwatch": {
+          "app": {
+            "datapoints": 7,
+            "averagePct": 51.55,
+            "maximumPct": 70.12
+          },
+          "ai": {
+            "datapoints": 8,
+            "averagePct": 35.2,
+            "maximumPct": 90.5
+          },
+          "broker": {
+            "datapoints": 8,
+            "averagePct": 39.84,
+            "maximumPct": 55.92
+          },
+          "edge": {
+            "datapoints": 36,
+            "averagePct": 4.66,
+            "maximumPct": 16.89
+          },
+          "obs": {
+            "datapoints": 36,
+            "averagePct": 0.99,
+            "maximumPct": 1.15
+          },
+          "gen-controller": {
+            "datapoints": 36,
+            "averagePct": 1.06,
+            "maximumPct": 1.82
+          },
+          "gen-agent": {
+            "datapoints": 36,
+            "averagePct": 4.95,
+            "maximumPct": 50.22
+          }
+        }
+      }
+    }
+  ]
+}

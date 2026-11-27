@@ -1,0 +1,86 @@
+# 앱 인스턴스 override — Private Subnet의 `m7i-flex.large` 한 대에 Spring · PostgreSQL · Redis 3노드를 올린다(#186 · #341).
+#
+# 상위(호출자): infra/terraform/app-user-data.sh.tftpl (부팅이 S3에서 받아 `docker compose ... up -d`)
+# 하위(협력 모듈): docker-compose.yml(서비스 정의 공통 · 메모리 예산), infra/terraform/ecr.tf(이미지),
+#                  infra/terraform/ssm.tf(인스턴스 위 `.env`가 되는 값들)
+# 워크플로우 단계: 이미지 push(CI) -> 인스턴스 부팅 -> SSM으로 `.env` 생성 -> [이 배치로 기동] -> 앞단이 프록시(#187)
+#
+# **이 파일은 `docker-compose.yml`을 대체하지 않고 겹쳐 쓴다.** 항상 두 개를 함께 준다:
+#
+#   docker compose --env-file /opt/app/.env \
+#     -f docker-compose.yml -f docker-compose.app.yml up -d
+#
+# BUSINESS: **`mem_limit`을 여기 다시 적지 않는다.** ARCHITECTURE.md 7절의 메모리 예산(8 GiB를
+#           Spring 2.0 / FastAPI 1.5 / Chroma 0.5 / Redis 0.5 / PostgreSQL 0.25로 나눈 값)을
+#           집행하는 자리는 공통 파일 하나다. 여기에 한 벌 더 적으면 예산의 출처가 둘로 갈라지고,
+#           한쪽만 바뀌는 날 배포된 상한과 문서가 조용히 어긋난다.
+
+services:
+  # BUSINESS: **인스턴스에서 빌드하지 않는다.** 2 vCPU · 8 GiB의 메모리는 7절이 이미 컨테이너별로
+  #           배분해 놨고, 거기에 Gradle 빌드를 얹으면 그 예산이 무의미해진다(ecr.tf). 그래서
+  #           공통 파일의 `build:`를 `!reset`으로 지운다 — 지우지 않으면 이미지가 없을 때 compose가
+  #           **존재하지 않는 build context(`../../apps/api`)를 찾으려 하고**, 저장소가 없는
+  #           인스턴스에서 그 실패는 "왜 안 떴는지"를 설명하지 않는다.
+  #
+  # 태그는 `.env`의 `IMAGE_TAG`(SSM `/cbnu-frontier/app/IMAGE_TAG`)에서 오고, 레지스트리 URL은
+  # 부팅 스크립트가 붙인다 — URL에 계정 ID가 들어 있어 저장소에 적지 않는다(outputs.tf).
+  api:
+    build: !reset null
+    image: ${API_IMAGE:?API_IMAGE 가 필요하다. 부팅 스크립트가 ECR URL + IMAGE_TAG 로 만든다}
+    # 동시 연결이 수천 개라 파일 핸들 한도를 기대에 맡기지 않고 고정한다(#502).
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      # BUSINESS: **배포에서는 `prod` 프로파일이다.** `application-prod.yml`이 여기서만
+      #           `/swagger-ui` · `/v3/api-docs`를 끈다(#108) — 그 경로는 SecurityFilterChain
+      #           밖이라(ADR-008) Public IP 하나를 든 구성에서 켜 두면 그대로 외부 노출이다.
+      #           값을 SSM이 아니라 이 파일에 두는 이유는, 프로파일이 회차마다 사람이 돌리는
+      #           노브가 아니라 **이 인스턴스 배치의 성질**이기 때문이다(ssm.tf의 arm 노브와 다르다).
+      SPRING_PROFILES_ACTIVE: prod
+      # AI 서버가 컨테이너 네트워크 밖(AI 인스턴스)에 있다(#341). 값은 부팅 스크립트가
+      # network.tf의 `ai_private_ip`로 `.env`에 적는다.
+      RECOMMENDATION_AI_BASE_URL: http://${AI_HOST:?AI_HOST 가 필요하다. 부팅 스크립트가 network.tf 의 ai_private_ip 로 만든다}:8000
+    ports:
+      # BUSINESS: **앞단이 프록시할 수 있는 유일한 포트다**(#187). 컨테이너 네트워크 안에만
+      #           있으면 다른 인스턴스에서는 닿지 않으므로, Spring만 인스턴스 NIC에 올린다.
+      #           밖에서 못 들어오는 것은 여기가 아니라 망이 막는다 — 앱 인스턴스에는 Public
+      #           IP가 없고(app.tf), 앱 SG의 인바운드는 앞단 SG에서 오는 것뿐이다(network.tf).
+      - "8080:8080"
+      # 새 진단의 사설 관측 포트다. 기본8080에서는8081에 서버가 없고 SG도 열지 않는다.
+      - "8081:8081"
+
+  # BUSINESS: **`ai`와 `chroma`는 이 인스턴스에 없다**(#341 · ADR-034). 2 vCPU에서 AI 경로의 CPU
+  #           천장(약 160~215 TPS)이 arm A 스레드 천장(약 177 TPS)과 같은 자리라, 둘을 한 호스트에
+  #           두면 #35가 스레드 전략이 아니라 CPU를 잰다. 두 서비스는 AI 인스턴스에서
+  #           `docker-compose.ai.yml`로 뜬다. `!reset`인 이유는 docker-compose.broker.yml과 같다 —
+  #           무엇이 안 올라가는지가 이 파일에서 읽혀야 한다.
+  ai: !reset null
+  chroma: !reset null
+
+  # PostgreSQL은 포트를 호스트로 노출하지 않는다. 붙는 쪽이 같은 호스트의 `api`뿐이다.
+  # 공통 파일에서 바뀌는 것이 없어도 키를 적는 이유는 배치를 이 파일 하나로 읽기 위해서다.
+  postgres: {}
+
+  # BUSINESS: **Redis 3노드는 인스턴스 NIC에 올린다**(#341). AI 인스턴스의 FastAPI가 캐시 쓰기와
+  #           시맨틱 조회를 하려면 이 노드들에 닿아야 한다. 컨테이너 포트는 셋 다 6379라 호스트
+  #           포트를 6379 · 6380 · 6381로 나누고, 이 번호를 AI 쪽 노드 목록이 그대로 쓴다
+  #           (docker-compose.ai.yml의 `CACHE_REDIS_NODES`).
+  #           **Redis를 AI 인스턴스로 옮기지 않은 이유**는 ADR-034 1항(앱에 남긴다)과 메모리다 —
+  #           AI 인스턴스(`c7i-flex.large`, 4 GiB)에 FastAPI 1.5 + Chroma 0.5에 Redis 1.2까지 얹으면
+  #           OS 몫이 모자란다. 밖에서 못 들어오는 것은 망이 막는다(Public IP 없음 · 앱 SG).
+  redis-0:
+    ports:
+      - "6379:6379"
+  redis-1:
+    ports:
+      - "6380:6379"
+  redis-2:
+    ports:
+      - "6381:6379"
+  # NOTE: **`kafka`는 여기 없고, 없는 것이 배치다**(#191). 공통 파일에 서비스 정의는 있지만
+  #       `kafka` 프로파일 뒤에 있어서 `--profile` 없이 도는 이 배치에는 올라오지 않는다.
+  #       브로커는 별도 인스턴스에 단독으로 뜬다 — 여기 얹으면 위 메모리 예산이 1.5 GiB
+  #       초과로 깨지고, `K-7`이 재는 대상이 혼자 있어야 한다는 전제도 함께 깨진다
+  #       (ARCHITECTURE.md 7절 "왜 브로커 인스턴스에는 Kafka만 두나").

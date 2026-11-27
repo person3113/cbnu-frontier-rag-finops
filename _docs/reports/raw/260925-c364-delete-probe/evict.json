@@ -1,0 +1,299 @@
+{
+  "issue": 364,
+  "command": "evict",
+  "generatedAt": "2026-09-25T18:10:02+09:00",
+  "sourceCollection": "eval_default",
+  "vectorNote": "캐시 질의 벡터가 아니라 청크 벡터를 대신 쓴다",
+  "parameters": {
+    "maxEntries": 10000,
+    "cycles": 3,
+    "candidates": 25,
+    "fillCheckpoints": 10
+  },
+  "seconds": 1411.7,
+  "cycles": [
+    {
+      "cycle": 0,
+      "count": 10001,
+      "fillChecks": [],
+      "checked": 10001,
+      "missing": 0,
+      "notTop1": 0,
+      "unreachable": 0,
+      "missingBy": {
+        "all": 0
+      },
+      "missingDetail": []
+    },
+    {
+      "cycle": 1,
+      "evicted": {
+        "capacity": 1001,
+        "expired": 0
+      },
+      "deleted": 1001,
+      "count": 10001,
+      "fillChecks": [
+        {
+          "inserted": 100,
+          "count": 9100,
+          "checked": 100,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 200,
+          "count": 9200,
+          "checked": 200,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 300,
+          "count": 9300,
+          "checked": 300,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 400,
+          "count": 9400,
+          "checked": 400,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 500,
+          "count": 9500,
+          "checked": 500,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 600,
+          "count": 9600,
+          "checked": 600,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 700,
+          "count": 9700,
+          "checked": 700,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 800,
+          "count": 9800,
+          "checked": 800,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 900,
+          "count": 9900,
+          "checked": 900,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 1000,
+          "count": 10000,
+          "checked": 1000,
+          "missing": 0,
+          "notTop1": 0
+        }
+      ],
+      "checked": 10001,
+      "missing": 0,
+      "notTop1": 0,
+      "unreachable": 0,
+      "missingBy": {
+        "survivors": 0,
+        "addedAfterEvict": 0
+      },
+      "missingDetail": []
+    },
+    {
+      "cycle": 2,
+      "evicted": {
+        "capacity": 1001,
+        "expired": 0
+      },
+      "deleted": 1001,
+      "count": 10001,
+      "fillChecks": [
+        {
+          "inserted": 100,
+          "count": 9100,
+          "checked": 100,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 200,
+          "count": 9200,
+          "checked": 200,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 300,
+          "count": 9300,
+          "checked": 300,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 400,
+          "count": 9400,
+          "checked": 400,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 500,
+          "count": 9500,
+          "checked": 500,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 600,
+          "count": 9600,
+          "checked": 600,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 700,
+          "count": 9700,
+          "checked": 700,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 800,
+          "count": 9800,
+          "checked": 800,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 900,
+          "count": 9900,
+          "checked": 900,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 1000,
+          "count": 10000,
+          "checked": 1000,
+          "missing": 0,
+          "notTop1": 0
+        }
+      ],
+      "checked": 10001,
+      "missing": 0,
+      "notTop1": 0,
+      "unreachable": 0,
+      "missingBy": {
+        "survivors": 0,
+        "addedAfterEvict": 0
+      },
+      "missingDetail": []
+    },
+    {
+      "cycle": 3,
+      "evicted": {
+        "capacity": 1001,
+        "expired": 0
+      },
+      "deleted": 1001,
+      "count": 10001,
+      "fillChecks": [
+        {
+          "inserted": 100,
+          "count": 9100,
+          "checked": 100,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 200,
+          "count": 9200,
+          "checked": 200,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 300,
+          "count": 9300,
+          "checked": 300,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 400,
+          "count": 9400,
+          "checked": 400,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 500,
+          "count": 9500,
+          "checked": 500,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 600,
+          "count": 9600,
+          "checked": 600,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 700,
+          "count": 9700,
+          "checked": 700,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 800,
+          "count": 9800,
+          "checked": 800,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 900,
+          "count": 9900,
+          "checked": 900,
+          "missing": 0,
+          "notTop1": 0
+        },
+        {
+          "inserted": 1000,
+          "count": 10000,
+          "checked": 1000,
+          "missing": 0,
+          "notTop1": 0
+        }
+      ],
+      "checked": 10001,
+      "missing": 0,
+      "notTop1": 0,
+      "unreachable": 0,
+      "missingBy": {
+        "survivors": 0,
+        "addedAfterEvict": 0
+      },
+      "missingDetail": []
+    }
+  ]
+}

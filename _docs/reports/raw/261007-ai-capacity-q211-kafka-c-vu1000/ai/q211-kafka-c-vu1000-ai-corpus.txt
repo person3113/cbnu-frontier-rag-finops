@@ -1,0 +1,6 @@
+rag_documents_before=0
+[25600/25905 98.8%] upserted=25600 skipped=0 elapsed=120s eta=1s rate=212.8chunk/s rss=217MiB
+[25905/25905 100.0%] upserted=25905 skipped=0 elapsed=121s eta=0s rate=213.6chunk/s rss=217MiB
+chunks=25905 upserted=25905 skipped=0 documents=22103 collection_count=25905 pruned=0 k4_threshold=10000 k4_satisfied=True
+elapsed=121s rate=213.6chunk/s peak_rss=218MiB backend=stub completed=True
+cache_invalidation=skipped

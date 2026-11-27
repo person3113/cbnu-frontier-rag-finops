@@ -1,0 +1,79 @@
+{
+  "issue": 460,
+  "spec": ["R-01", "F-01", "S-01", "S-04", "K-1", "K-2", "K-3", "K-7"],
+  "specVersion": "v0.28-retrieval-region-filter",
+  "preparedAt": "2026-11-07T04:15:00Z",
+  "cleanupDeadlineUTC": "2026-11-07T09:40:00Z",
+  "manifest": "_docs/reports/raw/261107-diag-manifest-m2.json",
+  "baselineManifest": "_docs/reports/raw/261101-diag-manifest-m1.json",
+  "imageTag": "cd9fb8c06d4096b2d3ae40e3002d3456f6f42f85",
+  "imageTagNote": "2026-11-06 #459 보고서 PR 2건 머지로 ECR 3세대 정책이 a18170ae688199d299c0fc827e5079f0db88f4b9를 만료시켜, 동일 앱·AI 소스(git diff apps/api apps/ai/app = 0)로 같은 날(2026-11-01) 빌드된 #416 병합 이미지 cd9fb8c06d4096b2d3ae40e3002d3456f6f42f85를 m2에 고정",
+  "reusedFrom416": [
+    "dx-inmemory-t200-p12-vu1000-obs1-imp0-r1",
+    "dx-kafka-t200-p12-vu1000-obs1-imp0-r1"
+  ],
+  "fixedKnobs": {
+    "tomcatThreadsMax": 200,
+    "inmemoryCapacity": 10,
+    "inmemoryDlqCapacity": 100,
+    "waitTimeout": "PT5S",
+    "aiRequestTimeout": "PT4S",
+    "retry": 1,
+    "hikariMaximumPoolSize": 10,
+    "llmProvider": "stub",
+    "llmStubLatencyMs": 1100,
+    "embeddingBackend": "stub",
+    "embeddingMaxConcurrency": 2,
+    "cacheLookupEnabled": false,
+    "cacheWriteEnabled": false,
+    "retrievalMaxDistance": 2.0,
+    "vusers": 1000,
+    "durationSec": 870,
+    "windowOffsetSec": [390, 870]
+  },
+  "inmemoryExploreSequence": [12, 24, 48, 96, 192, 384],
+  "stoppingRule": {
+    "consecutiveSteps": 2,
+    "minAnsweredTpsGainPct": 5.0,
+    "abortStopsExplore": true,
+    "unconfirmedUpperBoundLabel": "범위 내 상한 미확인"
+  },
+  "kafkaPrecheck": {
+    "topics": ["recommendation-command", "recommendation-result", "recommendation-dlq"],
+    "offsetsTopicPartitions": 50,
+    "consumerGroups": ["recommendation-api", "recommendation-api-reply"],
+    "consumerInstancesInApp": "2 * parallelism (요청 컨슈머 p개 + reply 컨슈머 p개)",
+    "maxPollIntervalMs": 300000,
+    "maxPollRecords": 37,
+    "sessionTimeoutMs": 45000,
+    "heartbeatIntervalMs": 3000,
+    "brokerInstanceType": "c7i-flex.large",
+    "brokerContainerMemLimitMiB": 1536,
+    "brokerHeapOpts": "-Xms1g -Xmx1g",
+    "appContainerMemLimitMiB": 2048,
+    "appHeapRatioPct": 75,
+    "settleTimeoutSec": 60,
+    "freshBrokerPerRound": true
+  },
+  "caps": {
+    "issueRoundCap": 10,
+    "plannedMaxNewRounds": 8,
+    "roundDurationSec": 870,
+    "roundRequestCap": 500000,
+    "globalStackHoursCap": 16.0,
+    "priorGlobalWallUpperBoundHours": 11.4407,
+    "maxStackHoursThisIssue": 4.2,
+    "singleActionKrwCap": 5000,
+    "novemberGrossKrwCap": 40000
+  },
+  "costEstimate": {
+    "fxKrwPerUsd": 1600,
+    "contingencyMultiplier": 1.2,
+    "novemberGrossBeforeUsd": 4.883971478,
+    "novemberGrossBeforeKrw": 7815,
+    "otherNovemberReservedKrw": 19500,
+    "maxThisRunOnDemandUsd": 2.48,
+    "maxThisRunWithContingencyKrw": 4762,
+    "projectedNovemberUpperBoundKrw": 32077
+  }
+}

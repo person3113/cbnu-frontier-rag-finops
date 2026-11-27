@@ -1,0 +1,28 @@
+﻿{
+    "SpotPriceHistory": [
+        {
+            "AvailabilityZone": "ap-northeast-2b",
+            "AvailabilityZoneId": "apne2-az2",
+            "InstanceType": "t4g.small",
+            "ProductDescription": "Linux/UNIX",
+            "SpotPrice": "0.007200",
+            "Timestamp": "2026-11-13T10:00:00+00:00"
+        },
+        {
+            "AvailabilityZone": "ap-northeast-2b",
+            "AvailabilityZoneId": "apne2-az2",
+            "InstanceType": "c7i-flex.large",
+            "ProductDescription": "Linux/UNIX",
+            "SpotPrice": "0.034200",
+            "Timestamp": "2026-11-13T09:00:00+00:00"
+        },
+        {
+            "AvailabilityZone": "ap-northeast-2b",
+            "AvailabilityZoneId": "apne2-az2",
+            "InstanceType": "m7i-flex.large",
+            "ProductDescription": "Linux/UNIX",
+            "SpotPrice": "0.036100",
+            "Timestamp": "2026-11-13T06:00:00+00:00"
+        }
+    ]
+}

@@ -1,0 +1,127 @@
+{
+  "issue": 367,
+  "command": "arm",
+  "generatedAt": "2026-09-25T22:32:09+09:00",
+  "sourceCollection": "eval_default",
+  "sourceSize": 16985,
+  "parameters": {
+    "batch": 1,
+    "reupsertRounds": 1,
+    "seed": 0,
+    "hnswRequested": {
+      "space": "cosine",
+      "max_neighbors": 16,
+      "ef_construction": 100
+    },
+    "hnswStored": {
+      "space": "cosine",
+      "ef_construction": 100,
+      "ef_search": 100,
+      "max_neighbors": 16,
+      "resize_factor": 1.2,
+      "sync_threshold": 1000
+    }
+  },
+  "segmentKiB": {
+    "/data/41f8c12e-4bf0-4721-a24e-f435808aaa35": 28656
+  },
+  "chromaMemory": {
+    "before": "91.5MiB / 512MiB",
+    "after": "152.6MiB / 512MiB"
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "seconds": 1012.8,
+      "checked": 16985,
+      "missing": 3,
+      "notTop1": 3,
+      "unreachable": 1,
+      "unreachableIds": [
+        {
+          "id": "2744480#0",
+          "nearestDistance": 0.3352
+        }
+      ],
+      "missingDeep": [
+        {
+          "id": "2514424#0",
+          "storedByGet": true,
+          "deepQuery": {
+            "nResults": 1000,
+            "position": 1
+          }
+        },
+        {
+          "id": "2744480#0",
+          "storedByGet": true,
+          "deepQuery": null
+        },
+        {
+          "id": "2519149#0",
+          "storedByGet": true,
+          "deepQuery": {
+            "nResults": 1000,
+            "position": 1
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "seconds": 943.5,
+      "checked": 16985,
+      "missing": 5,
+      "notTop1": 5,
+      "unreachable": 4,
+      "unreachableIds": [
+        {
+          "id": "125811#0",
+          "nearestDistance": 0.3871
+        },
+        {
+          "id": "2514424#0",
+          "nearestDistance": 0.4307
+        },
+        {
+          "id": "2744480#0",
+          "nearestDistance": 0.3352
+        },
+        {
+          "id": "2519149#0",
+          "nearestDistance": 0.4211
+        }
+      ],
+      "missingDeep": [
+        {
+          "id": "125811#0",
+          "storedByGet": true,
+          "deepQuery": null
+        },
+        {
+          "id": "2514424#0",
+          "storedByGet": true,
+          "deepQuery": null
+        },
+        {
+          "id": "2744480#0",
+          "storedByGet": true,
+          "deepQuery": null
+        },
+        {
+          "id": "2519149#0",
+          "storedByGet": true,
+          "deepQuery": null
+        },
+        {
+          "id": "127516#0",
+          "storedByGet": true,
+          "deepQuery": {
+            "nResults": 1000,
+            "position": 1
+          }
+        }
+      ]
+    }
+  ]
+}

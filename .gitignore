@@ -1,0 +1,73 @@
+# 에이전트 세션 파일
+.agent/current-task.md
+
+# 프로젝트 스킬 원본은 .agents/skills/ 다. .claude/skills 는 Claude Code 입구용 로컬 정션이다 (ADR-042)
+.claude/skills
+
+# 비밀값 — 공개 저장소가 될 예정이다. 절대 커밋하지 않는다.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+**/application-local.yml
+**/application-secret.yml
+
+# AWS / Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Java / Gradle
+build/
+.gradle/
+*.class
+*.jar
+# 경로에 슬래시가 있는 패턴은 .gitignore 위치(저장소 루트) 기준으로 고정된다.
+# apps/api/gradle/... 를 살리려면 **가 필요하다.
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# 로컬 데이터 — 공공데이터 원본도 정제본도 커밋하지 않는다 (수집·정제 스크립트가 원본이다)
+data/raw/
+data/refined/
+data/chunks/
+data/ingest/
+# 모델 비교 회차(#275)의 체크포인트. 산출물은 _docs/reports/raw/로 나간다
+data/eval/
+*.db
+*.sqlite3
+chroma/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 로그
+logs/
+*.log
+
+# 로컬 전용 — 세션 로그 백업(대화 전문이 들어 있다). 활동일지 근거용, 절대 커밋하지 않는다
+.local/
+
+# 인적사항이 들어가는 월별 제출물은 초안부터 볼트의 submission 폴더에 보관한다.
+/_docs/admin/????-수행보고서-초안.md
+/_docs/admin/*수행보고서*.pdf

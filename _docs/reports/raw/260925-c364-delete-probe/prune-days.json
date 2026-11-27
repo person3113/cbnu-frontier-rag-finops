@@ -1,0 +1,95 @@
+{
+  "issue": 364,
+  "command": "prune-days",
+  "generatedAt": "2026-09-25T17:00:58+09:00",
+  "days": [
+    {
+      "from": "2026-09-07",
+      "to": "2026-09-17",
+      "gapDays": 10,
+      "previous": 1043,
+      "current": 1174,
+      "pruned": 292,
+      "added": 423
+    },
+    {
+      "from": "2026-09-17",
+      "to": "2026-09-18",
+      "gapDays": 1,
+      "previous": 1174,
+      "current": 1154,
+      "pruned": 61,
+      "added": 41
+    },
+    {
+      "from": "2026-09-18",
+      "to": "2026-09-19",
+      "gapDays": 1,
+      "previous": 1154,
+      "current": 1139,
+      "pruned": 60,
+      "added": 45
+    },
+    {
+      "from": "2026-09-19",
+      "to": "2026-09-20",
+      "gapDays": 1,
+      "previous": 1139,
+      "current": 1000,
+      "pruned": 140,
+      "added": 1
+    },
+    {
+      "from": "2026-09-20",
+      "to": "2026-09-21",
+      "gapDays": 1,
+      "previous": 1000,
+      "current": 908,
+      "pruned": 122,
+      "added": 30
+    },
+    {
+      "from": "2026-09-21",
+      "to": "2026-09-22",
+      "gapDays": 1,
+      "previous": 908,
+      "current": 1004,
+      "pruned": 14,
+      "added": 110
+    },
+    {
+      "from": "2026-09-22",
+      "to": "2026-09-23",
+      "gapDays": 1,
+      "previous": 1004,
+      "current": 1031,
+      "pruned": 25,
+      "added": 52
+    },
+    {
+      "from": "2026-09-23",
+      "to": "2026-09-24",
+      "gapDays": 1,
+      "previous": 1031,
+      "current": 1065,
+      "pruned": 34,
+      "added": 68
+    },
+    {
+      "from": "2026-09-24",
+      "to": "2026-09-25",
+      "gapDays": 1,
+      "previous": 1065,
+      "current": 1064,
+      "pruned": 1,
+      "added": 0
+    }
+  ],
+  "catchUp": {
+    "from": "2026-09-17",
+    "to": "2026-09-25",
+    "pruned": 401
+  },
+  "tourChunksNow": 20390,
+  "cultureChunksNow": 1064
+}

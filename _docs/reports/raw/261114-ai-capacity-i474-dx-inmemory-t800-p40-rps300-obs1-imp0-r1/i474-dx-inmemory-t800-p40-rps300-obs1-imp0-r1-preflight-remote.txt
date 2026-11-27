@@ -1,0 +1,40 @@
+Unable to find image '000000000000.dkr.ecr.ap-northeast-2.amazonaws.com/cbnu-frontier-ai:a68f7c25257b6546da7d1311328c288be725d098' locally
+a68f7c25257b6546da7d1311328c288be725d098: Pulling from cbnu-frontier-ai
+c74288390aeb: Pulling fs layer
+68bced9e0afa: Pulling fs layer
+2dc99d2d0a39: Pulling fs layer
+05e0eee5572e: Pulling fs layer
+4c368b3dc158: Pulling fs layer
+a1450615c78b: Pulling fs layer
+a6e6cbada813: Pulling fs layer
+6892365857d9: Pulling fs layer
+05e0eee5572e: Waiting
+4c368b3dc158: Waiting
+a1450615c78b: Waiting
+a6e6cbada813: Waiting
+6892365857d9: Waiting
+68bced9e0afa: Verifying Checksum
+68bced9e0afa: Download complete
+05e0eee5572e: Download complete
+2dc99d2d0a39: Verifying Checksum
+2dc99d2d0a39: Download complete
+4c368b3dc158: Verifying Checksum
+4c368b3dc158: Download complete
+a1450615c78b: Verifying Checksum
+a1450615c78b: Download complete
+a6e6cbada813: Verifying Checksum
+a6e6cbada813: Download complete
+c74288390aeb: Download complete
+c74288390aeb: Pull complete
+68bced9e0afa: Pull complete
+2dc99d2d0a39: Pull complete
+05e0eee5572e: Pull complete
+4c368b3dc158: Pull complete
+a1450615c78b: Pull complete
+a6e6cbada813: Pull complete
+6892365857d9: Verifying Checksum
+6892365857d9: Download complete
+6892365857d9: Pull complete
+Digest: sha256:e11091f936496ad6b88acf1dc8e1d6ebcda02d8e2561dacaab1e78980c64957d
+Status: Downloaded newer image for 000000000000.dkr.ecr.ap-northeast-2.amazonaws.com/cbnu-frontier-ai:a68f7c25257b6546da7d1311328c288be725d098
+llm_stub=True embedding_stub=True outcome=ANSWERED

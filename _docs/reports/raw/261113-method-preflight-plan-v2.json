@@ -1,0 +1,67 @@
+{
+  "issue": 483,
+  "parent": 474,
+  "createdAt": "2026-11-13T00:55:20.54447+09:00",
+  "specVersion": "v0.29-stub-ai-method-sweep",
+  "sourceCommit": "80eb198",
+  "manifest": "_docs/reports/raw/261113-diag-manifest-m5.json",
+  "imageTag": "a68f7c25257b6546da7d1311328c288be725d098",
+  "chunkDir": "data/raw/measurement-459-m1-261106",
+  "plannedMainRounds": [
+    "dx-blocking-t100-vu1000-obs1-imp0-r1",
+    "dx-blocking-t200-vu1000-obs1-imp0-r5",
+    "dx-blocking-t400-vu1000-obs1-imp0-r3",
+    "dx-blocking-t800-vu1000-obs1-imp0-r2",
+    "dx-blocking-t1600-vu1000-obs1-imp0-r1",
+    "dx-inmemory-t100-p40-vu1000-obs1-imp0-r1",
+    "dx-inmemory-t200-p40-vu1000-obs1-imp0-r1",
+    "dx-inmemory-t400-p40-vu1000-obs1-imp0-r1",
+    "dx-inmemory-t800-p40-vu1000-obs1-imp0-r1",
+    "dx-inmemory-t1600-p40-vu1000-obs1-imp0-r1",
+    "dx-kafka-t100-p40-vu1000-obs1-imp0-r1",
+    "dx-kafka-t200-p40-vu1000-obs1-imp0-r1",
+    "dx-kafka-t400-p40-vu1000-obs1-imp0-r1",
+    "dx-kafka-t800-p40-vu1000-obs1-imp0-r1",
+    "dx-kafka-t1600-p40-vu1000-obs1-imp0-r1",
+    "dx-blocking-tvirt-vu1000-obs1-imp0-r3"
+  ],
+  "mainRoundsExecutedThisRun": 0,
+  "smokes": [
+    {
+      "threads": "1600",
+      "roundKey": "dx-blocking-t1600-vu10-obs1-imp0-r1",
+      "label": "i483-connection-t1600-r1"
+    },
+    {
+      "threads": "virt",
+      "roundKey": "dx-blocking-tvirt-vu10-obs1-imp0-r1",
+      "label": "i483-connection-tvirt-r1"
+    }
+  ],
+  "limits": {
+    "thisRunHours": 2,
+    "thisRunKrw": 2500,
+    "totalPreparationRequests": 5000,
+    "connectionRequestsPerArm": 1600,
+    "connectionRetries": 0,
+    "ngrinderVusers": 10,
+    "ngrinderDurationSec": 120,
+    "futureMainRoundAllocation": 16,
+    "futureMainStackHoursAllocation": 10
+  },
+  "cost": {
+    "fxKrwPerUsd": 1600,
+    "onDemandRateUsdPerHourWithoutBroker": 0.46147,
+    "ancillaryUsd": 0.3,
+    "contingencyMultiplier": 1.2,
+    "upperKrw": 2349,
+    "novemberGrossLastObservedUsd": 8.8795156099,
+    "otherNovemberReservedKrw": 19500,
+    "novemberCeilingKrw": 40000
+  },
+  "interpretation": "Connection-probe generator shares app CPU; no TPS claims. 1600 concurrent attempts and measured peak AI inflight are separate facts.",
+  "executionDriverSha256": "2c0e1c97b3b5470ddf73b1c09e63d077e7487be97a5bfdc22e873c9b8b162503",
+  "deadlineSha256": "3758c6452694d2f5b0e65ee78ccf572bc433df37ab4ebe886cc11ae9b046f810",
+  "availabilityZone": "ap-northeast-2b",
+  "replacesUnexecutedPlan": "261113-method-preflight-plan.json"
+}

@@ -1,0 +1,38 @@
+{
+  "ingestedAt": "2026-09-25T23:59:31+09:00",
+  "collection": "rag_documents",
+  "embedding": {
+    "backend": "local",
+    "model": "dragonkue/multilingual-e5-small-ko-v2",
+    "revision": "fcfc26bf355882620c48df58be112275bd756f50",
+    "dimension": 384,
+    "batchSize": 32
+  },
+  "totals": {
+    "chunks": 21454,
+    "upserted": 0,
+    "skipped": 21454,
+    "documents": 18437,
+    "collectionCount": 21454,
+    "pruned": 0
+  },
+  "k4": {
+    "threshold": 10000,
+    "counted": 18437,
+    "satisfied": true,
+    "countedBy": "documents(contentId)"
+  },
+  "measurement": {
+    "elapsedSeconds": 5.6,
+    "chunksPerSecond": 0.0,
+    "peakRssBytes": 923332608,
+    "platform": "win32"
+  },
+  "cost": {
+    "apiCostKrw": 0,
+    "apiCostNote": "로컬 모델이라 임베딩 API 과금이 없다 (ADR-013 결정 1번)",
+    "computeSeconds": 5.6,
+    "computeNote": "실제 지출은 적재가 도는 동안의 인스턴스 시간이다"
+  },
+  "cacheInvalidation": null
+}

@@ -1,0 +1,25 @@
+﻿{"phase":"begin","utc":"2026-11-12T16:06:06.7483125Z","detail":"attempt=1; OnDemand=False; deadline=2026-11-12T18:06:06.7370761Z"}
+{"phase":"prepare","utc":"2026-11-12T16:06:07.9369950Z","detail":"dx-blocking-t1600-vu10-obs1-imp0-r1"}
+{"phase":"start-stack","utc":"2026-11-12T16:06:16.7718587Z","detail":"1600"}
+{"phase":"start-observability","utc":"2026-11-12T16:09:07.1423894Z","detail":"obs+loadgen"}
+{"phase":"failed","utc":"2026-11-12T16:13:44.4262770Z","detail":"연결 프로브 실패. 원본=_docs/reports/raw/261113-i483-connection-t1600-r1-a1-connection.json. 재시도하지 않는다."}
+{"phase":"cleanup","utc":"2026-11-12T16:13:44.4294439Z","detail":"managed stack, loadgen, obs 종료"}
+{"phase":"begin","utc":"2026-11-12T16:17:25.0625303Z","detail":"attempt=2; OnDemand=False; deadline=2026-11-12T18:06:06.7483125Z"}
+{"phase":"prepare","utc":"2026-11-12T16:17:26.0526927Z","detail":"dx-blocking-tvirt-vu10-obs1-imp0-r1"}
+{"phase":"start-stack","utc":"2026-11-12T16:17:33.9381621Z","detail":"virt"}
+{"phase":"start-observability","utc":"2026-11-12T16:20:19.6320121Z","detail":"obs+loadgen"}
+{"phase":"failed","utc":"2026-11-12T16:24:39.4609101Z","detail":"연결 프로브 실패. 원본=_docs/reports/raw/261113-i483-connection-tvirt-r1-a2-connection.json. 재시도하지 않는다."}
+{"phase":"cleanup","utc":"2026-11-12T16:24:42.0563301Z","detail":"managed stack, loadgen, obs 종료"}
+{"phase":"begin","utc":"2026-11-12T16:32:52.4502423Z","detail":"attempt=3; OnDemand=False; deadline=2026-11-12T18:06:06.7483125Z"}
+{"phase":"prepare","utc":"2026-11-12T16:32:53.7855532Z","detail":"dx-blocking-t1600-vu10-obs1-imp0-r1"}
+{"phase":"start-stack","utc":"2026-11-12T16:33:01.1156666Z","detail":"1600"}
+{"phase":"start-observability","utc":"2026-11-12T16:35:46.4996191Z","detail":"obs+loadgen"}
+{"phase":"connection-passed","utc":"2026-11-12T16:40:15.5612506Z","detail":"1600 ANSWERED=400 rate=244"}
+{"phase":"rate-only-verified","utc":"2026-11-12T16:44:48.4579341Z","detail":"dx-blocking-t1600-vu10-obs1-imp0-r1 stamp=261113-rate-t1600 hostDir=_docs/reports/raw/261113-rate-t1600-ai-capacity-i483-rate244-t1600-r1-a3; nGrinder not run for this arm"}
+{"phase":"prepare","utc":"2026-11-12T16:44:48.5515022Z","detail":"dx-blocking-tvirt-vu10-obs1-imp0-r1"}
+{"phase":"start-stack","utc":"2026-11-12T16:44:56.0879528Z","detail":"virt"}
+{"phase":"connection-passed","utc":"2026-11-12T16:50:23.3086220Z","detail":"virt ANSWERED=400 rate=244"}
+{"phase":"ngrinder-smoke","utc":"2026-11-12T16:50:26.1495055Z","detail":"dx-blocking-tvirt-vu10-obs1-imp0-r1"}
+{"phase":"verified","utc":"2026-11-12T16:57:35.1099534Z","detail":"dx-blocking-tvirt-vu10-obs1-imp0-r1 stamp=261113 hostDir=_docs/reports/raw/261113-ai-capacity-i483-rate244-tvirt-r1-a3"}
+{"phase":"all-smokes-passed","utc":"2026-11-12T16:57:35.1119582Z","detail":"본회차 실행0회"}
+{"phase":"cleanup","utc":"2026-11-12T16:57:35.1214628Z","detail":"managed stack, loadgen, obs 종료"}

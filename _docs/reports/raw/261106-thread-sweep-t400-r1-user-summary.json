@@ -1,0 +1,152 @@
+{
+  "roundKey": "dx-blocking-t400-vu1000-obs1-imp0-r1",
+  "testId": 3,
+  "startTime": 1793901860212,
+  "window_epoch_sec": [
+    1793902250,
+    1793902730
+  ],
+  "ngrinder": {
+    "tps": 153.2,
+    "peakTps": 404.5,
+    "meanTestTime": 2467.47,
+    "tests": 128403,
+    "errors": 0
+  },
+  "outcome": {
+    "all": {
+      "ANSWERED": 83581,
+      "DEGRADED:AI_PATH_FAILED": 46096
+    },
+    "window": {
+      "ANSWERED": 50662,
+      "DEGRADED:AI_PATH_FAILED": 32283
+    }
+  },
+  "latency": {
+    "all": {
+      "*": {
+        "p50": "<=3000ms",
+        "p95": "<=6000ms",
+        "p99": "<=8000ms",
+        "n": "129677"
+      },
+      "ANSWERED": {
+        "p50": "<=4000ms",
+        "p95": "<=6000ms",
+        "p99": "<=8000ms",
+        "n": "83581"
+      },
+      "DEGRADED:AI_PATH_FAILED": {
+        "p50": "<=50ms",
+        "p95": "<=5000ms",
+        "p99": "<=6000ms",
+        "n": "46096"
+      }
+    },
+    "window": {
+      "*": {
+        "p50": "<=4000ms",
+        "p95": "<=6000ms",
+        "p99": "<=8000ms",
+        "n": "82945"
+      },
+      "ANSWERED": {
+        "p50": "<=5000ms",
+        "p95": "<=6000ms",
+        "p99": "<=8000ms",
+        "n": "50662"
+      },
+      "DEGRADED:AI_PATH_FAILED": {
+        "p50": "<=50ms",
+        "p95": "<=5000ms",
+        "p99": "<=8000ms",
+        "n": "32283"
+      }
+    }
+  },
+  "exact": {
+    "schema": "completion-second-v1",
+    "coverage": "sample",
+    "problems": [
+      "controller_count_mismatch_or_missing"
+    ],
+    "processes": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "by_reason": {
+      "all": {
+        "ANSWERED": {
+          "count": 83581,
+          "latency_sum_ns": 302022870352695
+        },
+        "DEGRADED:AI_PATH_FAILED": {
+          "count": 46096,
+          "latency_sum_ns": 20111924715738
+        }
+      },
+      "window": {
+        "ANSWERED": {
+          "count": 50193,
+          "latency_sum_ns": 208095204786532
+        },
+        "DEGRADED:AI_PATH_FAILED": {
+          "count": 35099,
+          "latency_sum_ns": 14810439886108
+        }
+      }
+    },
+    "means": {
+      "all": {
+        "normal_count": 83581,
+        "normal_mean_ms": 3613.5350181583735,
+        "including_degraded_mean_ms": 2484.132074835422
+      },
+      "window": {
+        "normal_count": 50193,
+        "normal_mean_ms": 4145.90091818644,
+        "including_degraded_mean_ms": 2613.4414091900762
+      }
+    },
+    "k3_below_2000ms": null
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "before": {
+    "source": "deploy:i-09c38d3b389791b9b",
+    "capturedAt": "2026-11-13T09:02:52Z",
+    "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+    "applied": {
+      "dispatch": {
+        "ai_request_timeout": "PT4S",
+        "capacity": "",
+        "dlq_capacity": "",
+        "impl": "blocking",
+        "parallelism": "",
+        "retry": "",
+        "wait_timeout": "PT5S"
+      },
+      "aiCircuit": {
+        "enabled": "false",
+        "failure_rate_threshold": "50",
+        "minimum_number_of_calls": "5",
+        "permitted_calls_in_half_open": "3",
+        "sliding_window_size": "10",
+        "wait_duration_in_open_state": "PT10S"
+      },
+      "cache": {
+        "lookup_enabled": "false",
+        "lookup_parallelism": "16",
+        "lookup_timeout": "PT0.3S",
+        "ttl": "PT24H"
+      },
+      "llm": {
+        "provider": "stub",
+        "stub_latency_ms": "1100"
+      },
+      "aiFixedDelay": {
+        "enabled": "true",
+        "latency_ms": "1100"
+      },
+      "embedding": {
+        "backend": "stub",
+        "max_concurrency": "2"
+      },
+      "retrieval": {
+        "max_distance": "2.0"
+      },
+      "cacheWrite": {
+        "enabled": "false"
+      },
+      "tomcatThreadsConfigMax": "absent",
+      "tomcatConnectionsConfigMax": 8192.0
+    },
+    "queue": {
+      "depth": null,
+      "waitSeconds": null,
+      "waitCount": null,
+      "processSeconds": null,
+      "processCount": null,
+      "dispatch": {
+        "impl=blocking,outcome=accepted": 0.0,
+        "impl=blocking,outcome=rejected": 0.0
+      },
+      "retry": null,
+      "dlq": null,
+      "active": null,
+      "expired": null
+    },
+    "runtime": {
+      "jvm": {
+        "runtime": "OpenJDK Runtime Environment",
+        "vendor": "Eclipse Adoptium",
+        "version": "25.0.5+8-LTS"
+      },
+      "heapMaxBytes": 1610612734.0,
+      "heapUsedBytes": 94965176.0,
+      "gcPause": {
+        "count": 4.0,
+        "seconds": 0.076
+      },
+      "apiProcessCpuUsage": 0.011494252873563218,
+      "apiSystemCpuCount": 2.0,
+      "aiProcessCpuSeconds": 2.45,
+      "aiResidentMemoryBytes": 144531456.0
+    },
+    "waiting": {
+      "pending": 0.0,
+      "waitTimeout": {
+        "(라벨 없음)": 0.0
+      },
+      "resultOrphaned": {
+        "(라벨 없음)": 0.0
+      }
+    },
+    "degraded": null,
+    "threads": {
+      "tomcatBusy": "absent",
+      "tomcatCurrent": "absent",
+      "tomcatConnections": 3.0,
+      "hikariActive": 0.0,
+      "hikariIdle": 10.0,
+      "hikariPending": 0.0,
+      "hikariMax": 10.0
+    },
+    "aiCircuit": {
+      "state": null,
+      "transitions": null,
+      "calls": null
+    },
+    "aiServer": {
+      "outcome": {
+        "outcome=ANSWERED": 1.0
+      },
+      "degraded": null,
+      "llmCall": null,
+      "cacheLookup": null,
+      "inflight": 0.0
+    },
+    "roundKey": {
+      "impl": "blocking",
+      "arm": "dx",
+      "vusers": 0,
+      "parallelism": null,
+      "diag": true,
+      "threads": "absent",
+      "obs": true,
+      "improved": false,
+      "rep": 90
+    },
+    "kafka": {
+      "status": "skipped",
+      "reason": "impl=blocking"
+    }
+  },
+  "after": {
+    "source": "deploy:i-09c38d3b389791b9b",
+    "capturedAt": "2026-11-13T09:06:26Z",
+    "queriesSha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+    "applied": {
+      "dispatch": {
+        "ai_request_timeout": "PT4S",
+        "capacity": "",
+        "dlq_capacity": "",
+        "impl": "blocking",
+        "parallelism": "",
+        "retry": "",
+        "wait_timeout": "PT5S"
+      },
+      "aiCircuit": {
+        "enabled": "false",
+        "failure_rate_threshold": "50",
+        "minimum_number_of_calls": "5",
+        "permitted_calls_in_half_open": "3",
+        "sliding_window_size": "10",
+        "wait_duration_in_open_state": "PT10S"
+      },
+      "cache": {
+        "lookup_enabled": "false",
+        "lookup_parallelism": "16",
+        "lookup_timeout": "PT0.3S",
+        "ttl": "PT24H"
+      },
+      "llm": {
+        "provider": "stub",
+        "stub_latency_ms": "1100"
+      },
+      "aiFixedDelay": {
+        "enabled": "true",
+        "latency_ms": "1100"
+      },
+      "embedding": {
+        "backend": "stub",
+        "max_concurrency": "2"
+      },
+      "retrieval": {
+        "max_distance": "2.0"
+      },
+      "cacheWrite": {
+        "enabled": "false"
+      },
+      "tomcatThreadsConfigMax": "absent",
+      "tomcatConnectionsConfigMax": 8192.0
+    },
+    "queue": {
+      "depth": null,
+      "waitSeconds": null,
+      "waitCount": null,
+      "processSeconds": null,
+      "processCount": null,
+      "dispatch": {
+        "impl=blocking,outcome=accepted": 4700.0,
+        "impl=blocking,outcome=rejected": 0.0
+      },
+      "retry": null,
+      "dlq": null,
+      "active": null,
+      "expired": null
+    },
+    "runtime": {
+      "jvm": {
+        "runtime": "OpenJDK Runtime Environment",
+        "vendor": "Eclipse Adoptium",
+        "version": "25.0.5+8-LTS"
+      },
+      "heapMaxBytes": 1610612734.0,
+      "heapUsedBytes": 212290816.0,
+      "gcPause": {
+        "count": 30.0,
+        "seconds": 0.8140000000000001
+      },
+      "apiProcessCpuUsage": 0.001145475372279496,
+      "apiSystemCpuCount": 2.0,
+      "aiProcessCpuSeconds": 6.62,
+      "aiResidentMemoryBytes": 158916608.0
+    },
+    "waiting": {
+      "pending": 0.0,
+      "waitTimeout": {
+        "(라벨 없음)": 0.0
+      },
+      "resultOrphaned": {
+        "(라벨 없음)": 0.0
+      }
+    },
+    "degraded": null,
+    "threads": {
+      "tomcatBusy": "absent",
+      "tomcatCurrent": "absent",
+      "tomcatConnections": 3.0,
+      "hikariActive": 0.0,
+      "hikariIdle": 10.0,
+      "hikariPending": 0.0,
+      "hikariMax": 10.0
+    },
+    "aiCircuit": {
+      "state": null,
+      "transitions": null,
+      "calls": null
+    },
+    "aiServer": {
+      "outcome": {
+        "outcome=ANSWERED": 4701.0
+      },
+      "degraded": null,
+      "llmCall": null,
+      "cacheLookup": null,
+      "inflight": 0.0
+    },
+    "roundKey": {
+      "impl": "blocking",
+      "arm": "dx",
+      "vusers": 0,
+      "parallelism": null,
+      "diag": true,
+      "threads": "absent",
+      "obs": true,
+      "improved": false,
+      "rep": 90
+    },
+    "kafka": {
+      "status": "skipped",
+      "reason": "impl=blocking"
+    },
+    "saturation": {
+      "edge": {
+        "peakCpuPercent": 56.3,
+        "thresholdPercent": 80.0,
+        "saturated": false
+      },
+      "broker": "absent"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "issue": 289,
+  "baselinePlan": "261023-parallelism-sweep-plan.json",
+  "imageTag": "b9bd5ed801394a982dd0f13224737f1f0b47f28d",
+  "images": {
+    "api": "sha256:7a9e30f20f52d4355aa994e9841579f902ea5840fe0a8b65ccf01601b842a875",
+    "ai": "sha256:bf740d2e7ae413dfffae9761cab1d44f9c4312751a4100932bea330bd03b9922"
+  },
+  "remaining": [
+    "inmemory-p12",
+    "kafka-p3",
+    "kafka-p6",
+    "kafka-p12"
+  ],
+  "inputs": [
+    {
+      "sha256": "475a8fca973712bf5ef2281036e3a6408f7db6b0335cf837e1aa9777642e8d1c",
+      "file": "data/chunks/cultural-events.jsonl"
+    },
+    {
+      "sha256": "7e9cbc72a92bf205c7421a20b23b94d1b3d0f1ff00f1b5b5d26e83451e5f2881",
+      "file": "data/chunks/tourist-spots.jsonl"
+    },
+    {
+      "sha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+      "file": "scripts/measure/queries/load-queries.txt"
+    },
+    {
+      "sha256": "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+      "file": "scripts/measure/ngrinder/recommendation-load.groovy"
+    }
+  ],
+  "frozenChunkSource": "state bucket: measure/ai-capacity/assets/chunks/ (SHA verified)",
+  "dailyUpdatedLocalDataUnchanged": true,
+  "maxHours": 3,
+  "maxAdditionalKrw": 3000,
+  "overallIssueCapKrw": 4000,
+  "monthlyCapKrw": 30000,
+  "latestGrossUsd": 0.5729864785,
+  "usdToKrw": 1400,
+  "spotHourlyUsd": {
+    "m7i-flex.large": 0.0275,
+    "t4g.small": 0.0027,
+    "c7i-flex.large": 0.0144
+  },
+  "maxMainRequests": 1396000,
+  "smokeMaxRequests": 1000,
+  "maxPreflightRequests": 5000,
+  "paidLlmCalls": 0,
+  "automaticRetries": 0,
+  "otherWorkStoppedInstanceCount": 3,
+  "cleanupScope": "Terraform-managed measurement instances only"
+}

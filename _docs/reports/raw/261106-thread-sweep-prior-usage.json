@@ -1,0 +1,351 @@
+{
+    "GroupDefinitions": [
+        {
+            "Type": "DIMENSION",
+            "Key": "USAGE_TYPE"
+        }
+    ],
+    "ResultsByTime": [
+        {
+            "TimePeriod": {
+                "Start": "2026-10-28",
+                "End": "2026-10-29"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "APN2-APS1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000375276",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-APS1-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000183",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-BoxUsage:c7i-flex.large"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.820556",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-BoxUsage:m7i-flex.large"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.317222",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-BoxUsage:t4g.small"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.3075",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-CPUCredits:t4g"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.012685",
+                            "Unit": "vCPU-Hours"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-CW:Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "12",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "2",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-CloudFront-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1.1339582651",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-CloudFront-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0025899587",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.3074837101",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0152174394",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-DataTransfer-Regional-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0028849766",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-EBS:SnapshotUsage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.3225806452",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-EBS:VolumeUsage.gp2"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.9677419189",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-EBS:VolumeUsage.gp3"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0339165175",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-PublicIPv4:InUseAddress"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.425278",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "479",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-Requests-Tier2"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "5515",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-SpotUsage:c7i-flex.large"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.090833",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-SpotUsage:m7i-flex.large"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.073889",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-SpotUsage:t4g.small"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.103056",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-TagStorage-TagHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1.2580645161",
+                            "Unit": "Tag-Mo"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0644339301",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-USE1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0008448874",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "APN2-USE1-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0006733052",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Global-Bucket-Hrs-FreeTier"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00268817",
+                            "Unit": "Bucket-Mo"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "USE1-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "2",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "USE2-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "2",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "ap-northeast-2-KMS-Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "32",
+                            "Unit": "Requests"
+                        }
+                    }
+                }
+            ],
+            "Estimated": false
+        }
+    ],
+    "DimensionValueAttributes": []
+}

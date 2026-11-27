@@ -1,0 +1,17 @@
+# 저장소 루트의 `scripts/` 아래 Python을 린트할 때 쓰는 ruff 설정이다(#218).
+#
+# 상위(호출자): .github/workflows/ci.yml 의 ai job `lint (scripts)` 단계 · 로컬 `ruff check scripts/`
+# 하위(협력 모듈): apps/ai/pyproject.toml 의 [tool.ruff] — 규칙은 전부 거기서 상속한다
+#
+# BUSINESS: `apps/ai` 검증 명령(`cd apps/ai && ruff check .`)은 그 디렉터리 밖을 보지 않는다.
+#           그래서 측정 스크립트가 늘어도 아무도 린트하지 않는 상태였다(#207에서 드러남).
+#
+# NOTE: 규칙을 여기 다시 적지 않고 `extend`로 끌어온다. 두 벌로 적으면 한쪽만 바뀌어
+#       "apps/ai에서는 통과하는데 scripts에서는 막히는" 차이가 조용히 생긴다.
+#       ruff는 파일마다 가장 가까운 설정을 쓰므로, `apps/ai` 아래 파일은 이 파일이 아니라
+#       여전히 apps/ai/pyproject.toml 을 본다.
+extend = "apps/ai/pyproject.toml"
+
+# scripts/admin 은 교과 제출물 변환 도구다(#503 결과보고서 hwpx). hwpx XML 조각을 한 줄 문자열로 두어
+# 줄 길이 규칙에 걸리고, 공개본에서도 빠지는 행정용이라 제품 코드 린트에서 뺀다(#19 PR에서 드러남).
+extend-exclude = ["scripts/admin"]

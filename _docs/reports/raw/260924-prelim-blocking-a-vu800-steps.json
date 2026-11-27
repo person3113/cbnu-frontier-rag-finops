@@ -1,0 +1,275 @@
+{
+  "round_key": "blocking-a-vu800",
+  "recorded_at": 1790176337.0935967,
+  "steps": [
+    {
+      "step": 1,
+      "vusers": 5,
+      "window_s": 45,
+      "completed": 50,
+      "target_tps": 1.2,
+      "achieved_tps": 1.1,
+      "error_rate": 0.0,
+      "avg_ms": 1155.5,
+      "p50_ms": 1153.5,
+      "p95_ms": 1170.3,
+      "p99_ms": 1184.5,
+      "max_ms": 1184.5,
+      "answered_avg_ms": 1155.5,
+      "answered_p99_ms": 1184.5,
+      "labels": {
+        "ANSWERED": 50
+      },
+      "peak_tomcat_busy": 6.0,
+      "peak_tomcat_current": 10.0,
+      "peak_connections": 7.0,
+      "peak_pending": 5.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 2,
+      "vusers": 10,
+      "window_s": 45,
+      "completed": 110,
+      "target_tps": 2.4,
+      "achieved_tps": 2.4,
+      "error_rate": 0.0,
+      "avg_ms": 1162.8,
+      "p50_ms": 1157.1,
+      "p95_ms": 1190.5,
+      "p99_ms": 1266.3,
+      "max_ms": 1290.0,
+      "answered_avg_ms": 1162.8,
+      "answered_p99_ms": 1266.3,
+      "labels": {
+        "ANSWERED": 110
+      },
+      "peak_tomcat_busy": 11.0,
+      "peak_tomcat_current": 11.0,
+      "peak_connections": 12.0,
+      "peak_pending": 10.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 3,
+      "vusers": 25,
+      "window_s": 45,
+      "completed": 267,
+      "target_tps": 6.1,
+      "achieved_tps": 5.9,
+      "error_rate": 0.0,
+      "avg_ms": 1158.7,
+      "p50_ms": 1148.8,
+      "p95_ms": 1219.8,
+      "p99_ms": 1240.4,
+      "max_ms": 1244.8,
+      "answered_avg_ms": 1158.7,
+      "answered_p99_ms": 1240.4,
+      "labels": {
+        "ANSWERED": 267
+      },
+      "peak_tomcat_busy": 16.0,
+      "peak_tomcat_current": 16.0,
+      "peak_connections": 18.0,
+      "peak_pending": 15.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 4,
+      "vusers": 50,
+      "window_s": 45,
+      "completed": 532,
+      "target_tps": 12.2,
+      "achieved_tps": 11.8,
+      "error_rate": 0.0,
+      "avg_ms": 1167.3,
+      "p50_ms": 1160.1,
+      "p95_ms": 1224.0,
+      "p99_ms": 1332.8,
+      "max_ms": 1352.6,
+      "answered_avg_ms": 1167.3,
+      "answered_p99_ms": 1332.8,
+      "labels": {
+        "ANSWERED": 532
+      },
+      "peak_tomcat_busy": 35.0,
+      "peak_tomcat_current": 35.0,
+      "peak_connections": 37.0,
+      "peak_pending": 34.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 5,
+      "vusers": 100,
+      "window_s": 45,
+      "completed": 1054,
+      "target_tps": 24.4,
+      "achieved_tps": 23.4,
+      "error_rate": 0.0,
+      "avg_ms": 1177.2,
+      "p50_ms": 1167.2,
+      "p95_ms": 1248.9,
+      "p99_ms": 1378.3,
+      "max_ms": 1499.7,
+      "answered_avg_ms": 1177.2,
+      "answered_p99_ms": 1378.3,
+      "labels": {
+        "ANSWERED": 1054
+      },
+      "peak_tomcat_busy": 60.0,
+      "peak_tomcat_current": 66.0,
+      "peak_connections": 64.0,
+      "peak_pending": 59.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 6,
+      "vusers": 200,
+      "window_s": 45,
+      "completed": 1524,
+      "target_tps": 48.8,
+      "achieved_tps": 33.9,
+      "error_rate": 0.0,
+      "avg_ms": 2447.3,
+      "p50_ms": 2062.3,
+      "p95_ms": 5333.0,
+      "p99_ms": 5925.7,
+      "max_ms": 6678.6,
+      "answered_avg_ms": 2856.7,
+      "answered_p99_ms": 5945.9,
+      "labels": {
+        "DEGRADED:AI_PATH_FAILED": 236,
+        "ANSWERED": 1288
+      },
+      "peak_tomcat_busy": 163.0,
+      "peak_tomcat_current": 164.0,
+      "peak_connections": 166.0,
+      "peak_pending": 162.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 7,
+      "vusers": 400,
+      "window_s": 45,
+      "completed": 1530,
+      "target_tps": 97.6,
+      "achieved_tps": 34.0,
+      "error_rate": 0.0,
+      "avg_ms": 8281.6,
+      "p50_ms": 7530.9,
+      "p95_ms": 15840.8,
+      "p99_ms": 19145.2,
+      "max_ms": 21472.8,
+      "answered_avg_ms": 9015.9,
+      "answered_p99_ms": 19478.1,
+      "labels": {
+        "ANSWERED": 1236,
+        "DEGRADED:AI_PATH_FAILED": 294
+      },
+      "peak_tomcat_busy": 200.0,
+      "peak_tomcat_current": 200.0,
+      "peak_connections": 356.0,
+      "peak_pending": 199.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 8,
+      "vusers": 800,
+      "window_s": 45,
+      "completed": 1264,
+      "target_tps": 195.1,
+      "achieved_tps": 28.1,
+      "error_rate": 0.0,
+      "avg_ms": 18330.3,
+      "p50_ms": 15920.0,
+      "p95_ms": 39892.0,
+      "p99_ms": 52042.9,
+      "max_ms": 59101.6,
+      "answered_avg_ms": 18512.7,
+      "answered_p99_ms": 52606.2,
+      "labels": {
+        "ANSWERED": 1090,
+        "DEGRADED:AI_PATH_FAILED": 174
+      },
+      "peak_tomcat_busy": 200.0,
+      "peak_tomcat_current": 200.0,
+      "peak_connections": 541.0,
+      "peak_pending": 199.0,
+      "peak_queue_depth": null
+    }
+  ],
+  "container_cpu": [
+    {
+      "ai": 8.1,
+      "api": 10.0,
+      "postgres": 0.0,
+      "redis-2": 0.3,
+      "redis-0": 0.3,
+      "redis-1": 0.3,
+      "chroma": 1.2
+    },
+    {
+      "ai": 15.2,
+      "api": 7.2,
+      "postgres": 1.1,
+      "redis-2": 1.0,
+      "redis-0": 0.9,
+      "redis-1": 1.0,
+      "chroma": 4.8
+    },
+    {
+      "ai": 25.0,
+      "api": 8.3,
+      "postgres": 1.2,
+      "redis-2": 1.2,
+      "redis-0": 1.2,
+      "redis-1": 1.1,
+      "chroma": 7.6
+    },
+    {
+      "ai": 22.7,
+      "api": 20.8,
+      "postgres": 1.0,
+      "redis-2": 1.1,
+      "redis-0": 0.9,
+      "redis-1": 0.9,
+      "chroma": 19.4
+    },
+    {
+      "ai": 54.5,
+      "api": 29.3,
+      "postgres": 1.6,
+      "redis-2": 1.0,
+      "redis-0": 1.2,
+      "redis-1": 1.0,
+      "chroma": 26.8
+    },
+    {
+      "ai": 70.2,
+      "api": 30.3,
+      "postgres": 1.1,
+      "redis-2": 0.3,
+      "redis-0": 0.2,
+      "redis-1": 0.2,
+      "chroma": 48.7
+    },
+    {
+      "ai": 34.6,
+      "api": 35.8,
+      "postgres": 1.3,
+      "redis-2": 1.0,
+      "redis-0": 1.1,
+      "redis-1": 1.0,
+      "chroma": 10.9
+    },
+    {
+      "ai": 59.2,
+      "api": 14.7,
+      "postgres": 1.2,
+      "redis-2": 1.0,
+      "redis-0": 1.0,
+      "redis-1": 0.2,
+      "chroma": 37.2
+    }
+  ]
+}

@@ -1,0 +1,907 @@
+{
+  "issue": 475,
+  "manifestSha256": "0c8c3ffcbf1098ac524ef0757dd837676742a0f53bf763e66ac5a7739edcf659",
+  "engine": "vegeta-fixed-arrival-v1",
+  "validRounds": 6,
+  "newRounds": 4,
+  "reusedFrom474": 2,
+  "rows": [
+    {
+      "key": "dx-inmemory-t200-p20-rps300-obs1-imp0-r1",
+      "issueSource": 475,
+      "stamp": "261116",
+      "impl": "inmemory",
+      "threads": 200,
+      "workers": 20,
+      "theoreticalMaxPerSec": 18.18,
+      "sourceValid": true,
+      "replayedRecords": 261000,
+      "actualRate": 299.99791666666664,
+      "maxScheduleLagMs": 12.12874,
+      "sequenceComplete": true,
+      "completed": 261000,
+      "windowCounts": {
+        "DEGRADED_QUEUE_SATURATED": 135308,
+        "ANSWERED": 8692
+      },
+      "allCounts": {
+        "DEGRADED_QUEUE_SATURATED": 245248,
+        "ANSWERED": 15752
+      },
+      "answeredPerSec": 18.108333333333334,
+      "completedPerSec": 300.0,
+      "windowMeanMs": 101.36441495134721,
+      "answeredMeanMs": 1651.3486190849055,
+      "windowP95Ms": 1279.500506,
+      "answeredP95Ms": 2142.362889,
+      "windowAnsweredRate": 0.06036111111111111,
+      "windowSeconds": 480.0,
+      "degradedPerSec": 281.8917,
+      "resources": {
+        "api_process_cpu": {
+          "samples": 96,
+          "mean": 0.05397250927007299,
+          "max": 0.15069767441860465,
+          "status": "present"
+        },
+        "api_heap_used_bytes": {
+          "samples": 96,
+          "mean": 115702631.41666667,
+          "max": 162014504.0,
+          "status": "present"
+        },
+        "tomcat_threads_current": {
+          "samples": 96,
+          "mean": 73.0,
+          "max": 73.0,
+          "status": "present"
+        },
+        "tomcat_threads_busy": {
+          "samples": 96,
+          "mean": 0.0625,
+          "max": 1.0,
+          "status": "present"
+        },
+        "recommendation_pending": {
+          "samples": 96,
+          "mean": 29.90625,
+          "max": 30.0,
+          "status": "present"
+        },
+        "queue_depth": {
+          "samples": 96,
+          "mean": 9.895833333333334,
+          "max": 10.0,
+          "status": "present"
+        },
+        "queue_active": {
+          "samples": 96,
+          "mean": 20.0,
+          "max": 20.0,
+          "status": "present"
+        },
+        "ai_inflight": {
+          "samples": 96,
+          "mean": 19.916666666666668,
+          "max": 20.0,
+          "status": "present"
+        },
+        "ai_cpu_cores": {
+          "samples": 96,
+          "mean": 0.015391666666666668,
+          "max": 0.02000000000000007,
+          "status": "present"
+        },
+        "app_container_memory_bytes": {
+          "samples": 86,
+          "max": 473432064.0
+        },
+        "ai_container_memory_bytes": {
+          "samples": 86,
+          "max": 142501478.4
+        }
+      },
+      "workerThreadsCheck": {
+        "exists": true,
+        "workerCount": 20
+      },
+      "kafkaSnapshot": null,
+      "apiCpuMeanPct": 5.397250927007299,
+      "apiHeapMaxMiB": 154.50907135009766,
+      "apiContainerMaxMiB": 451.5,
+      "aiContainerMaxMiB": 135.9,
+      "tomcatCurrentMax": 73.0,
+      "tomcatBusyMean": 0.0625,
+      "pendingMean": 29.90625,
+      "pendingMax": 30.0,
+      "queueDepthMean": 9.895833333333334,
+      "queueDepthMax": 10.0,
+      "queueActiveMean": 20.0,
+      "queueActiveMax": 20.0,
+      "aiInflightMean": 19.916666666666668,
+      "aiInflightMax": 20.0,
+      "queueCounters": {
+        "accepted": 15752,
+        "rejected": 245248,
+        "waitCount": 15752,
+        "waitMeanMs": 546.16,
+        "processCount": 15752,
+        "processPerSec870": 18.11,
+        "processMeanMs": 1105.39,
+        "expiredQueue": 0,
+        "expiredAi": 0,
+        "waitTimeout": 0,
+        "resultOrphaned": 0
+      },
+      "edgePeakCpuPct": 29.48,
+      "brokerPeakCpuPct": null,
+      "queueWaitMeanMs": 546.16,
+      "queueProcessPerSec": 18.11,
+      "resultOrphanedCount": 0
+    },
+    {
+      "key": "dx-inmemory-t200-p40-rps300-obs1-imp0-r1",
+      "issueSource": 474,
+      "stamp": "261114",
+      "impl": "inmemory",
+      "threads": 200,
+      "workers": 40,
+      "theoreticalMaxPerSec": 36.36,
+      "sourceValid": true,
+      "replayedRecords": 261000,
+      "actualRate": 299.99791666666664,
+      "maxScheduleLagMs": 12.394315,
+      "sequenceComplete": true,
+      "completed": 261000,
+      "windowCounts": {
+        "DEGRADED_QUEUE_SATURATED": 126616,
+        "ANSWERED": 17384
+      },
+      "allCounts": {
+        "DEGRADED_QUEUE_SATURATED": 229522,
+        "ANSWERED": 31478
+      },
+      "answeredPerSec": 36.21666666666667,
+      "completedPerSec": 300.0,
+      "windowMeanMs": 167.76218245214585,
+      "answeredMeanMs": 1377.2949661073976,
+      "windowP95Ms": 1406.168675,
+      "answeredP95Ms": 1594.908492,
+      "windowAnsweredRate": 0.12072222222222222,
+      "windowSeconds": 480.0,
+      "degradedPerSec": 263.7833,
+      "resources": {
+        "api_process_cpu": {
+          "samples": 96,
+          "mean": 0.07630353658704454,
+          "max": 0.10237849017580145,
+          "status": "present"
+        },
+        "api_heap_used_bytes": {
+          "samples": 96,
+          "mean": 96457442.16666667,
+          "max": 139563800.0,
+          "status": "present"
+        },
+        "tomcat_threads_current": {
+          "samples": 96,
+          "mean": 33.0,
+          "max": 33.0,
+          "status": "present"
+        },
+        "tomcat_threads_busy": {
+          "samples": 96,
+          "mean": 0.020833333333333332,
+          "max": 1.0,
+          "status": "present"
+        },
+        "recommendation_pending": {
+          "samples": 96,
+          "mean": 49.885416666666664,
+          "max": 50.0,
+          "status": "present"
+        },
+        "queue_depth": {
+          "samples": 96,
+          "mean": 9.90625,
+          "max": 10.0,
+          "status": "present"
+        },
+        "queue_active": {
+          "samples": 96,
+          "mean": 40.0,
+          "max": 40.0,
+          "status": "present"
+        },
+        "ai_inflight": {
+          "samples": 96,
+          "mean": 39.854166666666664,
+          "max": 40.0,
+          "status": "present"
+        },
+        "ai_cpu_cores": {
+          "samples": 96,
+          "mean": 0.03150833333333333,
+          "max": 0.03400000000000006,
+          "status": "present"
+        },
+        "app_container_memory_bytes": {
+          "samples": 85,
+          "max": 447846809.6
+        },
+        "ai_container_memory_bytes": {
+          "samples": 86,
+          "max": 142291763.2
+        }
+      },
+      "workerThreadsCheck": {
+        "exists": true,
+        "workerCount": 40
+      },
+      "kafkaSnapshot": null,
+      "apiCpuMeanPct": 7.630353658704454,
+      "apiHeapMaxMiB": 133.0984115600586,
+      "apiContainerMaxMiB": 427.1,
+      "aiContainerMaxMiB": 135.7,
+      "tomcatCurrentMax": 33.0,
+      "tomcatBusyMean": 0.020833333333333332,
+      "pendingMean": 49.885416666666664,
+      "pendingMax": 50.0,
+      "queueDepthMean": 9.90625,
+      "queueDepthMax": 10.0,
+      "queueActiveMean": 40.0,
+      "queueActiveMax": 40.0,
+      "aiInflightMean": 39.854166666666664,
+      "aiInflightMax": 40.0,
+      "queueCounters": {
+        "accepted": 31478,
+        "rejected": 229522,
+        "waitCount": 31478,
+        "waitMeanMs": 271.39,
+        "processCount": 31478,
+        "processPerSec870": 36.18,
+        "processMeanMs": 1106.24,
+        "expiredQueue": 0,
+        "expiredAi": 0,
+        "waitTimeout": 0,
+        "resultOrphaned": 0
+      },
+      "edgePeakCpuPct": 57.96,
+      "brokerPeakCpuPct": null,
+      "queueWaitMeanMs": 271.39,
+      "queueProcessPerSec": 36.18,
+      "resultOrphanedCount": 0
+    },
+    {
+      "key": "dx-inmemory-t200-p80-rps300-obs1-imp0-r1",
+      "issueSource": 475,
+      "stamp": "261116",
+      "impl": "inmemory",
+      "threads": 200,
+      "workers": 80,
+      "theoreticalMaxPerSec": 72.73,
+      "sourceValid": true,
+      "replayedRecords": 261000,
+      "actualRate": 299.99791666666664,
+      "maxScheduleLagMs": 13.006395,
+      "sequenceComplete": true,
+      "completed": 261000,
+      "windowCounts": {
+        "DEGRADED_QUEUE_SATURATED": 109240,
+        "ANSWERED": 34760
+      },
+      "allCounts": {
+        "DEGRADED_QUEUE_SATURATED": 198018,
+        "ANSWERED": 62982
+      },
+      "answeredPerSec": 72.41666666666667,
+      "completedPerSec": 300.0,
+      "windowMeanMs": 300.87107901406944,
+      "answeredMeanMs": 1236.9626470065593,
+      "windowP95Ms": 1296.489949,
+      "answeredP95Ms": 1374.761321,
+      "windowAnsweredRate": 0.24138888888888888,
+      "windowSeconds": 480.0,
+      "degradedPerSec": 227.5833,
+      "resources": {
+        "api_process_cpu": {
+          "samples": 96,
+          "mean": 0.06794044162925286,
+          "max": 0.08134920634920634,
+          "status": "present"
+        },
+        "api_heap_used_bytes": {
+          "samples": 96,
+          "mean": 132272528.16666667,
+          "max": 201122960.0,
+          "status": "present"
+        },
+        "tomcat_threads_current": {
+          "samples": 96,
+          "mean": 21.0,
+          "max": 21.0,
+          "status": "present"
+        },
+        "tomcat_threads_busy": {
+          "samples": 96,
+          "mean": 0.03125,
+          "max": 1.0,
+          "status": "present"
+        },
+        "recommendation_pending": {
+          "samples": 96,
+          "mean": 89.32291666666667,
+          "max": 90.0,
+          "status": "present"
+        },
+        "queue_depth": {
+          "samples": 96,
+          "mean": 9.333333333333334,
+          "max": 10.0,
+          "status": "present"
+        },
+        "queue_active": {
+          "samples": 96,
+          "mean": 80.0,
+          "max": 80.0,
+          "status": "present"
+        },
+        "ai_inflight": {
+          "samples": 96,
+          "mean": 79.65625,
+          "max": 80.0,
+          "status": "present"
+        },
+        "ai_cpu_cores": {
+          "samples": 96,
+          "mean": 0.05659583333333333,
+          "max": 0.06199999999999989,
+          "status": "present"
+        },
+        "app_container_memory_bytes": {
+          "samples": 86,
+          "max": 519045120.0
+        },
+        "ai_container_memory_bytes": {
+          "samples": 86,
+          "max": 140509184.0
+        }
+      },
+      "workerThreadsCheck": {
+        "exists": true,
+        "workerCount": 80
+      },
+      "kafkaSnapshot": null,
+      "apiCpuMeanPct": 6.794044162925286,
+      "apiHeapMaxMiB": 191.80580139160156,
+      "apiContainerMaxMiB": 495.0,
+      "aiContainerMaxMiB": 134.0,
+      "tomcatCurrentMax": 21.0,
+      "tomcatBusyMean": 0.03125,
+      "pendingMean": 89.32291666666667,
+      "pendingMax": 90.0,
+      "queueDepthMean": 9.333333333333334,
+      "queueDepthMax": 10.0,
+      "queueActiveMean": 80.0,
+      "queueActiveMax": 80.0,
+      "aiInflightMean": 79.65625,
+      "aiInflightMax": 80.0,
+      "queueCounters": {
+        "accepted": 62982,
+        "rejected": 198018,
+        "waitCount": 62982,
+        "waitMeanMs": 128.17,
+        "processCount": 62982,
+        "processPerSec870": 72.39,
+        "processMeanMs": 1105.41,
+        "expiredQueue": 0,
+        "expiredAi": 0,
+        "waitTimeout": 0,
+        "resultOrphaned": 0
+      },
+      "edgePeakCpuPct": 32.96,
+      "brokerPeakCpuPct": null,
+      "queueWaitMeanMs": 128.17,
+      "queueProcessPerSec": 72.39,
+      "resultOrphanedCount": 0
+    },
+    {
+      "key": "dx-kafka-t200-p20-rps300-obs1-imp0-r1",
+      "issueSource": 475,
+      "stamp": "261116",
+      "impl": "kafka",
+      "threads": 200,
+      "workers": 20,
+      "theoreticalMaxPerSec": 18.18,
+      "sourceValid": true,
+      "replayedRecords": 261000,
+      "actualRate": 299.99791666666664,
+      "maxScheduleLagMs": 23.649532,
+      "sequenceComplete": true,
+      "completed": 261000,
+      "windowCounts": {
+        "TRANSPORT_ERROR": 61828,
+        "ANSWERED": 3003,
+        "DEGRADED_WAIT_TIMEOUT": 79163
+      },
+      "allCounts": {
+        "ANSWERED": 5333,
+        "TRANSPORT_ERROR": 111744,
+        "DEGRADED_WAIT_TIMEOUT": 143923
+      },
+      "answeredPerSec": 6.25625,
+      "completedPerSec": 299.9875,
+      "windowMeanMs": 3248.7937353068533,
+      "answeredMeanMs": 5722.852776080586,
+      "windowP95Ms": 5951.259456,
+      "answeredP95Ms": 5950.612384,
+      "windowAnsweredRate": 0.020855035626484438,
+      "windowSeconds": 480.0,
+      "degradedPerSec": 293.7312,
+      "resources": {
+        "api_process_cpu": {
+          "samples": 96,
+          "mean": 0.0676335488408833,
+          "max": 0.10558375634517767,
+          "status": "present"
+        },
+        "api_heap_used_bytes": {
+          "samples": 96,
+          "mean": 532530311.75,
+          "max": 691011584.0,
+          "status": "present"
+        },
+        "tomcat_threads_current": {
+          "samples": 96,
+          "mean": 200.0,
+          "max": 200.0,
+          "status": "present"
+        },
+        "tomcat_threads_busy": {
+          "samples": 96,
+          "mean": 0.0,
+          "max": 0.0,
+          "status": "present"
+        },
+        "recommendation_pending": {
+          "samples": 96,
+          "mean": 1017.8020833333334,
+          "max": 1022.0,
+          "status": "present"
+        },
+        "queue_depth": {
+          "samples": 96,
+          "mean": 42.96875,
+          "max": 97.0,
+          "status": "present"
+        },
+        "queue_active": {
+          "samples": 96,
+          "mean": 20.0,
+          "max": 20.0,
+          "status": "present"
+        },
+        "ai_inflight": {
+          "samples": 96,
+          "mean": 19.96875,
+          "max": 20.0,
+          "status": "present"
+        },
+        "ai_cpu_cores": {
+          "samples": 96,
+          "mean": 0.01612910368933851,
+          "max": 0.01759999999999991,
+          "status": "present"
+        },
+        "app_container_memory_bytes": {
+          "samples": 86,
+          "max": 1230508130.304
+        },
+        "ai_container_memory_bytes": {
+          "samples": 86,
+          "max": 140928614.4
+        }
+      },
+      "workerThreadsCheck": {
+        "exists": true,
+        "workerCount": 0
+      },
+      "kafkaSnapshot": {
+        "partitionCount": 20,
+        "offsetsTopicPartitions": 50,
+        "maxPollRecords": 37,
+        "maxPollIntervalMs": 300000,
+        "sessionTimeoutMs": 45000,
+        "heartbeatIntervalMs": 3000,
+        "groups": {
+          "recommendation-api": {
+            "stateBefore": "Stable",
+            "stateAfter": "Stable",
+            "memberCount": 20,
+            "assignedCount": 20,
+            "membersUnchanged": true,
+            "logEndDelta": 149259,
+            "lagTotalBefore": 0,
+            "lagTotalAfter": 0
+          },
+          "recommendation-api-reply": {
+            "stateBefore": "Stable",
+            "stateAfter": "Stable",
+            "memberCount": 20,
+            "assignedCount": 20,
+            "membersUnchanged": true,
+            "logEndDelta": 15844,
+            "lagTotalBefore": 0,
+            "lagTotalAfter": 0
+          }
+        },
+        "afterLagDrained": true,
+        "afterSettleWaitedSeconds": 27.4
+      },
+      "apiCpuMeanPct": 6.763354884088329,
+      "apiHeapMaxMiB": 659.0,
+      "apiContainerMaxMiB": 1173.504,
+      "aiContainerMaxMiB": 134.4,
+      "tomcatCurrentMax": 200.0,
+      "tomcatBusyMean": 0.0,
+      "pendingMean": 1017.8020833333334,
+      "pendingMax": 1022.0,
+      "queueDepthMean": 42.96875,
+      "queueDepthMax": 97.0,
+      "queueActiveMean": 20.0,
+      "queueActiveMax": 20.0,
+      "aiInflightMean": 19.96875,
+      "aiInflightMax": 20.0,
+      "queueCounters": {
+        "accepted": 149256,
+        "rejected": 0,
+        "waitCount": 149256,
+        "waitMeanMs": 5428.61,
+        "processCount": 15841,
+        "processPerSec870": 18.21,
+        "processMeanMs": 1104.11,
+        "expiredQueue": 133137,
+        "expiredAi": 278,
+        "waitTimeout": 143923,
+        "resultOrphaned": 10507
+      },
+      "edgePeakCpuPct": 54.2,
+      "brokerPeakCpuPct": 46.3,
+      "queueWaitMeanMs": 5428.61,
+      "queueProcessPerSec": 18.21,
+      "resultOrphanedCount": 10507
+    },
+    {
+      "key": "dx-kafka-t200-p40-rps300-obs1-imp0-r1",
+      "issueSource": 474,
+      "stamp": "261114",
+      "impl": "kafka",
+      "threads": 200,
+      "workers": 40,
+      "theoreticalMaxPerSec": 36.36,
+      "sourceValid": true,
+      "replayedRecords": 261000,
+      "actualRate": 299.99791666666664,
+      "maxScheduleLagMs": 19.50939,
+      "sequenceComplete": true,
+      "completed": 261000,
+      "windowCounts": {
+        "DEGRADED_WAIT_TIMEOUT": 76048,
+        "ANSWERED": 6695,
+        "TRANSPORT_ERROR": 61249
+      },
+      "allCounts": {
+        "ANSWERED": 12238,
+        "TRANSPORT_ERROR": 110707,
+        "DEGRADED_WAIT_TIMEOUT": 138055
+      },
+      "answeredPerSec": 13.947916666666666,
+      "completedPerSec": 299.98333333333335,
+      "windowMeanMs": 3262.9351715716984,
+      "answeredMeanMs": 5601.487378247499,
+      "windowP95Ms": 5944.534418,
+      "answeredP95Ms": 5922.428959,
+      "windowAnsweredRate": 0.04649563864659148,
+      "windowSeconds": 480.0,
+      "degradedPerSec": 286.0354,
+      "resources": {
+        "api_process_cpu": {
+          "samples": 96,
+          "mean": 0.08742666132115702,
+          "max": 0.1365015166835187,
+          "status": "present"
+        },
+        "api_heap_used_bytes": {
+          "samples": 96,
+          "mean": 323659229.6666667,
+          "max": 413663232.0,
+          "status": "present"
+        },
+        "tomcat_threads_current": {
+          "samples": 96,
+          "mean": 200.0,
+          "max": 200.0,
+          "status": "present"
+        },
+        "tomcat_threads_busy": {
+          "samples": 96,
+          "mean": 0.010416666666666666,
+          "max": 1.0,
+          "status": "present"
+        },
+        "recommendation_pending": {
+          "samples": 96,
+          "mean": 1020.7083333333334,
+          "max": 1022.0,
+          "status": "present"
+        },
+        "queue_depth": {
+          "samples": 96,
+          "mean": 0.09375,
+          "max": 4.0,
+          "status": "present"
+        },
+        "queue_active": {
+          "samples": 96,
+          "mean": 39.958333333333336,
+          "max": 40.0,
+          "status": "present"
+        },
+        "ai_inflight": {
+          "samples": 96,
+          "mean": 39.854166666666664,
+          "max": 40.0,
+          "status": "present"
+        },
+        "ai_cpu_cores": {
+          "samples": 96,
+          "mean": 0.03189169949235966,
+          "max": 0.033604032483898066,
+          "status": "present"
+        },
+        "app_container_memory_bytes": {
+          "samples": 86,
+          "max": 860461465.6
+        },
+        "ai_container_memory_bytes": {
+          "samples": 87,
+          "max": 138621747.2
+        }
+      },
+      "workerThreadsCheck": {
+        "exists": true,
+        "workerCount": 0
+      },
+      "kafkaSnapshot": {
+        "partitionCount": 40,
+        "offsetsTopicPartitions": 50,
+        "maxPollRecords": 37,
+        "maxPollIntervalMs": 300000,
+        "sessionTimeoutMs": 45000,
+        "heartbeatIntervalMs": 3000,
+        "groups": {
+          "recommendation-api": {
+            "stateBefore": "Stable",
+            "stateAfter": "Stable",
+            "memberCount": 40,
+            "assignedCount": 40,
+            "membersUnchanged": true,
+            "logEndDelta": 150296,
+            "lagTotalBefore": 0,
+            "lagTotalAfter": 0
+          },
+          "recommendation-api-reply": {
+            "stateBefore": "Stable",
+            "stateAfter": "Stable",
+            "memberCount": 40,
+            "assignedCount": 40,
+            "membersUnchanged": true,
+            "logEndDelta": 31636,
+            "lagTotalBefore": 0,
+            "lagTotalAfter": 0
+          }
+        },
+        "afterLagDrained": true,
+        "afterSettleWaitedSeconds": 25.5
+      },
+      "apiCpuMeanPct": 8.742666132115701,
+      "apiHeapMaxMiB": 394.5,
+      "apiContainerMaxMiB": 820.6,
+      "aiContainerMaxMiB": 132.2,
+      "tomcatCurrentMax": 200.0,
+      "tomcatBusyMean": 0.010416666666666666,
+      "pendingMean": 1020.7083333333334,
+      "pendingMax": 1022.0,
+      "queueDepthMean": 0.09375,
+      "queueDepthMax": 4.0,
+      "queueActiveMean": 39.958333333333336,
+      "queueActiveMax": 40.0,
+      "aiInflightMean": 39.854166666666664,
+      "aiInflightMax": 40.0,
+      "queueCounters": {
+        "accepted": 150293,
+        "rejected": 0,
+        "waitCount": 150293,
+        "waitMeanMs": 5311.23,
+        "processCount": 31633,
+        "processPerSec870": 36.36,
+        "processMeanMs": 1104.91,
+        "expiredQueue": 118262,
+        "expiredAi": 398,
+        "waitTimeout": 138055,
+        "resultOrphaned": 19394
+      },
+      "edgePeakCpuPct": 25.25,
+      "brokerPeakCpuPct": 41.7,
+      "queueWaitMeanMs": 5311.23,
+      "queueProcessPerSec": 36.36,
+      "resultOrphanedCount": 19394
+    },
+    {
+      "key": "dx-kafka-t200-p80-rps300-obs1-imp0-r1",
+      "issueSource": 475,
+      "stamp": "261116",
+      "impl": "kafka",
+      "threads": 200,
+      "workers": 80,
+      "theoreticalMaxPerSec": 72.73,
+      "sourceValid": true,
+      "replayedRecords": 261000,
+      "actualRate": 299.99791666666664,
+      "maxScheduleLagMs": 14.662917,
+      "sequenceComplete": true,
+      "completed": 261000,
+      "windowCounts": {
+        "ANSWERED": 17729,
+        "TRANSPORT_ERROR": 59030,
+        "DEGRADED_WAIT_TIMEOUT": 67240
+      },
+      "allCounts": {
+        "ANSWERED": 32844,
+        "TRANSPORT_ERROR": 106532,
+        "DEGRADED_WAIT_TIMEOUT": 121624
+      },
+      "answeredPerSec": 36.93541666666667,
+      "completedPerSec": 299.99791666666664,
+      "windowMeanMs": 3284.766299908242,
+      "answeredMeanMs": 5279.918254796097,
+      "windowP95Ms": 5927.391822,
+      "answeredP95Ms": 5865.320803,
+      "windowAnsweredRate": 0.12311891054798992,
+      "windowSeconds": 480.0,
+      "degradedPerSec": 263.0625,
+      "resources": {
+        "api_process_cpu": {
+          "samples": 96,
+          "mean": 0.13508932815161512,
+          "max": 0.17093142272262027,
+          "status": "present"
+        },
+        "api_heap_used_bytes": {
+          "samples": 96,
+          "mean": 349126654.0,
+          "max": 423624704.0,
+          "status": "present"
+        },
+        "tomcat_threads_current": {
+          "samples": 96,
+          "mean": 172.70833333333334,
+          "max": 173.0,
+          "status": "present"
+        },
+        "tomcat_threads_busy": {
+          "samples": 96,
+          "mean": 0.010416666666666666,
+          "max": 1.0,
+          "status": "present"
+        },
+        "recommendation_pending": {
+          "samples": 96,
+          "mean": 1017.34375,
+          "max": 1022.0,
+          "status": "present"
+        },
+        "queue_depth": {
+          "samples": 96,
+          "mean": 0.0,
+          "max": 0.0,
+          "status": "present"
+        },
+        "queue_active": {
+          "samples": 96,
+          "mean": 79.96875,
+          "max": 80.0,
+          "status": "present"
+        },
+        "ai_inflight": {
+          "samples": 96,
+          "mean": 79.4375,
+          "max": 80.0,
+          "status": "present"
+        },
+        "ai_cpu_cores": {
+          "samples": 96,
+          "mean": 0.06632500000000001,
+          "max": 0.07039999999999992,
+          "status": "present"
+        },
+        "app_container_memory_bytes": {
+          "samples": 86,
+          "max": 910688256.0
+        },
+        "ai_container_memory_bytes": {
+          "samples": 86,
+          "max": 141557760.0
+        }
+      },
+      "workerThreadsCheck": {
+        "exists": true,
+        "workerCount": 0
+      },
+      "kafkaSnapshot": {
+        "partitionCount": 80,
+        "offsetsTopicPartitions": 50,
+        "maxPollRecords": 37,
+        "maxPollIntervalMs": 300000,
+        "sessionTimeoutMs": 45000,
+        "heartbeatIntervalMs": 3000,
+        "groups": {
+          "recommendation-api": {
+            "stateBefore": "Stable",
+            "stateAfter": "Stable",
+            "memberCount": 80,
+            "assignedCount": 80,
+            "membersUnchanged": true,
+            "logEndDelta": 154471,
+            "lagTotalBefore": 0,
+            "lagTotalAfter": 0
+          },
+          "recommendation-api-reply": {
+            "stateBefore": "Stable",
+            "stateAfter": "Stable",
+            "memberCount": 80,
+            "assignedCount": 80,
+            "membersUnchanged": true,
+            "logEndDelta": 63211,
+            "lagTotalBefore": 0,
+            "lagTotalAfter": 0
+          }
+        },
+        "afterLagDrained": true,
+        "afterSettleWaitedSeconds": 32.3
+      },
+      "apiCpuMeanPct": 13.508932815161511,
+      "apiHeapMaxMiB": 404.0,
+      "apiContainerMaxMiB": 868.5,
+      "aiContainerMaxMiB": 135.0,
+      "tomcatCurrentMax": 173.0,
+      "tomcatBusyMean": 0.010416666666666666,
+      "pendingMean": 1017.34375,
+      "pendingMax": 1022.0,
+      "queueDepthMean": 0.0,
+      "queueDepthMax": 0.0,
+      "queueActiveMean": 79.96875,
+      "queueActiveMax": 80.0,
+      "aiInflightMean": 79.4375,
+      "aiInflightMax": 80.0,
+      "queueCounters": {
+        "accepted": 154468,
+        "rejected": 0,
+        "waitCount": 154468,
+        "waitMeanMs": 5026.04,
+        "processCount": 63208,
+        "processPerSec870": 72.65,
+        "processMeanMs": 1105.94,
+        "expiredQueue": 90880,
+        "expiredAi": 380,
+        "waitTimeout": 121624,
+        "resultOrphaned": 30359
+      },
+      "edgePeakCpuPct": 59.26,
+      "brokerPeakCpuPct": 44.91,
+      "queueWaitMeanMs": 5026.04,
+      "queueProcessPerSec": 72.65,
+      "resultOrphanedCount": 30359
+    }
+  ]
+}

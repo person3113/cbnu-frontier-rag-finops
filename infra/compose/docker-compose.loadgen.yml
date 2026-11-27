@@ -1,0 +1,124 @@
+# 부하 발생기 배치 — nGrinder Controller 1대 · Agent 1대를 **측정 대상 밖의 인스턴스**에 올린다(#208).
+#
+# 상위(호출자): infra/terraform/loadgen-user-data.sh.tftpl (부팅이 S3에서 받아 `docker compose ... up -d`)
+# 하위(협력 모듈): infra/terraform/loadgen.tf(인스턴스 2대 · 고정 사설 IP),
+#                  infra/terraform/network.tf(Private Subnet · app SG),
+#                  scripts/ops/start-loadgen.ps1(기동), scripts/ops/loadgen-ui.ps1(SSM 포트 포워딩)
+# 워크플로우 단계: 앞단·앱 기동 -> [발생기 기동] -> Agent가 Controller에 붙는다 -> 시나리오 실행(별도 Issue)
+#
+# **이 파일은 `docker-compose.yml`을 겹쳐 쓰지 않는다.** 브로커 override(`docker-compose.broker.yml`)와
+# 다른 점이 여기다 — 브로커는 공통 파일의 `kafka` 정의를 재사용하려고 겹쳐 썼지만, 발생기는
+# 공통 파일과 공유하는 서비스가 하나도 없다. 겹쳐 쓰면 다섯 서비스를 `!reset`으로 지우고
+# `POSTGRES_PASSWORD` 같은 더미 값을 채워야 하는데, **그 전부가 "여기엔 아무것도 없다"를 말하기
+# 위한 장치**다. 독립 파일이면 그냥 없다.
+#
+# BUSINESS: **발생기가 측정 대상 위에 있으면 `K-1`~`K-3`이 무엇을 잰 값인지 설명할 수 없다**
+#           (ARCHITECTURE.md 1절 "부하 발생기는 측정 대상 위에 올리지 않는다"). 앱 인스턴스는
+#           2 vCPU뿐이라 발생기가 얹히는 순간 그 절반이 부하를 만드는 데 쓰인다. `K-7`의
+#           1차·2차 비교도 발생기 부하가 회차마다 다르면 성립하지 않는다.
+#
+# **프로파일이 곧 인스턴스다.** 한 파일에 두 서비스를 두되 `--profile controller` / `--profile agent`
+# 중 하나만 켜서, 두 대가 같은 배치 파일을 읽고 서로 다른 것을 띄운다. 파일을 둘로 나누지
+# 않은 이유는 **둘이 한 쌍으로만 의미가 있어서**다 — agent가 붙을 Controller 주소와 포트가
+# 여기 한 곳에서만 정해진다.
+
+services:
+  # nGrinder Controller — 웹 콘솔 · agent 관리 · 테스트 실행 제어.
+  #
+  # NOTE: **Public IP가 없는 인스턴스에 뜬다**(loadgen.tf). 웹 콘솔은 SSM 포트 포워딩으로만
+  #       닿는다(scripts/ops/loadgen-ui.ps1) — 앞단 Nginx에 경로를 얹지 않은 이유는 앞단의
+  #       80 포트가 `0.0.0.0/0`이라(network.tf) 기본 계정(admin/admin)의 콘솔이 그대로
+  #       인터넷에 열리기 때문이다.
+  ngrinder-controller:
+    profiles: ["controller"]
+    image: ngrinder/controller:3.5.8
+    restart: unless-stopped
+
+    # BUSINESS: **호스트 네트워크를 쓴다. 포트를 매핑하지 않는다.** 이 인스턴스에는 컨테이너가
+    #           하나뿐이라 충돌할 상대가 없고, 매핑했다면 80 · 16001 · 12000~12009까지 **12개의
+    #           docker-proxy가 모든 부하 트래픽을 한 번씩 더 거친다.** 여기는 측정 대상이 아니라
+    #           **측정 도구**라, 도구 쪽 오버헤드는 없을수록 좋다.
+    #
+    # BUSINESS: **태그가 `3.5.9`가 아니라 `3.5.8`인 것은 최신을 피한 게 아니라 `3.5.9`가
+    #           깨져 있어서다.** `3.5.9`는 buildah로 빌드되면서 `ExposedPorts`에
+    #           `12000-12009/tcp`를 **범위 한 덩어리 키로** 넣었고, 인스턴스의 compose가
+    #           컨테이너를 만들며 그걸 읽다가 `invalid port '12000-12009': invalid syntax`로
+    #           죽는다. 2026-09-15에 인스턴스에서 갈랐다 — `docker run -p`는 되고, compose는
+    #           **5.5.1도 5.3.1도** 안 되며, **배치 파일에서 포트를 통째로 지워도 그대로 났다**
+    #           (원인이 파일이 아니라 이미지라서다). 레지스트리의 이미지 설정을 직접 읽어 보면
+    #           `3.5.8`·`3.5.5`·`3.5.0`은 12000~12009가 낱개 키로 제대로 펼쳐져 있다.
+    #
+    #           **`3.5.9`로 올리지 않는다.** 올리려면 위 증상이 고쳐졌는지부터 확인한다.
+    #
+    # 밖에서 못 들어오는 것은 여기가 아니라 망이 막는다 — Public IP가 없고(loadgen.tf) 앱 SG의
+    # 인바운드는 앞단 SG와 같은 SG에서 오는 것뿐이다(network.tf).
+    #
+    # 열리는 포트: 80(웹 콘솔 · agent 바이너리 배포) · 16001(agent 제어 채널) ·
+    # 12000~12009(테스트 실행 중 console 프로세스, 동시 테스트 수만큼).
+    network_mode: host
+
+    volumes:
+      # 사용자·테스트·결과가 전부 여기 쌓인다(`NGRINDER_HOME`). **인스턴스와 함께 사라진다** —
+      # 루트 EBS가 `delete_on_termination`이고 스냅샷도 뜨지 않는다(loadgen.tf). 회차 결과는
+      # 콘솔이 아니라 `_docs/reports/raw/`에 내려받아 남긴다(CONVENTIONS.md 1절 "부하 테스트").
+      - ngrinder-controller-home:/opt/ngrinder-controller
+
+    # BUSINESS: **4 GiB 중 3 GiB까지만 준다.** 남기는 1 GiB는 OS·Docker 몫이고, 이 인스턴스가
+    #           포화하면 그 회차 수치는 대상이 아니라 발생기를 잰 값이 된다(#208 완료 조건).
+    #           상한을 걸어 두면 포화가 OOM으로 눈에 띄고, 안 걸면 호스트가 스왑 없이 죽는다.
+    mem_limit: 3g
+
+    # war 압축 해제 때문에 **첫 기동이 수 분 걸린다**(이미지의 `run.sh`가 그렇게 적어 뒀다).
+    # `start_period`를 넉넉히 두지 않으면 부팅 스크립트가 정상 기동을 "안 떴다"로 오해한다.
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 300s
+
+  # nGrinder Agent — 실제로 VUser를 만들어 요청을 쏘는 쪽.
+  #
+  # BUSINESS: **Controller와 같은 인스턴스에 두지 않는다.** agent가 Controller의 CPU를 나눠
+  #           쓰면 콘솔 응답이 느려지는 정도가 아니라 **발생 부하 자체가 회차마다 달라진다.**
+  #           NHN 운영 기준 2코어·4GB agent 1대가 VUser 2,000을 처리하므로(ARCHITECTURE.md
+  #           1절) 목표 VUser 1,000에는 이 한 대로 여유가 있다.
+  ngrinder-agent:
+    profiles: ["agent"]
+    image: ngrinder/agent:3.5.8
+    restart: unless-stopped
+
+    # NOTE: **인자가 두 벌인 것처럼 보이지만 쓰임이 다르다.** 첫 번째(`host:80`)는 이미지의
+    #       `run.sh`가 `http://host:80/agent/download`로 **바이너리를 받는** 주소이고,
+    #       `-ch`/`-cp`는 받은 `run_agent.sh`에 넘겨 **접속할 Controller**를 지정한다.
+    #       뒤쪽을 생략하면 Controller가 패키지에 심어 준 주소를 쓰는데, Controller가 컨테이너
+    #       안에서 자기 주소를 탐지하면 **도커 브리지 IP(172.x)가 박힌다** — agent 인스턴스에서
+    #       닿지 않는 주소다. 그래서 명시한다.
+    command:
+      - "${NGRINDER_CONTROLLER_HOST:?NGRINDER_CONTROLLER_HOST 가 필요하다. 부팅 스크립트가 network.tf 의 loadgen_controller_private_ip 로 만든다}:80"
+      - "-ch"
+      - "${NGRINDER_CONTROLLER_HOST}"
+      - "-cp"
+      - "16001"
+      # **모든 워커 프로세스의 로그를 Controller로 보낸다**(#211). 기본값(false)은 프로세스 0의
+      # 로그만 보내서, `OUTCOME_CSV`가 VUser 1,000 중 100명분(10 프로세스 중 1개)만 잡혔다.
+      # 발생기는 회차 뒤 terminate라 에이전트 디스크의 프로세스별 CSV는 받을 길이 없다.
+      - "-Dagent.all_logs=true"
+
+    # Controller와 같은 이유로 호스트 네트워크다. **여기서는 이점이 하나 더 있다** —
+    # 브리지에 두면 agent가 자기 주소를 도커 브리지 IP(`172.x`)로 Controller에 보고해서,
+    # 콘솔의 agent 목록에 인스턴스에서 닿지 않는 주소가 뜬다. 호스트 네트워크면 사설 IP
+    # 그대로 보고한다.
+    network_mode: host
+
+    volumes:
+      # 받아 온 agent 바이너리가 여기 남는다. 있으면 다시 받지 않는다(이미지의 `run.sh`).
+      - ngrinder-agent-home:/opt/ngrinder-agent
+
+    # Controller와 같은 몫이다. **여기가 포화하면 VUser가 계획대로 안 뜬다** — 발생기 자신의
+    # CPU·메모리를 회차마다 기록하는 이유가 이것이다(scripts/ops/loadgen-vitals.ps1).
+    mem_limit: 3g
+
+volumes:
+  ngrinder-controller-home:
+  ngrinder-agent-home:

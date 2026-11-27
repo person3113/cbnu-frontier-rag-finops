@@ -1,0 +1,56 @@
+{
+    "manifestSha256":  "59f607020a1054ea489c6319196d2ae5011dda6e5abc08b4bf2f9b3dc717bd14",
+    "manifest":  "_docs/reports/raw/261113-zero-manifest-m8.json",
+    "issue":  474,
+    "executionDriverSha256":  "558b974eca1bccb3e34f219a5e09e86c8fd10d15698f57a867349fd3fbacff17",
+    "createdAt":  "2026-11-13T10:05:05.7559299Z",
+    "mainRoundKeys":  [
+                          "dx-blocking-t100-rps300-obs1-imp0-r1",
+                          "dx-blocking-t200-rps300-obs1-imp0-r1",
+                          "dx-blocking-t400-rps300-obs1-imp0-r1",
+                          "dx-blocking-t800-rps300-obs1-imp0-r1",
+                          "dx-blocking-t1600-rps300-obs1-imp0-r1",
+                          "dx-inmemory-t100-p40-rps300-obs1-imp0-r1",
+                          "dx-inmemory-t200-p40-rps300-obs1-imp0-r1",
+                          "dx-inmemory-t400-p40-rps300-obs1-imp0-r1",
+                          "dx-inmemory-t800-p40-rps300-obs1-imp0-r1",
+                          "dx-inmemory-t1600-p40-rps300-obs1-imp0-r1",
+                          "dx-kafka-t100-p40-rps300-obs1-imp0-r1",
+                          "dx-kafka-t200-p40-rps300-obs1-imp0-r1",
+                          "dx-kafka-t400-p40-rps300-obs1-imp0-r1",
+                          "dx-kafka-t800-p40-rps300-obs1-imp0-r1",
+                          "dx-kafka-t1600-p40-rps300-obs1-imp0-r1",
+                          "dx-blocking-tvirt-rps300-obs1-imp0-r1"
+                      ],
+    "userApproval":  "2026-11-13 user authorized #474 execution and continuation beyond weekly6h",
+    "sourceCommit":  "3acb68a",
+    "cost":  {
+                 "additionalKrw":  3990,
+                 "preparationKrw":  299,
+                 "ancillaryUsd":  0.03,
+                 "spotRatesUsd":  {
+                                      "m7i-flex.large":  0.0361,
+                                      "t4g.small":  0.0072,
+                                      "c7i-flex.large":  0.0342
+                                  },
+                 "projectedMonthKrw":  38338,
+                 "automaticOnDemandFallback":  false,
+                 "source":  "AWS CLI Cost Explorer and EC2 Spot price API,2026-11-13",
+                 "fx":  1600,
+                 "monthCeilingKrw":  40000,
+                 "otherReservedKrw":  19500,
+                 "observedNovemberGrossUsd":  9.0926573229,
+                 "allSevenHostsHourlyUsd":  0.20479315068493154,
+                 "hours":  10,
+                 "contingency":  1.2,
+                 "maxEbsGb":  100
+             },
+    "limits":  {
+                   "automaticRetries":  0,
+                   "attempts":  16,
+                   "maxRequests":  4176016,
+                   "roundDeadlineMinutes":  42,
+                   "stackHours":  10
+               },
+    "specVersion":  "v0.30-zero-think-arrival"
+}

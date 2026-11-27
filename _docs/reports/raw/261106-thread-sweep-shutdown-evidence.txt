@@ -1,0 +1,10 @@
+시간 가드의 측정 스택 정리 증거
+출처: 261106-thread-sweep-deadline-stop.log
+aws_instance.ai[0]: Destruction complete after 31s
+aws_instance.loadgen["agent"]: Destruction complete after 31s
+aws_instance.obs[0]: Destruction complete after 31s
+aws_instance.app[0]: Destruction complete after 31s
+aws_instance.loadgen["controller"]: Destruction complete after 31s
+aws_instance.edge[0]: Destruction complete after 30s
+Apply complete! Resources: 0 added, 3 changed, 15 destroyed.
+계정 전체가 아니라 본 측정 EC2 6대의 삭제를 확인한 기록이다.

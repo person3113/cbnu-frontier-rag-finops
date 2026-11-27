@@ -1,0 +1,63 @@
+{"phase":"batch-begin","key":"","utc":"2026-11-13T10:08:15.3703325Z","detail":"16 attempts maximum; fail stops batch; fixed m8"}
+{"phase":"round-begin","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T10:08:16.2378282Z","detail":"stamp=261113; impl=blocking; threads=100; workers=40"}
+{"phase":"batch-failed","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T10:09:07.6630353Z","detail":"dx-blocking-t100-rps300-obs1-imp0-r1 failed:exit=1"}
+{"phase":"cleanup-complete","key":"","utc":"2026-11-13T10:09:22.8102762Z","detail":"IaC shutdown completed"}
+{"phase":"batch-begin","key":"","utc":"2026-11-13T10:10:10.0393295Z","detail":"16 attempts maximum; fail stops batch; fixed m8"}
+{"phase":"round-begin","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T10:10:10.8268112Z","detail":"stamp=261113; impl=blocking; threads=100; workers=40"}
+{"phase":"batch-failed","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T10:11:02.2679998Z","detail":"dx-blocking-t100-rps300-obs1-imp0-r1 failed:exit=1"}
+{"phase":"cleanup-complete","key":"","utc":"2026-11-13T10:11:18.4265276Z","detail":"IaC shutdown completed"}
+{"phase":"batch-begin","key":"","utc":"2026-11-13T10:35:26.6035144Z","detail":"16 attempts maximum; fail stops batch; fixed m8; all OnDemand; monthly50000KRW"}
+{"phase":"round-begin","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T10:35:26.6375246Z","detail":"stamp=261113; impl=blocking; threads=100; workers=40"}
+{"phase":"batch-failed","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T10:42:58.2209564Z","detail":"dx-blocking-t100-rps300-obs1-imp0-r1 failed:exit=1"}
+{"phase":"cleanup-complete","key":"","utc":"2026-11-13T10:43:13.3825908Z","detail":"IaC shutdown completed"}
+{"phase":"batch-begin","key":"","utc":"2026-11-13T10:44:50.6897949Z","detail":"16 attempts maximum; fail stops batch; fixed m8; all OnDemand; monthly50000KRW"}
+{"phase":"round-begin","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T10:44:50.7213030Z","detail":"stamp=261113; impl=blocking; threads=100; workers=40"}
+{"phase":"batch-failed","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T11:12:58.4049525Z","detail":"dx-blocking-t100-rps300-obs1-imp0-r1 failed:exit="}
+{"phase":"cleanup-complete","key":"","utc":"2026-11-13T11:17:44.6954111Z","detail":"Recovered cleanup: core success marker and final IaC log, EC2 running/pending0 verified; PS5 ExitCode-null affected driver only"}
+{"phase":"round-complete","key":"dx-blocking-t100-rps300-obs1-imp0-r1","utc":"2026-11-13T11:17:44.6954111Z","detail":"Recovered checkpoint after complete raw SHA/input/Prom/261000-record replay validation; no repeated load request"}
+{"phase":"batch-begin","key":"","utc":"2026-11-14T07:40:59.0223937Z","detail":"16 new attempts maximum (17 total in ledger); fail stops batch; fixed m9 (mgmt8081); all OnDemand; monthly50000KRW"}
+{"phase":"round-begin","key":"dx-blocking-t100-rps300-obs1-imp0-r2","utc":"2026-11-14T07:40:59.0662156Z","detail":"stamp=261114; impl=blocking; threads=100; workers=40; rep=2"}
+{"phase":"round-complete","key":"dx-blocking-t100-rps300-obs1-imp0-r2","utc":"2026-11-14T08:08:56.5435979Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-blocking-t200-rps300-obs1-imp0-r1","utc":"2026-11-14T08:08:56.5700250Z","detail":"stamp=261114; impl=blocking; threads=200; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-blocking-t200-rps300-obs1-imp0-r1","utc":"2026-11-14T08:36:36.9355281Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-blocking-t400-rps300-obs1-imp0-r1","utc":"2026-11-14T08:36:36.9612905Z","detail":"stamp=261114; impl=blocking; threads=400; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-blocking-t400-rps300-obs1-imp0-r1","utc":"2026-11-14T09:06:15.0192932Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-blocking-t800-rps300-obs1-imp0-r1","utc":"2026-11-14T09:06:15.0400947Z","detail":"stamp=261114; impl=blocking; threads=800; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-blocking-t800-rps300-obs1-imp0-r1","utc":"2026-11-14T09:35:57.6846990Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-blocking-t1600-rps300-obs1-imp0-r1","utc":"2026-11-14T09:35:57.7106691Z","detail":"stamp=261114; impl=blocking; threads=1600; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-blocking-t1600-rps300-obs1-imp0-r1","utc":"2026-11-14T10:05:01.1526414Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-inmemory-t100-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T10:05:01.1780680Z","detail":"stamp=261114; impl=inmemory; threads=100; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-inmemory-t100-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T10:34:43.7330050Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-inmemory-t200-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T10:34:43.7487818Z","detail":"stamp=261114; impl=inmemory; threads=200; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-inmemory-t200-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:05:01.8538241Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-inmemory-t400-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:05:01.8796167Z","detail":"stamp=261114; impl=inmemory; threads=400; workers=40; rep=1"}
+{"phase":"batch-failed","key":"dx-inmemory-t400-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:16:46.2911648Z","detail":"dx-inmemory-t400-p40-rps300-obs1-imp0-r1 failed:exit=1"}
+{"phase":"cleanup-complete","key":"","utc":"2026-11-14T11:17:01.1873623Z","detail":"IaC shutdown completed"}
+{"phase":"batch-begin","key":"","utc":"2026-11-14T11:24:45.3498907Z","detail":"16 new attempts maximum (17 total in ledger); fail stops batch; fixed m9 (mgmt8081); all OnDemand; monthly50000KRW"}
+{"phase":"skip-complete","key":"dx-blocking-t100-rps300-obs1-imp0-r2","utc":"2026-11-14T11:24:45.3650918Z","detail":"existing validated checkpoint hashes match"}
+{"phase":"skip-complete","key":"dx-blocking-t200-rps300-obs1-imp0-r1","utc":"2026-11-14T11:24:45.3696425Z","detail":"existing validated checkpoint hashes match"}
+{"phase":"skip-complete","key":"dx-blocking-t400-rps300-obs1-imp0-r1","utc":"2026-11-14T11:24:45.3741546Z","detail":"existing validated checkpoint hashes match"}
+{"phase":"skip-complete","key":"dx-blocking-t800-rps300-obs1-imp0-r1","utc":"2026-11-14T11:24:45.3792497Z","detail":"existing validated checkpoint hashes match"}
+{"phase":"skip-complete","key":"dx-blocking-t1600-rps300-obs1-imp0-r1","utc":"2026-11-14T11:24:45.3844718Z","detail":"existing validated checkpoint hashes match"}
+{"phase":"skip-complete","key":"dx-inmemory-t100-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:24:45.3901893Z","detail":"existing validated checkpoint hashes match"}
+{"phase":"skip-complete","key":"dx-inmemory-t200-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:24:45.3951893Z","detail":"existing validated checkpoint hashes match"}
+{"phase":"round-begin","key":"dx-inmemory-t400-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:24:45.4374169Z","detail":"stamp=261114; impl=inmemory; threads=400; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-inmemory-t400-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:50:25.6425922Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-inmemory-t800-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T11:50:25.6700299Z","detail":"stamp=261114; impl=inmemory; threads=800; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-inmemory-t800-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T12:16:11.6871296Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-inmemory-t1600-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T12:16:11.7121193Z","detail":"stamp=261114; impl=inmemory; threads=1600; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-inmemory-t1600-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T12:41:47.0511922Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-kafka-t100-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T12:41:47.0830400Z","detail":"stamp=261114; impl=kafka; threads=100; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-kafka-t100-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T13:09:06.9363709Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-kafka-t200-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T13:09:06.9625548Z","detail":"stamp=261114; impl=kafka; threads=200; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-kafka-t200-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T13:36:26.4540779Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-kafka-t400-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T13:36:26.4799056Z","detail":"stamp=261114; impl=kafka; threads=400; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-kafka-t400-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T14:03:37.1055548Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-kafka-t800-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T14:03:37.1350671Z","detail":"stamp=261114; impl=kafka; threads=800; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-kafka-t800-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T14:30:54.0399789Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-kafka-t1600-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T14:30:54.0635057Z","detail":"stamp=261114; impl=kafka; threads=1600; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-kafka-t1600-p40-rps300-obs1-imp0-r1","utc":"2026-11-14T14:58:08.5079087Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"round-begin","key":"dx-blocking-tvirt-rps300-obs1-imp0-r1","utc":"2026-11-14T14:58:08.5296831Z","detail":"stamp=261114; impl=blocking; threads=virt; workers=40; rep=1"}
+{"phase":"round-complete","key":"dx-blocking-tvirt-rps300-obs1-imp0-r1","utc":"2026-11-14T15:24:02.4231473Z","detail":"source, before/after inputs, host, Prom and cleanup passed"}
+{"phase":"batch-complete","key":"","utc":"2026-11-14T15:24:02.4369468Z","detail":"all16 keys complete"}
+{"phase":"cleanup-complete","key":"","utc":"2026-11-14T15:24:17.6275525Z","detail":"IaC shutdown completed"}

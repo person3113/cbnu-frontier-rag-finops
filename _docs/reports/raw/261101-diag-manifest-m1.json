@@ -1,0 +1,99 @@
+{
+  "manifestVersion": 1,
+  "createdAt": "2026-11-01T10:05:58Z",
+  "issue": 458,
+  "note": "#416 obs on/off 검증 및 #459/#460/#406 진단·튜닝 기준선 (m1)",
+  "repoHead": "a18170ae688199d299c0fc827e5079f0db88f4b9",
+  "images": {
+    "api": {
+      "repository": "cbnu-frontier-api",
+      "tag": "a18170ae688199d299c0fc827e5079f0db88f4b9",
+      "digest": "sha256:04e933eb11ea17fbfd58778d3408bd573732366fb2ed94d0aca069ce839abc22"
+    },
+    "ai": {
+      "repository": "cbnu-frontier-ai",
+      "tag": "a18170ae688199d299c0fc827e5079f0db88f4b9",
+      "digest": "sha256:ae4cd64408d219d052fd46c5facfdd93f9de92fa1afc69df5dc0de61279c4a61"
+    }
+  },
+  "inputs": {
+    "queries": {
+      "file": "load-queries.txt",
+      "sha256": "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+      "lines": 100
+    },
+    "chunks": {
+      "dir": "data\\chunks",
+      "files": {
+        "cultural-events.jsonl": "1e4c080816ca249f61e2125d92eef4e999aa2312f34588005c1812553eb1423a",
+        "tourist-spots.jsonl": "7e9cbc72a92bf205c7421a20b23b94d1b3d0f1ff00f1b5b5d26e83451e5f2881"
+      },
+      "combinedSha256": "bfc4ddf7acabd5662f5970ca59348b0b0f6f21abdd782ff454cc8980ae308ac0",
+      "expectedDocuments": 25873
+    },
+    "scenarioSha256": "ec60de404d4af5a00fe37b2524f62767fcae409111570e3decea1b4e547f8dc4"
+  },
+  "profile": {
+    "vusers": 1000,
+    "processes": 10,
+    "durationSec": 870,
+    "rampInit": 100,
+    "rampStep": 100,
+    "rampIntervalMs": 30000,
+    "thinkMs": 3000,
+    "thinkJitterMs": 500,
+    "windowSec": [
+      390,
+      870
+    ],
+    "maxRequests": 348000
+  },
+  "stub": {
+    "LLM_STUB_LATENCY_MS": "1100",
+    "EMBEDDING_MAX_CONCURRENCY": "2",
+    "RETRIEVAL_MAX_DISTANCE": "2.0"
+  },
+  "hosts": {
+    "app": "m7i-flex.large",
+    "ai": "c7i-flex.large",
+    "edge": "t4g.small",
+    "loadgen": "c7i-flex.large",
+    "broker": "c7i-flex.large",
+    "obs": "t4g.small"
+  },
+  "runtime": {
+    "apiBaseImage": "eclipse-temurin:25-jre",
+    "apiMemLimit": "2048m",
+    "apiMaxRamPercentage": "75.0",
+    "waitTimeout": "PT5S",
+    "aiRequestTimeout": "PT4S",
+    "retry": "1",
+    "capacity": "10",
+    "connectionPools": "hikari=default(10, 추천 경로 미사용) · ai-client=JDK HttpClient 기본(상한 없음)",
+    "jvmVersion": "25.0.4.1+1-LTS",
+    "jvmPinnedFrom": "261101-config-dx-inmemory-t200-p12-vu1000-obs0-imp0-r1.json"
+  },
+  "observability": {
+    "prometheusImage": "prom/prometheus:v3.5.0",
+    "grafanaImage": "grafana/grafana:12.2.0",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "4s",
+    "dockerStatsIntervalSec": 3,
+    "cloudwatchPeriodSec": 300
+  },
+  "limits": {
+    "issueRounds": {
+      "416": 4,
+      "459": 8,
+      "460": 10,
+      "406": 6,
+      "461": 4
+    },
+    "totalRounds": 32,
+    "roundMaxSeconds": 1200,
+    "roundMaxRequests": 500000,
+    "totalMaxRequests": 16000000,
+    "smokeRounds": 12,
+    "stackWallClockHours": 16
+  }
+}

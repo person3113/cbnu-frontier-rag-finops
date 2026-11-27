@@ -1,0 +1,276 @@
+{
+  "round_key": "blocking-a-vu400",
+  "recorded_at": 1790224907.380331,
+  "steps": [
+    {
+      "step": 1,
+      "vusers": 5,
+      "window_s": 45,
+      "completed": 54,
+      "target_tps": 1.2,
+      "achieved_tps": 1.2,
+      "error_rate": 0.0,
+      "avg_ms": 1145.6,
+      "p50_ms": 1143.3,
+      "p95_ms": 1160.1,
+      "p99_ms": 1167.4,
+      "max_ms": 1178.8,
+      "answered_avg_ms": 1145.6,
+      "answered_p99_ms": 1167.4,
+      "labels": {
+        "ANSWERED": 54
+      },
+      "peak_tomcat_busy": 3.0,
+      "peak_tomcat_current": 10.0,
+      "peak_connections": 5.0,
+      "peak_pending": 2.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 2,
+      "vusers": 10,
+      "window_s": 45,
+      "completed": 107,
+      "target_tps": 2.4,
+      "achieved_tps": 2.4,
+      "error_rate": 0.0,
+      "avg_ms": 1140.6,
+      "p50_ms": 1138.9,
+      "p95_ms": 1155.0,
+      "p99_ms": 1163.5,
+      "max_ms": 1166.3,
+      "answered_avg_ms": 1140.6,
+      "answered_p99_ms": 1163.5,
+      "labels": {
+        "ANSWERED": 107
+      },
+      "peak_tomcat_busy": 6.0,
+      "peak_tomcat_current": 10.0,
+      "peak_connections": 8.0,
+      "peak_pending": 5.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 3,
+      "vusers": 25,
+      "window_s": 45,
+      "completed": 271,
+      "target_tps": 6.1,
+      "achieved_tps": 6.0,
+      "error_rate": 0.0,
+      "avg_ms": 1143.6,
+      "p50_ms": 1136.0,
+      "p95_ms": 1161.4,
+      "p99_ms": 1337.3,
+      "max_ms": 1429.5,
+      "answered_avg_ms": 1143.6,
+      "answered_p99_ms": 1337.3,
+      "labels": {
+        "ANSWERED": 271
+      },
+      "peak_tomcat_busy": 11.0,
+      "peak_tomcat_current": 11.0,
+      "peak_connections": 13.0,
+      "peak_pending": 10.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 4,
+      "vusers": 50,
+      "window_s": 45,
+      "completed": 541,
+      "target_tps": 12.2,
+      "achieved_tps": 12.0,
+      "error_rate": 0.0,
+      "avg_ms": 1138.4,
+      "p50_ms": 1134.5,
+      "p95_ms": 1156.5,
+      "p99_ms": 1180.7,
+      "max_ms": 1219.7,
+      "answered_avg_ms": 1138.4,
+      "answered_p99_ms": 1180.7,
+      "labels": {
+        "ANSWERED": 541
+      },
+      "peak_tomcat_busy": 23.0,
+      "peak_tomcat_current": 26.0,
+      "peak_connections": 28.0,
+      "peak_pending": 21.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 5,
+      "vusers": 100,
+      "window_s": 45,
+      "completed": 1079,
+      "target_tps": 24.4,
+      "achieved_tps": 24.0,
+      "error_rate": 0.0,
+      "avg_ms": 1145.1,
+      "p50_ms": 1140.9,
+      "p95_ms": 1178.1,
+      "p99_ms": 1231.5,
+      "max_ms": 1287.4,
+      "answered_avg_ms": 1145.1,
+      "answered_p99_ms": 1231.5,
+      "labels": {
+        "ANSWERED": 1079
+      },
+      "peak_tomcat_busy": 40.0,
+      "peak_tomcat_current": 45.0,
+      "peak_connections": 49.0,
+      "peak_pending": 39.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 6,
+      "vusers": 200,
+      "window_s": 45,
+      "completed": 2164,
+      "target_tps": 48.8,
+      "achieved_tps": 48.1,
+      "error_rate": 0.0,
+      "avg_ms": 1161.8,
+      "p50_ms": 1151.9,
+      "p95_ms": 1229.8,
+      "p99_ms": 1316.9,
+      "max_ms": 1386.0,
+      "answered_avg_ms": 1161.8,
+      "answered_p99_ms": 1316.9,
+      "labels": {
+        "ANSWERED": 2164
+      },
+      "peak_tomcat_busy": 69.0,
+      "peak_tomcat_current": 76.0,
+      "peak_connections": 79.0,
+      "peak_pending": 68.0,
+      "peak_queue_depth": null
+    },
+    {
+      "step": 7,
+      "vusers": 400,
+      "window_s": 45,
+      "completed": 1445,
+      "target_tps": 97.6,
+      "achieved_tps": 32.1,
+      "error_rate": 0.0,
+      "avg_ms": 8274.9,
+      "p50_ms": 7791.7,
+      "p95_ms": 14701.6,
+      "p99_ms": 17756.7,
+      "max_ms": 20142.7,
+      "answered_avg_ms": 8274.9,
+      "answered_p99_ms": 17756.7,
+      "labels": {
+        "ANSWERED": 1445
+      },
+      "peak_tomcat_busy": 200.0,
+      "peak_tomcat_current": 200.0,
+      "peak_connections": 358.0,
+      "peak_pending": 199.0,
+      "peak_queue_depth": null
+    }
+  ],
+  "container_cpu": [
+    {
+      "ai": 10.4,
+      "api": 8.9,
+      "postgres": 1.4,
+      "redis-2": 1.2,
+      "redis-0": 1.1,
+      "redis-1": 1.3,
+      "chroma": 3.6
+    },
+    {
+      "ai": 17.5,
+      "api": 13.0,
+      "postgres": 1.2,
+      "redis-2": 1.1,
+      "redis-0": 0.3,
+      "redis-1": 1.0,
+      "chroma": 4.9
+    },
+    {
+      "ai": 24.8,
+      "api": 15.7,
+      "postgres": 1.2,
+      "redis-2": 1.2,
+      "redis-0": 0.3,
+      "redis-1": 1.1,
+      "chroma": 10.5
+    },
+    {
+      "ai": 21.4,
+      "api": 26.8,
+      "postgres": 0.0,
+      "redis-2": 0.3,
+      "redis-0": 0.3,
+      "redis-1": 0.3,
+      "chroma": 17.4
+    },
+    {
+      "ai": 33.6,
+      "api": 25.9,
+      "postgres": 1.2,
+      "redis-2": 0.3,
+      "redis-0": 1.3,
+      "redis-1": 1.1,
+      "chroma": 25.0
+    },
+    {
+      "ai": 68.7,
+      "api": 44.4,
+      "postgres": 0.6,
+      "redis-2": 0.5,
+      "redis-0": 0.2,
+      "redis-1": 0.2,
+      "chroma": 55.5
+    },
+    {
+      "ai": 49.1,
+      "api": 28.6,
+      "postgres": 1.8,
+      "redis-2": 1.2,
+      "redis-0": 1.7,
+      "redis-1": 1.3,
+      "chroma": 16.5
+    }
+  ],
+  "concurrency": [
+    {
+      "mean": 1.4,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "mean": 2.8,
+      "min": 0,
+      "max": 6
+    },
+    {
+      "mean": 6.9,
+      "min": 2,
+      "max": 11
+    },
+    {
+      "mean": 13.7,
+      "min": 6,
+      "max": 24
+    },
+    {
+      "mean": 27.7,
+      "min": 13,
+      "max": 44
+    },
+    {
+      "mean": 55.9,
+      "min": 43,
+      "max": 75
+    },
+    {
+      "mean": 253.9,
+      "min": 145,
+      "max": 378
+    }
+  ]
+}

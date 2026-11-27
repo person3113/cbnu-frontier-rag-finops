@@ -1,0 +1,3 @@
+"recommendation-queue-worker-1" #40 [42] daemon prio=5 os_prio=0 cpu=34.71ms elapsed=169.60s tid=0x00007fd44e1e97f0 nid=42 waiting on condition  [0x00007fd3fb2fd000]
+"recommendation-queue-worker-2" #41 [43] daemon prio=5 os_prio=0 cpu=23.59ms elapsed=169.60s tid=0x00007fd44e1ea0a0 nid=43 waiting on condition  [0x00007fd3fb4fd000]
+"recommendation-queue-worker-3" #42 [44] daemon prio=5 os_prio=0 cpu=26.08ms elapsed=169.60s tid=0x00007fd44e226200 nid=44 waiting on condition  [0x00007fd3fb0fd000]

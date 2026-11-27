@@ -1,0 +1,1055 @@
+{
+  "start": "2026-09-25T04:35:36.218524+00:00",
+  "end": "2026-09-25T04:43:34.646863+00:00",
+  "events": 9858,
+  "kinds": {
+    "miss-distance": 4545,
+    "l0-hit": 4616,
+    "l1-hit": 288,
+    "ai-timeout": 383,
+    "caller-timeout": 10,
+    "rejected": 16
+  },
+  "bySentKind": {
+    "l0": {
+      "l0-hit": 3003,
+      "rejected": 5
+    },
+    "l1": {
+      "l1-hit": 288,
+      "miss-distance": 4,
+      "l0-hit": 1613,
+      "ai-timeout": 11,
+      "rejected": 2
+    },
+    "miss": {
+      "miss-distance": 4541,
+      "ai-timeout": 372,
+      "caller-timeout": 10,
+      "rejected": 9
+    }
+  },
+  "timeline": [
+    {
+      "window": "000-003",
+      "total": 75,
+      "l0-hit": 24,
+      "l1-hit": 13,
+      "miss-distance": 38,
+      "miss-no-top1": 0,
+      "ai-timeout": 0,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 30,
+      "lookupMsP95": 98,
+      "embeddingMsP50": 31,
+      "embeddingMsP95": 86
+    },
+    {
+      "window": "003-006",
+      "total": 59,
+      "l0-hit": 17,
+      "l1-hit": 8,
+      "miss-distance": 34,
+      "miss-no-top1": 0,
+      "ai-timeout": 0,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 39,
+      "lookupMsP95": 79,
+      "embeddingMsP50": 37,
+      "embeddingMsP95": 68
+    },
+    {
+      "window": "006-009",
+      "total": 53,
+      "l0-hit": 19,
+      "l1-hit": 10,
+      "miss-distance": 24,
+      "miss-no-top1": 0,
+      "ai-timeout": 0,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 25,
+      "lookupMsP95": 89,
+      "embeddingMsP50": 40,
+      "embeddingMsP95": 80
+    },
+    {
+      "window": "009-012",
+      "total": 62,
+      "l0-hit": 16,
+      "l1-hit": 9,
+      "miss-distance": 26,
+      "miss-no-top1": 0,
+      "ai-timeout": 11,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 55,
+      "lookupMsP95": 204,
+      "embeddingMsP50": 42,
+      "embeddingMsP95": 117
+    },
+    {
+      "window": "012-015",
+      "total": 61,
+      "l0-hit": 27,
+      "l1-hit": 8,
+      "miss-distance": 26,
+      "miss-no-top1": 0,
+      "ai-timeout": 0,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 6,
+      "lookupMsP95": 110,
+      "embeddingMsP50": 45,
+      "embeddingMsP95": 96
+    },
+    {
+      "window": "015-018",
+      "total": 66,
+      "l0-hit": 23,
+      "l1-hit": 6,
+      "miss-distance": 35,
+      "miss-no-top1": 0,
+      "ai-timeout": 2,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 31,
+      "lookupMsP95": 188,
+      "embeddingMsP50": 41,
+      "embeddingMsP95": 110
+    },
+    {
+      "window": "018-021",
+      "total": 60,
+      "l0-hit": 18,
+      "l1-hit": 11,
+      "miss-distance": 31,
+      "miss-no-top1": 0,
+      "ai-timeout": 0,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 39,
+      "lookupMsP95": 77,
+      "embeddingMsP50": 36,
+      "embeddingMsP95": 69
+    },
+    {
+      "window": "021-024",
+      "total": 56,
+      "l0-hit": 23,
+      "l1-hit": 7,
+      "miss-distance": 11,
+      "miss-no-top1": 0,
+      "ai-timeout": 8,
+      "caller-timeout": 7,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 5,
+      "lookupMsP95": 204,
+      "embeddingMsP50": 35,
+      "embeddingMsP95": 125
+    },
+    {
+      "window": "024-027",
+      "total": 59,
+      "l0-hit": 18,
+      "l1-hit": 9,
+      "miss-distance": 26,
+      "miss-no-top1": 0,
+      "ai-timeout": 6,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 34,
+      "lookupMsP95": 200,
+      "embeddingMsP50": 31,
+      "embeddingMsP95": 61
+    },
+    {
+      "window": "027-030",
+      "total": 67,
+      "l0-hit": 27,
+      "l1-hit": 11,
+      "miss-distance": 29,
+      "miss-no-top1": 0,
+      "ai-timeout": 0,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 6,
+      "lookupMsP95": 58,
+      "embeddingMsP50": 25,
+      "embeddingMsP95": 45
+    },
+    {
+      "window": "030-060",
+      "total": 609,
+      "l0-hit": 229,
+      "l1-hit": 65,
+      "miss-distance": 274,
+      "miss-no-top1": 0,
+      "ai-timeout": 40,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 1,
+      "lookupMsP50": 30,
+      "lookupMsP95": 200,
+      "embeddingMsP50": 33,
+      "embeddingMsP95": 88
+    },
+    {
+      "window": "060-090",
+      "total": 622,
+      "l0-hit": 262,
+      "l1-hit": 49,
+      "miss-distance": 286,
+      "miss-no-top1": 0,
+      "ai-timeout": 25,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 29,
+      "lookupMsP95": 160,
+      "embeddingMsP50": 33,
+      "embeddingMsP95": 81
+    },
+    {
+      "window": "090-120",
+      "total": 621,
+      "l0-hit": 271,
+      "l1-hit": 42,
+      "miss-distance": 293,
+      "miss-no-top1": 0,
+      "ai-timeout": 15,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 28,
+      "lookupMsP95": 120,
+      "embeddingMsP50": 34,
+      "embeddingMsP95": 78
+    },
+    {
+      "window": "120-150",
+      "total": 611,
+      "l0-hit": 275,
+      "l1-hit": 24,
+      "miss-distance": 280,
+      "miss-no-top1": 0,
+      "ai-timeout": 28,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 4,
+      "lookupMsP50": 28,
+      "lookupMsP95": 192,
+      "embeddingMsP50": 36,
+      "embeddingMsP95": 115
+    },
+    {
+      "window": "150-180",
+      "total": 603,
+      "l0-hit": 292,
+      "l1-hit": 8,
+      "miss-distance": 246,
+      "miss-no-top1": 0,
+      "ai-timeout": 52,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 5,
+      "lookupMsP50": 26,
+      "lookupMsP95": 201,
+      "embeddingMsP50": 37,
+      "embeddingMsP95": 88
+    },
+    {
+      "window": "180-210",
+      "total": 625,
+      "l0-hit": 300,
+      "l1-hit": 8,
+      "miss-distance": 279,
+      "miss-no-top1": 0,
+      "ai-timeout": 32,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 6,
+      "lookupMsP50": 27,
+      "lookupMsP95": 199,
+      "embeddingMsP50": 38,
+      "embeddingMsP95": 90
+    },
+    {
+      "window": "210-240",
+      "total": 615,
+      "l0-hit": 309,
+      "l1-hit": 0,
+      "miss-distance": 279,
+      "miss-no-top1": 0,
+      "ai-timeout": 26,
+      "caller-timeout": 1,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 7,
+      "lookupMsP95": 189,
+      "embeddingMsP50": 37,
+      "embeddingMsP95": 134
+    },
+    {
+      "window": "240-270",
+      "total": 614,
+      "l0-hit": 305,
+      "l1-hit": 0,
+      "miss-distance": 289,
+      "miss-no-top1": 0,
+      "ai-timeout": 20,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 27,
+      "lookupMsP95": 125,
+      "embeddingMsP50": 37,
+      "embeddingMsP95": 86
+    },
+    {
+      "window": "270-300",
+      "total": 627,
+      "l0-hit": 313,
+      "l1-hit": 0,
+      "miss-distance": 298,
+      "miss-no-top1": 0,
+      "ai-timeout": 16,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 26,
+      "lookupMsP95": 122,
+      "embeddingMsP50": 40,
+      "embeddingMsP95": 94
+    },
+    {
+      "window": "300-330",
+      "total": 616,
+      "l0-hit": 306,
+      "l1-hit": 0,
+      "miss-distance": 278,
+      "miss-no-top1": 0,
+      "ai-timeout": 32,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 27,
+      "lookupMsP95": 199,
+      "embeddingMsP50": 39,
+      "embeddingMsP95": 89
+    },
+    {
+      "window": "330-360",
+      "total": 621,
+      "l0-hit": 315,
+      "l1-hit": 0,
+      "miss-distance": 302,
+      "miss-no-top1": 0,
+      "ai-timeout": 4,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 5,
+      "lookupMsP95": 104,
+      "embeddingMsP50": 40,
+      "embeddingMsP95": 98
+    },
+    {
+      "window": "360-390",
+      "total": 627,
+      "l0-hit": 314,
+      "l1-hit": 0,
+      "miss-distance": 300,
+      "miss-no-top1": 0,
+      "ai-timeout": 13,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 9,
+      "lookupMsP95": 113,
+      "embeddingMsP50": 36,
+      "embeddingMsP95": 93
+    },
+    {
+      "window": "390-420",
+      "total": 618,
+      "l0-hit": 310,
+      "l1-hit": 0,
+      "miss-distance": 282,
+      "miss-no-top1": 0,
+      "ai-timeout": 26,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 9,
+      "lookupMsP95": 156,
+      "embeddingMsP50": 40,
+      "embeddingMsP95": 100
+    },
+    {
+      "window": "420-450",
+      "total": 620,
+      "l0-hit": 307,
+      "l1-hit": 0,
+      "miss-distance": 297,
+      "miss-no-top1": 0,
+      "ai-timeout": 14,
+      "caller-timeout": 2,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 27,
+      "lookupMsP95": 95,
+      "embeddingMsP50": 34,
+      "embeddingMsP95": 74
+    },
+    {
+      "window": "450-480",
+      "total": 591,
+      "l0-hit": 296,
+      "l1-hit": 0,
+      "miss-distance": 282,
+      "miss-no-top1": 0,
+      "ai-timeout": 13,
+      "caller-timeout": 0,
+      "absorbed": 0,
+      "rejected": 0,
+      "lookupMsP50": 11,
+      "lookupMsP95": 135,
+      "embeddingMsP50": 37,
+      "embeddingMsP95": 107
+    }
+  ],
+  "l1Variants": [
+    {
+      "intent": "i01",
+      "query": "청주 관광지 추천",
+      "digest": "045fa29c5c06",
+      "sent": 127,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 2
+      },
+      "firstNonHit": {
+        "kind": "miss-distance",
+        "offsetSeconds": 9.419,
+        "cosineDistance": 0.41345814,
+        "lookupLatencyMs": 30
+      },
+      "kinds": {
+        "l1-hit": 2,
+        "miss-distance": 1,
+        "l0-hit": 124
+      },
+      "l1HitDistance": [
+        0.09960997,
+        0.09960997
+      ]
+    },
+    {
+      "intent": "i01",
+      "query": "청주에서 가볼만한곳",
+      "digest": "45eb4ba0dc9a",
+      "sent": 127,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 12
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 47.392,
+        "cosineDistance": null,
+        "lookupLatencyMs": 202
+      },
+      "kinds": {
+        "l1-hit": 12,
+        "ai-timeout": 1,
+        "l0-hit": 114
+      },
+      "l1HitDistance": [
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.015808642,
+        0.01580882,
+        0.01580882
+      ]
+    },
+    {
+      "intent": "i02",
+      "query": "충주 관광지 추천",
+      "digest": "220808c1c021",
+      "sent": 128,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 12
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 44.185,
+        "cosineDistance": null,
+        "lookupLatencyMs": 200
+      },
+      "kinds": {
+        "l1-hit": 12,
+        "ai-timeout": 1,
+        "l0-hit": 115
+      },
+      "l1HitDistance": [
+        0.079045355,
+        0.079045355,
+        0.079045355,
+        0.079045355,
+        0.079045355,
+        0.079045355,
+        0.079045355,
+        0.079045355,
+        0.079045355,
+        0.079045475,
+        0.079045475,
+        0.079045475
+      ]
+    },
+    {
+      "intent": "i02",
+      "query": "충주 놀러 갈 만한 데",
+      "digest": "2ba9dedb9078",
+      "sent": 129,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 2
+      },
+      "firstNonHit": {
+        "kind": "miss-distance",
+        "offsetSeconds": 9.198,
+        "cosineDistance": 0.48238385,
+        "lookupLatencyMs": 22
+      },
+      "kinds": {
+        "l1-hit": 2,
+        "miss-distance": 1,
+        "l0-hit": 126
+      },
+      "l1HitDistance": [
+        0.14399385,
+        0.14399385
+      ]
+    },
+    {
+      "intent": "i03",
+      "query": "충청북도 캠핑장 알려줘",
+      "digest": "46b0441fe9cf",
+      "sent": 129,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 2
+      },
+      "firstNonHit": {
+        "kind": "miss-distance",
+        "offsetSeconds": 9.361,
+        "cosineDistance": 0.470367,
+        "lookupLatencyMs": 53
+      },
+      "kinds": {
+        "l1-hit": 2,
+        "miss-distance": 1,
+        "l0-hit": 126
+      },
+      "l1HitDistance": [
+        0.12574452,
+        0.12574452
+      ]
+    },
+    {
+      "intent": "i03",
+      "query": "충북에서 캠핑하기 좋은 곳",
+      "digest": "6c18e560fc3a",
+      "sent": 128,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 11
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 44.212,
+        "cosineDistance": null,
+        "lookupLatencyMs": 201
+      },
+      "kinds": {
+        "l1-hit": 11,
+        "ai-timeout": 1,
+        "l0-hit": 116
+      },
+      "l1HitDistance": [
+        0.07310492,
+        0.07310492,
+        0.07310504,
+        0.07310504,
+        0.07310504,
+        0.07310504,
+        0.07310504,
+        0.07310504,
+        0.07310504,
+        0.07310504,
+        0.07310504
+      ]
+    },
+    {
+      "intent": "i04",
+      "query": "강원도 캠핑장 알려줘",
+      "digest": "6727b8281164",
+      "sent": 128,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 56
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 207.938,
+        "cosineDistance": null,
+        "lookupLatencyMs": 200
+      },
+      "kinds": {
+        "l1-hit": 57,
+        "ai-timeout": 1,
+        "l0-hit": 70
+      },
+      "l1HitDistance": [
+        0.1303531,
+        0.1303531,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315,
+        0.13035315
+      ]
+    },
+    {
+      "intent": "i05",
+      "query": "겨울 축제 뭐가 있어?",
+      "digest": "6ef2b5569fdf",
+      "sent": 129,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 12
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 43.699,
+        "cosineDistance": null,
+        "lookupLatencyMs": 199
+      },
+      "kinds": {
+        "l1-hit": 12,
+        "ai-timeout": 1,
+        "l0-hit": 116
+      },
+      "l1HitDistance": [
+        0.085663795,
+        0.085663795,
+        0.085663795,
+        0.085663795,
+        0.085663795,
+        0.085663795,
+        0.085663795,
+        0.085663795,
+        0.085663795,
+        0.085663974,
+        0.085663974,
+        0.085663974
+      ]
+    },
+    {
+      "intent": "i05",
+      "query": "겨울철 축제 추천",
+      "digest": "d3231b6dd28b",
+      "sent": 129,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 2
+      },
+      "firstNonHit": {
+        "kind": "miss-distance",
+        "offsetSeconds": 9.225,
+        "cosineDistance": 0.44743192,
+        "lookupLatencyMs": 42
+      },
+      "kinds": {
+        "l1-hit": 2,
+        "miss-distance": 1,
+        "l0-hit": 126
+      },
+      "l1HitDistance": [
+        0.117761016,
+        0.117761016
+      ]
+    },
+    {
+      "intent": "i06",
+      "query": "여름 축제 뭐가 있어?",
+      "digest": "9b016d1504f2",
+      "sent": 128,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 37
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 135.611,
+        "cosineDistance": null,
+        "lookupLatencyMs": 200
+      },
+      "kinds": {
+        "l1-hit": 37,
+        "ai-timeout": 1,
+        "l0-hit": 90
+      },
+      "l1HitDistance": [
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527092,
+        0.07527095,
+        0.07527095
+      ]
+    },
+    {
+      "intent": "i07",
+      "query": "충청북도에서 하는 축제",
+      "digest": "9234b255cc06",
+      "sent": 128,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 37
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 135.39,
+        "cosineDistance": null,
+        "lookupLatencyMs": 200
+      },
+      "kinds": {
+        "l1-hit": 37,
+        "ai-timeout": 1,
+        "rejected": 2,
+        "l0-hit": 88
+      },
+      "l1HitDistance": [
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127041,
+        0.13127053,
+        0.13127053
+      ]
+    },
+    {
+      "intent": "i08",
+      "query": "충청북도 박물관 어디 있어?",
+      "digest": "6637f8c89a71",
+      "sent": 128,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 37
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 135.294,
+        "cosineDistance": null,
+        "lookupLatencyMs": 200
+      },
+      "kinds": {
+        "l1-hit": 37,
+        "ai-timeout": 1,
+        "l0-hit": 90
+      },
+      "l1HitDistance": [
+        0.1483407,
+        0.1483407,
+        0.1483407,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094,
+        0.14834094
+      ]
+    },
+    {
+      "intent": "i09",
+      "query": "어린이랑 갈 만한 실내 장소",
+      "digest": "8a18f542ce9b",
+      "sent": 127,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 23
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 89.97,
+        "cosineDistance": null,
+        "lookupLatencyMs": 203
+      },
+      "kinds": {
+        "l1-hit": 23,
+        "ai-timeout": 1,
+        "l0-hit": 103
+      },
+      "l1HitDistance": [
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063,
+        0.13920063
+      ]
+    },
+    {
+      "intent": "i14",
+      "query": "제주 가볼 만한 관광지",
+      "digest": "eb2c74cd0b45",
+      "sent": 127,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 34
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 135.49,
+        "cosineDistance": null,
+        "lookupLatencyMs": 199
+      },
+      "kinds": {
+        "l1-hit": 34,
+        "ai-timeout": 1,
+        "l0-hit": 92
+      },
+      "l1HitDistance": [
+        0.11850405,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286,
+        0.118504286
+      ]
+    },
+    {
+      "intent": "i21",
+      "query": "대전에서 가볼 만한 곳",
+      "digest": "e997091275f1",
+      "sent": 126,
+      "hitsBeforeFirstNonHit": {
+        "l1-hit": 8
+      },
+      "firstNonHit": {
+        "kind": "ai-timeout",
+        "offsetSeconds": 44.212,
+        "cosineDistance": null,
+        "lookupLatencyMs": 200
+      },
+      "kinds": {
+        "l1-hit": 8,
+        "ai-timeout": 1,
+        "l0-hit": 117
+      },
+      "l1HitDistance": [
+        0.13923073,
+        0.13923082,
+        0.13923082,
+        0.13923082,
+        0.13923082,
+        0.13923082,
+        0.13923082,
+        0.13923082
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+# 비밀값 스캔(gitleaks)의 규칙 설정이다(#182).
+#
+# 상위(호출자): .github/workflows/ci.yml 의 secret-scan job · 로컬 수동 스캔
+# 하위(협력 모듈): gitleaks 기본 규칙집(useDefault) — 여기서는 예외만 얹는다
+# 워크플로우 단계: 체크아웃 -> [규칙 로드] -> 커밋 히스토리 스캔 -> 탐지 시 job 실패
+#
+# BUSINESS: 12월에 공개용 저장소를 파생시킨다(CONVENTIONS.md 7절, #19). 한번 push된 비밀값은
+#           히스토리에서 지워도 완전히 사라지지 않으므로, 막을 수 있는 자리는 커밋 전뿐이다.
+#
+# WARNING: allowlist가 늘어나면 스캔은 이름만 남는다. **항목마다 왜 비밀값이 아닌지를 한 줄로
+#          남긴다.** 근거 없는 예외는 추가하지 않는다 — 못 적겠으면 그건 진짜 비밀값이다.
+
+[extend]
+# 기본 규칙집(AWS 액세스 키 · Google API 키 · OpenAI 키 · 일반 high-entropy 문자열 등)을 그대로 쓴다.
+# 이 저장소가 실제로 다루는 비밀값이 전부 그 안에 들어 있어 직접 규칙을 쓸 이유가 없다.
+useDefault = true
+
+[[rules]]
+# 기본 규칙집에 없는 자리 하나를 메운다 — .env가 실수로 커밋되는 경우다.
+# 로컬 개발용 임의 문자열이라 형태로는 비밀값처럼 보이지 않지만(예: POSTGRES_PASSWORD=devpw),
+# 이 저장소에서 .env는 커밋 대상이 아니라는 것 자체가 규칙이다.
+id = "committed-dotenv-value"
+description = "값이 채워진 .env 파일이 커밋됨"
+path = '''(^|/)\.env(\.|$)'''
+regex = '''(?im)^(POSTGRES_PASSWORD|JWT_SECRET|[A-Z0-9_]*(API_KEY|SECRET|TOKEN|PASSWORD))\s*=\s*\S+'''
+
+[rules.allowlist]
+# .env.example · terraform.tfvars.example 는 커밋 대상이다(CONVENTIONS.md 7절).
+# 키 **이름**만 적고 값은 비워 두는 템플릿이라 위 regex의 `\S+`에 걸리지 않지만,
+# 주석의 예시 문장까지 오탐하지 않도록 경로를 명시해 둔다.
+description = ".example 템플릿은 값이 비어 있는 키 목록이라 비밀값이 아니다"
+paths = ['''\.example$''']
+
+# --- 규칙 단위 예외 --------------------------------------------------------------
+# NOTE: 항목마다 "왜 비밀값이 아닌가"를 한 줄로 남긴다. 근거를 못 적으면 예외로 만들지 않는다.
+#
+# WARNING: 전역 [[allowlists]]는 쓰지 않는다. `condition = "AND"`여도 **paths에 걸린 파일을
+#          통째로 건너뛴다** (gitleaks 8.30.1에서 확인, #327 · #328). 경로와 regex를 둘 다
+#          만족하는 줄만 빼려면 아래처럼 기본 규칙에 allowlist를 얹는다 — 같은 파일의 다른 값은
+#          계속 잡힌다. 예외를 추가하면 같은 경로에 가짜 키를 넣어 여전히 잡히는지 확인한다.
+
+[[rules]]
+# 기본 규칙집의 generic-api-key를 그대로 두고 예외만 얹는다(regex는 기본값을 물려받는다).
+# 지금까지의 오탐은 전부 이 규칙에서 나왔다 — 엔트로피만 보고 `key = "<긴 문자열>"`을 잡는다.
+id = "generic-api-key"
+
+[[rules.allowlists]]
+# `sc-` 접두사가 붙은 32자리 hex는 **질문 문자열을 해시한 Redis 키**다(embedding.md 7절).
+# 자격증명이 아니라 캐시 조회 키이고, 계약 문서가 응답 형태를 보이려면 예시 값이 있어야 한다.
+description = "계약 문서의 responseKey 예시 — 질문 해시로 만든 캐시 키다"
+condition = "AND"
+paths = ['''_docs/updatable/contracts/.*\.md$''']
+regexTarget = "match"
+regexes = ['''responseKey"\s*:\s*"sc-[0-9a-f.]+"''']
+
+[[rules.allowlists]]
+# 위와 같은 `sc-` 캐시 키가 **테스트 픽스처**로도 들어 있다 (#142 Spring 클라이언트 ·
+# #71 FastAPI 조회). 계약 문서의 예시 값을 양쪽 테스트가 그대로 쓰는 것이 의도다 —
+# 값이 갈리면 두 언어가 같은 응답을 검증하고 있는지 눈으로 확인할 수 없다.
+description = "테스트의 responseKey 픽스처 — 계약 문서 예시와 같은 캐시 키다"
+condition = "AND"
+paths = ['''apps/ai/tests/.*\.py$''', '''apps/api/src/test/java/.*\.java$''']
+regexTarget = "match"
+regexes = ['''RESPONSE_KEY\s*=\s*"sc-[0-9a-f]+"''']
+
+[[rules.allowlists]]
+# `Scenario(key="4-vendor-outage", ...)`는 시나리오 식별자 문자열이지 자격증명이 아니다
+# (#205). `key="..."` 형태와 하이픈 붙은 문자열의 엔트로피만 보고 오탐한다.
+description = "fault_injection_scenarios.py의 Scenario.key는 시나리오 식별자다"
+condition = "AND"
+paths = ['''scripts/measure/fault_injection_scenarios\.py$''']
+regexTarget = "match"
+regexes = ['''key="\d+-[a-z-]+"''']
+
+[[rules.allowlists]]
+# 해시 링 계약 벡터의 `routes[].key`는 `sc-` + sha256 hex 캐시 키다(#143, embedding.md 8절).
+# 값이 `sha256("0")` · `sha256("1")` … 처럼 알려진 입력의 해시라 누구나 재현할 수 있고,
+# Java · Python 두 구현이 같은 노드로 보내는지 비교하려면 원문 그대로 있어야 한다.
+description = "hash-ring-vectors.json의 routes[].key는 해시 링 라우팅 테스트용 캐시 키다"
+condition = "AND"
+paths = ['''_docs/updatable/contracts/fixtures/hash-ring-vectors\.json$''']
+regexTarget = "match"
+regexes = ['''key"\s*:\s*"sc-[0-9a-f]{64}"''']
+
+[[rules.allowlists]]
+# #289의 docker ps 원본에 나온 공개 Git 커밋 태그다. 23일 7건·24일 13건 모두 같은 SHA로 확인했다.
+# 원본을 편집하지 않으며 이 날짜의 host 파일과 이 SHA 조합만 허용한다.
+description = "#289 API 이미지의 공개 커밋 태그 b9bd5ed"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261023(-2|-failed)?-ai-capacity-(q289-r2-inmemory-(smoke|p3|p6)|q211-inmemory-c-vu10)/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261024(-failed)?-ai-capacity-q289-r(3-inmemory-(smoke|p12)|5-(inmemory-p12|kafka-(smoke|p3|p6|p12)))/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:b9bd5ed801394a982dd0f13224737f1f0b47f28d''']
+
+
+[[rules.allowlists]]
+# #416의 docker ps 원본에 나온 공개 Git 커밋 태그다. 4개 라운드의 before/after 8건 모두 같은 SHA다.
+# 원본을 편집하지 않으며 이 날짜의 host 파일과 이 SHA 조합만 허용한다.
+description = "#416 API 이미지의 공개 커밋 태그 a18170ae"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261101-ai-capacity-i416-dx-(inmemory|kafka)-t200-p12-vu1000-obs[01]-imp0-r1/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:a18170ae688199d299c0fc827e5079f0db88f4b9''']
+
+[[rules.allowlists]]
+# #459의 기본·정밀·확인 회차 host before/after에 쓰인 API 이미지의 공개 Git 커밋 SHA다.
+# 이 측정 경로와 이 SHA 조합만 제외한다. 같은 파일의 가짜 API키는 탐지되는지 회귀 검사했다.
+description = "#459 API 이미지의 공개 커밋 태그 a18170ae"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261106(-2)?-ai-capacity-i459-dx-blocking-t(200|400|600|800)-vu1000-obs1-imp0-r[12]/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261106-ai-capacity-i459-dx-blocking-t300-vu1000-obs1-imp0-r[12]/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261106-ai-capacity-i459-dx-blocking-t200-vu1000-obs1-imp0-r3/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:a18170ae688199d299c0fc827e5079f0db88f4b9''']
+
+[[rules.allowlists]]
+# #460의 워커 처리 범위 탐색 8개 회차 host before/after에 쓰인 API 이미지의 공개 Git 커밋 SHA다.
+# 이 측정 경로와 이 SHA 조합만 제외한다.
+description = "#460 API 이미지의 공개 커밋 태그 cd9fb8c0"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261107-ai-capacity-i460-dx-(inmemory|kafka)-t200-p(24|48|96|192|384)-vu1000-obs1-imp0-r[12]/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:cd9fb8c06d4096b2d3ae40e3002d3456f6f42f85''']
+
+[[rules.allowlists]]
+# #406의 대표 비교 새 측정 4개 회차(A200 r4 · B400 r2 · D r1·r2) host before/after에 쓰인
+# API 이미지의 공개 Git 커밋 SHA다(main 7877386). 이 측정 경로와 이 SHA 조합만 제외한다.
+description = "#406 API 이미지의 공개 커밋 태그 78773861"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261110-ai-capacity-i406-dx-blocking-t(200|400|virt)-vu1000-obs1-imp0-r[124]/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:78773861ef2fd021eaf100c390611d8506644f0a''']
+
+[[rules.allowlists]]
+# #483의 host before/after 8곳은 manifest의 API 이미지 Git SHA와 정확히 일치한다.
+# 원본은 보존하고 이 네 실행 경로·이 SHA 조합만 제외한다. 같은 파일의 가짜 키는 계속 탐지한다.
+description = "#483 API 이미지의 공개 커밋 태그 a68f7c25"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261113-ai-capacity-i483-rate244-tvirt-r1-a3/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261113-rate-t1600-ai-capacity-i483-rate244-t1600-r1-a3/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261113-diagnostic-ai-capacity-i483-connection-t1600-r1-a1/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261113-diagnostic-a0-ai-capacity-i483-connection-tvirt-r1-a2/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:a68f7c25257b6546da7d1311328c288be725d098''']
+
+[[rules.allowlists]]
+# #485의 세 host 원본에 쓰인 API 이미지의 공개 Git SHA다. m8의 고정 태그와 대조했다.
+# 이 두 실행 경로와 정확한 태그만 제외하며 같은 파일의 API키 탐지는 유지한다.
+description = "#485 API 이미지의 공개 커밋 태그 a68f7c25"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261113-zero-r1-interrupted-ai-capacity-i485-zero-r1/[^/]+-host-before\.txt$''',
+  '''_docs/reports/raw/261113-zero-r2-ai-capacity-i485-zero-r2/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:a68f7c25257b6546da7d1311328c288be725d098''']
+
+[[rules.allowlists]]
+# #474·#475의 host before/after에 쓰인 API 이미지의 공개 Git SHA다. m8·m9 manifest의 고정 태그와 대조했다.
+# 공유 포트 1회차(r1), 관측 포트 분리 포화 검증(management-proof-r1), #474 본측정 16회, #475 신규 4회 경로·이 SHA 조합만 제외하며,
+# 같은 파일의 가짜 API키는 계속 탐지한다.
+description = "#474·#475 API 이미지의 공개 커밋 태그 a68f7c25"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/261113-ai-capacity-i474-dx-blocking-t100-rps300-obs1-imp0-r1/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261113-management-proof-r1-ai-capacity-i474-261113-management-proof-r1/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261114-ai-capacity-i474-dx-(blocking|inmemory|kafka)-t(100|200|400|800|1600|virt)(-p40)?-rps300-obs1-imp0-r[12]/[^/]+-host-(before|after)\.txt$''',
+  '''_docs/reports/raw/261116-ai-capacity-i475-dx-(inmemory|kafka)-t200-p(20|80)-rps300-obs1-imp0-r1/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:a68f7c25257b6546da7d1311328c288be725d098''']
+
+[[rules.allowlists]]
+# #502 예비 · 본회차 host before/after에 쓰인 API 이미지의 공개 Git SHA다(m10 = m9 이미지).
+# 이 측정 경로와 정확한 태그만 제외하며 같은 파일의 API키 탐지는 유지한다.
+description = "#502 API 이미지의 공개 커밋 태그 a68f7c25"
+condition = "AND"
+paths = [
+  '''_docs/reports/raw/2611[23][0-9]-ai-capacity-i502-(pre-inmemory-p1600-r[1-9]|dx-(inmemory|kafka)-t200-p(80|100|200|400|800|1600)-rps(300|1600)-obs1-imp0-r[1-3])/[^/]+-host-(before|after)\.txt$''',
+]
+regexTarget = "match"
+regexes = ['''api:a68f7c25257b6546da7d1311328c288be725d098''']

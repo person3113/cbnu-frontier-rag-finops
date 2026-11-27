@@ -1,0 +1,42 @@
+[
+    {
+        "Type": "m7i-flex.large",
+        "AZ": "ap-northeast-2d"
+    },
+    {
+        "Type": "t4g.small",
+        "AZ": "ap-northeast-2c"
+    },
+    {
+        "Type": "m7i-flex.large",
+        "AZ": "ap-northeast-2c"
+    },
+    {
+        "Type": "c7i-flex.large",
+        "AZ": "ap-northeast-2b"
+    },
+    {
+        "Type": "m7i-flex.large",
+        "AZ": "ap-northeast-2a"
+    },
+    {
+        "Type": "t4g.small",
+        "AZ": "ap-northeast-2d"
+    },
+    {
+        "Type": "m7i-flex.large",
+        "AZ": "ap-northeast-2b"
+    },
+    {
+        "Type": "c7i-flex.large",
+        "AZ": "ap-northeast-2d"
+    },
+    {
+        "Type": "t4g.small",
+        "AZ": "ap-northeast-2b"
+    },
+    {
+        "Type": "t4g.small",
+        "AZ": "ap-northeast-2a"
+    }
+]

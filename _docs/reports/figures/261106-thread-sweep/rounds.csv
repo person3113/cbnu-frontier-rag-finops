@@ -1,0 +1,6 @@
+roundKey,threads,rep,status,answeredTPS,observedAnsweredPerSecond,exactCoverage,processCount,finalProcessCount
+dx-blocking-t200-vu1000-obs1-imp0-r1,200,1,incomplete,,116.10416666666667,sample,10,10
+dx-blocking-t200-vu1000-obs1-imp0-r2,200,2,sample,,124.49166666666666,sample,10,10
+dx-blocking-t400-vu1000-obs1-imp0-r1,400,1,sample,,104.56875,sample,10,10
+dx-blocking-t600-vu1000-obs1-imp0-r1,600,1,sample,,30.727083333333333,sample,10,10
+dx-blocking-t800-vu1000-obs1-imp0-r1,800,1,sample,,31.554166666666667,sample,10,10

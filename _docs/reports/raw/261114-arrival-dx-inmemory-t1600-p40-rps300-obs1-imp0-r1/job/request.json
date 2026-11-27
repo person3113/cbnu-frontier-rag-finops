@@ -1,0 +1,12 @@
+{
+  "jobId": "ar474-261114-fb0fdc542065",
+  "rate": 300,
+  "durationSec": 870,
+  "maxRequests": 261001,
+  "windowStartSec": 390,
+  "windowEndSec": 870,
+  "binarySha256": "c54d905541485153542dfcb850f9ab8ef801e7ab1a652d2cfc69cafdd4a5363f",
+  "binaryKey": "measure/arrival/assets/c54d905541485153542dfcb850f9ab8ef801e7ab1a652d2cfc69cafdd4a5363f/vegeta",
+  "targetsSha256": "2600485a77a8f84526a9c174dcecaef77eabb18dc2b388829c07327fede31604",
+  "targetsKey": "measure/arrival/targets/2600485a77a8f84526a9c174dcecaef77eabb18dc2b388829c07327fede31604.jsonl"
+}

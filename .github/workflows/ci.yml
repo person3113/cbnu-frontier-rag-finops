@@ -1,0 +1,318 @@
+# main 대상 PR과 main push에서 검증을 강제하고(#181), main push에서 앱 이미지를 ECR로 올리는(#184)
+# CI 워크플로우다.
+#
+# 상위(호출자): GitHub Actions — pull_request(main) · push(main) 이벤트
+# 하위(협력 모듈): apps/api의 Gradle 검증 · apps/ai의 ruff(lint·format)·pytest · scripts/의 ruff(루트 ruff.toml)
+#                · infra/terraform의 fmt · gitleaks 비밀값 스캔
+#                · infra/terraform/ecr.tf가 만든 이미지 리포지토리
+# 워크플로우 단계: 체크아웃 -> [툴체인 고정 · 캐시 복원] -> 검증 명령 실행 -> 산출물 최신성 확인 -> 이미지 push
+#
+# BUSINESS: 여기서 도는 검증 명령은 _docs/updatable/CONVENTIONS.md 6절이 확정한 것과 **같은 문자열**이다.
+#           로컬에서만 도는 검증은 "돌렸다고 적었지만 안 돈" 상태를 만들 수 있고, 그걸 막는 것이
+#           이 파일의 존재 이유다. 명령이 갈리면 CI가 통과해도 아무것도 보증하지 않는다.
+#
+# NOTE: **배포는 하지 않는다.** 이미지를 만들어 레지스트리에 두는 데까지가 CI고, 그걸 pull해서
+#       띄우는 것은 인스턴스 부팅이 한다(ADR-003 온디맨드).
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# 같은 PR에 연달아 push하면 앞 회차를 취소한다. GitHub Free의 Actions 무료분(2,000분/월)을
+# 이미 의미 없어진 회차에 쓰지 않기 위해서다.
+#
+# NOTE: **`main` push 회차는 취소하지 않는다**(#184). 취소되면 그 커밋의 이미지가 영영 안 만들어지고,
+#       측정 회차가 가리킬 SHA 태그에 구멍이 생긴다. 검증만 도는 PR과 달리 산출물이 남는 회차다.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # --- 변경 경로 감지 (#251) ---------------------------------------------------
+  #
+  # BUSINESS: api·ai job은 무겁다(각 2~3분). 문서만 고치거나 한쪽 스택만 건드린 PR에서도
+  #           매번 둘 다 돌 이유가 없어 변경 경로로 걸러낸다.
+  #
+  # WARNING: **push에서도 항상 돈다.** 처음엔 PR에서만 돌리고(`if: pull_request`) push에서는
+  #          이 job 자체를 skip시켰는데, 그러면 이 job을 needs로 건 api·ai가 always()로
+  #          우회해도 그 뒤의 image job(needs: [api, ai, secret-scan])이 원인을 알 수 없게
+  #          조용히 skip됐다(#251 디버그 — 34924322370 등 4개 회차 연속 재현, 원인은 끝내
+  #          특정하지 못함). needs 그래프에 skipped 상태를 아예 안 만드는 쪽으로 피해 간다 —
+  #          이 job은 매번 success로 끝나고, api·ai의 if가 그 결과만 본다.
+  changes:
+    name: changed paths
+    runs-on: ubuntu-latest
+    # NOTE: dorny/paths-filter가 PR에서는 GitHub API(pulls.listFiles)로, push에서는 git
+    #       명령으로 변경 파일을 비교한다. API 경로에 pull-requests: read가 필요하고,
+    #       git 경로는 히스토리가 있어야 하므로 아래 체크아웃에 fetch-depth: 0을 준다.
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+      ai: ${{ steps.filter.outputs.ai }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            api:
+              - 'apps/api/**'
+              - '.github/workflows/ci.yml'
+            ai:
+              - 'apps/ai/**'
+              # scripts/ 아래 Python도 이 job이 린트한다(#218). 필터가 apps/ai만 보면
+              # 측정 스크립트만 고친 PR에서 lint 단계가 통째로 안 돈다.
+              - 'scripts/**'
+              - 'ruff.toml'
+              - '.github/workflows/ci.yml'
+
+  api:
+    name: api (gradlew check build)
+    needs: [changes]
+    if: github.event_name == 'push' || needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # NOTE: 러너 기본값에 기대지 않는다. 측정 회차(#35 · #38)가 회차 간 런타임 동일성을
+          #       전제로 하므로, 러너 이미지가 바뀌는 날 JDK가 조용히 올라가면 안 된다.
+          #       숫자는 build.gradle.kts 툴체인과 같아야 한다 — 다르면 Gradle이 러너가 깔아 준
+          #       JDK를 버리고 foojay로 따로 받아서, CI가 검증한 런타임과 실제 빌드 런타임이 갈린다.
+          java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            apps/api/*.gradle.kts
+            apps/api/gradle/wrapper/gradle-wrapper.properties
+
+      # WARNING: 이 단계는 러너의 Docker로 실제 postgres:18-alpine을 띄운다(Testcontainers).
+      #          H2로 대체하면 Flyway 마이그레이션이 검증 경로에서 빠져 "재기동마다 같은 스키마가
+      #          나온다"를 아무도 확인하지 않게 된다(ADR-018).
+      - name: check + build
+        working-directory: apps/api
+        # NOTE: --no-daemon이다. 잡마다 새 러너라 데몬을 남겨 둘 다음 실행이 없고,
+        #       데몬이 뜨면 로그가 두 프로세스로 갈려 실패 원인을 보기 어려워진다.
+        run: ./gradlew --no-daemon check build
+
+      # BUSINESS: `check`가 OpenAPI 스냅샷을 다시 쓴다(#108). 그 결과가 커밋과 다르면 문서가 낡은
+      #           채로 머지되려던 것이므로 여기서 막는다 — 문서 정합성이 자동으로 강제되는 유일한 자리다.
+      - name: openapi 스냅샷이 커밋과 같은지
+        run: git diff --exit-code -- _docs/updatable/generated/openapi.json
+
+  ai:
+    name: ai (ruff + pytest)
+    needs: [changes]
+    if: github.event_name == 'push' || needs.changes.outputs.ai == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            apps/ai/pyproject.toml
+            apps/ai/requirements.lock
+
+      # NOTE: apps/ai/Dockerfile과 같이 torch를 CPU 전용 인덱스에서 먼저 받는다. PyPI 기본 wheel은
+      #       리눅스에서 nvidia-* CUDA 패키지(수 GB)를 끌어와 GitHub Actions 러너 디스크를 소진한다.
+      - name: 의존성 설치
+        working-directory: apps/ai
+        run: |
+          python -m pip cache remove "*nvidia*" || true
+          python -m pip install --no-cache-dir --no-deps --index-url https://download.pytorch.org/whl/cpu "torch==2.14.0+cpu"
+          python -m pip install --no-cache-dir --no-deps -r requirements.lock
+          python -m pip install --no-cache-dir --no-build-isolation -c requirements.lock -e ".[dev]"
+          python -m pip check
+
+      - name: lint
+        working-directory: apps/ai
+        run: ruff check .
+
+      # BUSINESS: 포맷도 검사한다(#436). 빠져 있던 동안 포맷 차이가 쌓여, 손댄 파일에만
+      #           ruff format을 돌리면 무관한 변경이 diff에 섞였다.
+      - name: format
+        working-directory: apps/ai
+        run: ruff format --check .
+
+      # BUSINESS: 측정·운영 스크립트(scripts/ 아래 Python)를 같은 ruff로 본다(#218). 별도 job이
+      #           아니라 이 job에 붙인 이유는 **위에서 설치한 ruff를 그대로 쓰기 위해서**다 —
+      #           따로 설치하면 버전이 apps/ai와 갈려 "여기선 통과, 저기선 실패"가 생긴다.
+      #           규칙은 루트 ruff.toml이 apps/ai/pyproject.toml에서 상속한다.
+      - name: lint (scripts)
+        run: ruff check scripts/ && ruff format --check scripts/
+
+      # NOTE: 마커 없는 기본 실행이다. live(LLM 실호출) · model(470 MB 다운로드) · chroma(Docker)는
+      #       각각 RUN_LIVE_LLM · RUN_LOCAL_EMBEDDING · RUN_CHROMA를 요구하므로 여기서 돌지 않는다
+      #       (CONVENTIONS.md 6절).
+      - name: test
+        working-directory: apps/ai
+        run: pytest
+
+  terraform:
+    name: terraform (fmt)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '1.15.8'
+          terraform_wrapper: false
+
+      # NOTE: fmt까지만이다. init이 S3 백엔드를 읽어 AWS 자격증명을 요구하고(ADR-022),
+      #       validate는 init을 전제한다. 자격증명을 CI에 넣는 것은 이 Issue의 범위가 아니다.
+      - name: fmt
+        working-directory: infra/terraform
+        run: terraform fmt -recursive -check
+
+  secret-scan:
+    name: secret-scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # NOTE: 기본값(depth 1)이면 커밋 하나만 받아 와 히스토리 스캔이 성립하지 않는다.
+          #       pull_request에서는 merge 커밋을 받으므로 이 히스토리에 PR 커밋 전부가 들어 있다.
+          fetch-depth: 0
+
+      # NOTE: 액션 대신 릴리스 바이너리를 버전 고정해서 쓴다. 스캔 규칙집이 조용히 바뀌면
+      #       "어제는 통과하던 커밋이 오늘 막히는" 일이 생기고, 그 반대(느슨해지는 쪽)가 더 나쁘다.
+      - name: gitleaks 설치
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar -xz gitleaks
+          sudo install gitleaks /usr/local/bin/gitleaks
+
+      # BUSINESS: 탐지되면 **job을 실패시킨다.** 경고로 남기면 아무도 안 본다 — 한번 push된
+      #           비밀값은 히스토리에서 지워도 완전히 사라지지 않으므로 머지를 막는 것이 요점이다.
+      #
+      # WARNING: --redact를 뗀 채 돌리지 않는다. 실패 로그에 비밀값 원문이 그대로 박히면
+      #          Actions 로그가 두 번째 유출 경로가 된다.
+      - name: 비밀값 스캔
+        run: gitleaks git . --config .gitleaks.toml --redact --no-banner
+
+  # --- 이미지 빌드·push (#184) -------------------------------------------------
+  #
+  # BUSINESS: 저장소의 코드가 앱 인스턴스에 도달하는 유일한 경로다. 인스턴스에서 직접 빌드하지
+  #           않는 이유는 `m7i-flex.large`(2 vCPU · 8 GiB)의 메모리가 ARCHITECTURE.md 7절에서
+  #           이미 컨테이너별로 배분돼 있어서다 — Gradle 빌드를 얹으면 그 예산이 무의미해진다.
+  #           **push까지가 CI의 몫이고, 배포(pull해서 띄우기)는 인스턴스 부팅이 한다**(ADR-003).
+  image:
+    name: image (build + push to ECR)
+    # NOTE: `main` push에서만 돈다. PR에서도 돌리면 머지되지 않을 코드의 이미지가 세대 상한
+    #       (infra/terraform/ecr.tf의 ecr_retained_image_count = 3)을 잡아먹어, 정작 지금 떠
+    #       있는 버전이 밀려 나갈 수 있다.
+    # BUSINESS: 검증을 통과한 커밋만 이미지가 된다. secret-scan을 넣은 이유는 **이미지에 구워진
+    #           비밀값은 레지스트리에서 지워도 pull해 간 인스턴스에 남기 때문**이다.
+    #           terraform fmt는 넣지 않는다 — 이미지 내용과 무관한 포맷 문제로 배포 경로를 막지 않는다.
+    #
+    # WARNING: (#251) needs 목록의 changes·api·ai job 중 하나라도 이 커밋에서 skipped로
+    #          끝난 적이 있으면(과거엔 changes가 PR에서만 돌아 push에서 skipped였다) 이
+    #          job도 원인을 알기 힘들게 조용히 skip됐다. needs.<job>.result를 직접 비교하는
+    #          방식으로 고쳐보려 했지만 그마저도 재현됐고, 결국 needs 그래프에 skipped 상태
+    #          자체가 안 생기게(changes를 항상 success로 끝내게) 바꿔서 피해 갔다 — 이 job의
+    #          if는 원래대로 단순 비교다.
+    needs: [api, ai, secret-scan]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      # 이 한 줄이 OIDC 토큰 발급 권한이다. 워크플로우 기본값(contents: read)에 없으므로
+      # 이 job에서만 연다 — 다른 job에 토큰이 필요할 이유가 없다.
+      id-token: write
+
+    strategy:
+      # 한쪽이 실패해도 다른 쪽은 끝까지 간다. 두 이미지는 서로 의존하지 않는다.
+      fail-fast: false
+      matrix:
+        include:
+          - app: api
+            repository: cbnu-frontier-api
+          - app: ai
+            repository: cbnu-frontier-ai
+
+    env:
+      # NOTE: infra/terraform/variables.tf의 var.region 기본값과 같아야 한다. IAM 정책
+      #       (infra/iam/github-actions-role.json)이 aws:RequestedRegion으로 이 리전만 허용한다.
+      AWS_REGION: ap-northeast-2
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # 역할 ARN은 계정 ID를 담고 있어 저장소에 커밋하지 않는다(infra/iam/README.md).
+      # 없을 때 조용히 넘어가면 #186의 배포가 "이미지가 없다"로 실패하고 원인이 여기임을
+      # 알기 어려워지므로, 사람이 할 일을 가리키며 여기서 멈춘다.
+      - name: 역할 ARN이 등록돼 있는지
+        run: |
+          if [ -z "${{ vars.AWS_ROLE_ARN }}" ]; then
+            echo "::error::저장소 변수 AWS_ROLE_ARN이 비어 있다. infra/iam/README.md의 'GitHub Actions OIDC 역할 등록 (사람)' 절차를 먼저 한 번 수행한다."
+            exit 1
+          fi
+
+      # BUSINESS: 장기 액세스 키를 저장소에 두지 않는다. OIDC 토큰은 이 실행 단위로 발급되고
+      #           끝나면 사라진다 — 12월에 공개 저장소를 파생시키는 일정이라(CONVENTIONS.md 7절)
+      #           살아 있는 키의 개수를 늘리지 않는 쪽이 맞다.
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # NOTE: 위가 실패했을 때만 돈다. `Not authorized to perform sts:AssumeRoleWithWebIdentity`는
+      #       **토큰 검증은 통과했고 신뢰 정책의 조건만 못 맞췄다**는 뜻인데, 그 조건이 무엇과
+      #       비교됐는지는 에러에 안 나온다. 2026-09-11에 immutable subject claims 때문에 여기서
+      #       한 번 막혔다(infra/iam/README.md). 클레임 두 개를 찍어 두면 다음엔 추측할 일이 없다.
+      #
+      # WARNING: `sub`와 `aud`만 찍는다. **토큰 원문을 출력하지 않는다** — 그 자체가 자격증명이라
+      #          Actions 로그가 유출 경로가 된다.
+      - name: OIDC 클레임 확인 (실패했을 때만)
+        if: failure()
+        run: |
+          TOKEN=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN"             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          # JWT 페이로드는 base64url이고 패딩이 없다. 그대로 `base64 -d`에 넣으면 깨진다.
+          PAYLOAD=$(echo "$TOKEN" | cut -d. -f2 | tr '_-' '/+')
+          case $(( ${#PAYLOAD} % 4 )) in
+            2) PAYLOAD="$PAYLOAD==" ;;
+            3) PAYLOAD="$PAYLOAD=" ;;
+          esac
+          CLAIMS=$(echo "$PAYLOAD" | base64 -d)
+          echo "sub = $(echo "$CLAIMS" | jq -r .sub)"
+          echo "aud = $(echo "$CLAIMS" | jq -r .aud)"
+          echo "위 sub가 infra/iam/github-actions-role.json의 TrustPolicy 조건과 같은지 본다."
+
+      - name: ECR 로그인
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # BUSINESS: **태그는 커밋 SHA다.** 온디맨드로 매번 새로 뜨는 인스턴스가 "그때 무엇으로
+      #           떴는지"를 나중에 설명할 수 있어야 한다 — 측정 회차 스냅샷의 입력이다
+      #           (ARCHITECTURE.md 8절). `latest`는 편의용이고, 회차 기록이 기대는 건 SHA 쪽이다.
+      #
+      # NOTE: buildx 캐시를 쓰지 않는다. GitHub Actions 캐시는 저장소당 10 GB인데 두 이미지가
+      #       합쳐 약 2.8 GB라 회차마다 서로를 밀어내고, 레지스트리 캐시는 ECR 스토리지를 늘려
+      #       위 세대 상한이 지키려던 것을 도로 무너뜨린다. 빌드 시간이 실제로 문제가 되면 그때 붙인다.
+      - name: 빌드 · push (${{ matrix.repository }})
+        working-directory: apps/${{ matrix.app }}
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ matrix.repository }}
+        run: |
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"

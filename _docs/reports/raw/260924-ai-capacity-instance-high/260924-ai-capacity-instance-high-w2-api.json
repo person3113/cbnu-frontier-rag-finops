@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "label": "instance-high-w2-api",
+    "target": "api",
+    "seconds": 30,
+    "procs": 2,
+    "started_at": "2026-09-24T01:31:47+00:00",
+    "config": [
+      "recommendation_embedding_config_info{backend=\"stub\",max_concurrency=\"2\"} 1.0",
+      "recommendation_llm_config_info{provider=\"stub\",stub_latency_ms=\"1100\"} 1.0"
+    ]
+  },
+  "levels": [
+    {
+      "target": "api",
+      "concurrency": 160,
+      "window_s": 25.0,
+      "completed": 3176,
+      "tps": 127.0,
+      "labels": {
+        "ANSWERED": 879,
+        "DEGRADED:AI_PATH_FAILED": 2297
+      },
+      "client_mean_ms": 1259.5,
+      "p50_ms": 1197.9,
+      "p95_ms": 3936.7,
+      "p99_ms": 6775.6,
+      "ai_handled": -574,
+      "ai_handler_mean_ms": 1599.6,
+      "outside_handler_ms": -340.2,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.43,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 240,
+      "window_s": 25.0,
+      "completed": 1958,
+      "tps": 78.3,
+      "labels": {
+        "ANSWERED": 1958
+      },
+      "client_mean_ms": 3083.7,
+      "p50_ms": 3101.5,
+      "p95_ms": 3708.7,
+      "p99_ms": 4013.9,
+      "ai_handled": 1968,
+      "ai_handler_mean_ms": 1892.7,
+      "outside_handler_ms": 1191.0,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.28,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 320,
+      "window_s": 25.0,
+      "completed": 1934,
+      "tps": 77.4,
+      "labels": {
+        "ANSWERED": 1934
+      },
+      "client_mean_ms": 4185.9,
+      "p50_ms": 4232.6,
+      "p95_ms": 5537.3,
+      "p99_ms": 6329.4,
+      "ai_handled": -7,
+      "ai_handler_mean_ms": -157998.2,
+      "outside_handler_ms": 162184.1,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.29,
+      "generator_procs": 2
+    },
+    {
+      "target": "api",
+      "concurrency": 400,
+      "window_s": 25.0,
+      "completed": 1430,
+      "tps": 57.2,
+      "labels": {
+        "ANSWERED": 1421,
+        "DEGRADED:AI_PATH_FAILED": 9
+      },
+      "client_mean_ms": 6919.6,
+      "p50_ms": 6094.2,
+      "p95_ms": 14175.3,
+      "p99_ms": 17072.2,
+      "ai_handled": 683,
+      "ai_handler_mean_ms": 2034.0,
+      "outside_handler_ms": 4885.6,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {},
+      "generator_cores": 0.78,
+      "generator_procs": 2
+    }
+  ]
+}

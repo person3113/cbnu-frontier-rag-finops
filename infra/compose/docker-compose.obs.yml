@@ -1,0 +1,82 @@
+# 시계열 관측 배치 — Prometheus · Grafana를 **측정 대상 밖의 인스턴스**에 올린다(#414 · ADR-039).
+#
+# 상위(호출자): infra/terraform/obs-user-data.sh.tftpl (부팅이 S3에서 받아 `docker compose ... up -d`)
+# 하위(협력 모듈): infra/terraform/obs.tf(인스턴스 · 파일 목록 · 고정 사설 IP),
+#                  infra/compose/obs/(스크레이프 설정 · Grafana 프로비저닝 · 대시보드),
+#                  scripts/ops/start-obs.ps1(기동), scripts/ops/obs-ui.ps1(SSM 포트 포워딩)
+# 워크플로우 단계: 앞단·앱·AI 기동 -> [관측 기동 · 이미지 pull] -> 진단 회차 -> 관측 정지
+#
+# **이 파일은 `docker-compose.yml`을 겹쳐 쓰지 않는다.** docker-compose.loadgen.yml과 같은 이유다 —
+# 공통 파일과 공유하는 서비스가 하나도 없다.
+#
+# BUSINESS: **이 스택은 판정 회차(`K-1`~`K-3` · `K-7`)에 띄우지 않는다**(ADR-039 결정 3 ·
+#           contracts/load-test.md 10절). 진단 회차에서만 뜬다.
+#
+# BUSINESS: **스크레이프는 이 인스턴스가 밖에서 pull한다.** 앱 · AI 쪽에는 에이전트도 계측 코드도 더하지
+#           않는다 — 이미 열려 있는 엔드포인트(`/actuator/prometheus` · `/internal/metrics`)를
+#           읽을 뿐이라 측정 대상의 코드가 1차와 같다.
+#
+# 이미지는 **arm64 매니페스트가 있는 태그로 고정한다**(2026-10-05 `docker manifest inspect` 확인).
+# 최신(`latest`)을 받으면 회차마다 다른 버전이 같은 설정을 해석한다 — loadgen compose와 같은 규약이다.
+# pull은 **앞단 NAT을 타므로 회차 시작 전에** 끝난다 — 이 인스턴스의 부팅 스크립트가 pull과 `up`까지
+# 마치고 기록을 남긴 뒤에만 회차를 시작한다(scripts/ops/start-obs.ps1이 그 기록을 기다린다).
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      # BUSINESS: **보존은 일 단위, 용량은 상한을 건다**(ADR-039 결정 2). 회차 하나가 10분이라 이틀이면
+      #           진단 회차 몇 번을 다시 볼 수 있고, 8 GB 루트 디스크에서 TSDB가 먼저 차는 일을
+      #           `size`가 막는다 — 둘 중 먼저 닿는 쪽에서 오래된 블록부터 지워진다.
+      - "--storage.tsdb.retention.time=2d"
+      - "--storage.tsdb.retention.size=1GB"
+
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+    # 호스트로 올리는 이유는 부팅 스크립트가 `localhost:9090`으로 준비 · 대상 상태를 확인하기 위해서다.
+    # 밖에서 닿는 것은 아니다 — `obs` SG에 인바운드가 없다(network.tf).
+    ports:
+      - "9090:9090"
+
+    # **2 GiB 중 0.64 GiB까지만 준다.** 상한을 걸어 두면 시리즈가 늘어 포화할 때 OOM으로 눈에 띄고,
+    # 안 걸면 호스트가 스왑 없이 죽어 Grafana도 같이 사라진다(ADR-039 "남은 위험"의 시리즈 수 상한 짝).
+    mem_limit: 640m
+
+  grafana:
+    image: grafana/grafana:12.2.0
+    restart: unless-stopped
+
+    depends_on:
+      - prometheus
+
+    environment:
+      # BUSINESS: **로그인 없이 연다.** 콘솔은 SSM 포트 포워딩을 띄운 사람의 노트북에서만 닿고
+      #           (Public IP도 인바운드도 없다) 이 저장소에 넣을 비밀값이 없어야 한다. 비밀번호를
+      #           정하면 SSM 파라미터나 `.env`로 심어야 하고, 그건 이 인스턴스가 읽을 이유가 없는 값이다.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      # 외부로 나가는 호출을 끈다 — 앞단 NAT을 타는 트래픽이고, 진단에 필요 없다.
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+
+    ports:
+      - "3000:3000"
+
+    mem_limit: 384m
+
+volumes:
+  prometheus-data:
+  grafana-data:

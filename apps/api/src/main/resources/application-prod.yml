@@ -1,0 +1,19 @@
+# 운영 프로파일에서만 다른 값. 지금 여기 있는 것은 대외 API 문서의 노출 범위 하나다 (#108).
+#
+# BUSINESS: 운영에서는 /swagger-ui 와 /v3/api-docs 를 끈다. 세 가지 이유다.
+#   1. 제출·평가에 필요한 산출물은 이미 저장소에 있다 — _docs/updatable/generated/openapi.json.
+#      배포가 온디맨드라(ADR-003) 평가 시점에 서버가 안 떠 있을 수 있고, 그래서 문서의 근거를
+#      "떠 있는 서버"에 두지 않는다. 서버를 켜 둘 이유가 문서 때문일 필요가 없다.
+#   2. 문서 경로는 SecurityFilterChain 밖이다. config/SecurityConfig 가 체인을 /api/auth/** 로
+#      좁혀 뒀으므로(ADR-008) 이 경로들은 인증 없이 열린다. 앞단 인스턴스가 Public IP 하나를
+#      들고 있는 구성(ARCHITECTURE.md 1절)에서 켜 두면 그대로 외부 노출이다.
+#   3. Spring 몫 메모리 예산이 컨테이너 2.0 GiB 다(ARCHITECTURE.md 7절). swagger-ui 정적
+#      리소스와 문서 조립이 측정 회차(#35)와 같은 인스턴스에 얹힐 이유가 없다.
+#
+# NOTE: 끄는 자리를 프로파일로 둔 이유는 로컬·시연(#41)에서는 켜져 있어야 하기 때문이다.
+#       compose 의 SPRING_PROFILES_ACTIVE 기본값은 local 이라, 이 파일은 배포에서만 적용된다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

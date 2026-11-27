@@ -1,0 +1,118 @@
+{
+  "capturedAt": "2026-11-07T09:28:15Z",
+  "issue": 460,
+  "region": "ap-northeast-2",
+  "novemberGrossAfterCeUsd": 4.924032962,
+  "dailyGrossUsd": {
+    "2026-11-01": 1.4009530202,
+    "2026-11-02": 0.1364121255,
+    "2026-11-03": 0.1364130255,
+    "2026-11-04": 0.1364171255,
+    "2026-11-05": 2.2626754123,
+    "2026-11-06": 0.851162253,
+    "2026-11-07": 0.0
+  },
+  "rawCostExplorer": {
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-11-01",
+          "End": "2026-11-02"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "1.4009530202",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-02",
+          "End": "2026-11-03"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0.1364121255",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-03",
+          "End": "2026-11-04"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0.1364130255",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-04",
+          "End": "2026-11-05"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0.1364171255",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-05",
+          "End": "2026-11-06"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "2.2626754123",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-06",
+          "End": "2026-11-07"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0.851162253",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-07",
+          "End": "2026-11-08"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      }
+    ],
+    "DimensionValueAttributes": []
+  }
+}

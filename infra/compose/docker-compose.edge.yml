@@ -1,0 +1,58 @@
+# 앞단 인스턴스 스택 — **Nginx 단독**(#187).
+#
+# 상위(호출자): infra/terraform/edge-user-data.sh.tftpl (부팅이 이 파일을 쓰고 `up -d`)
+# 하위(협력 모듈): nginx/nginx.conf.template(설정), 앱 인스턴스의 Spring(8080)
+# 워크플로우 단계: 앞단 Spot 기동 -> NAT 켜기 -> [이 스택으로 Nginx 기동] -> 공개 진입점 개통
+#
+# BUSINESS: **여기에 앱 컨테이너를 올리지 않는다.** 올리는 순간 Spring·FastAPI·Redis가 앞단과
+#           함께 Public Subnet에 놓이고, "코어 시스템은 Private Subnet에 격리"
+#           (ARCHITECTURE.md 1절 · `K-6`의 서술 근거)가 이름만 남는다.
+#
+# **`docker-compose.yml`을 겹쳐 쓰지 않는다.** app / broker override와 달리 공통 파일과 공유할
+# 서비스가 하나도 없어서다 — 이 파일 단독으로 완결이다.
+#
+# 로컬에서 설정 문법만 확인할 때(앱이 없어도 된다):
+#
+#   cd infra/compose
+#   APP_UPSTREAM=127.0.0.1:8080 docker compose -f docker-compose.edge.yml run --rm nginx nginx -t
+
+services:
+  nginx:
+    # NOTE: 앞단은 `t4g.small`(Graviton, arm64)이라 arm64 매니페스트가 없는 이미지는 기동조차
+    #       안 된다. 공식 이미지는 제공한다 — 2026-09-12 `docker manifest inspect
+    #       nginx:1.29-alpine`으로 확인했다. 태그를 고정하는 이유는 측정 회차 간 동일성이다
+    #       (CONVENTIONS.md 6절): `latest`로 두면 회차마다 다른 프록시가 같은 부하를 받는다.
+    image: nginx:1.29-alpine
+    ports:
+      # 이 프로젝트에서 인터넷에 열리는 유일한 포트다(network.tf `edge_http`).
+      - "80:80"
+    environment:
+      # 앱 인스턴스의 고정 사설 IP + Spring 포트. 부팅 스크립트가 `/opt/edge/.env`에 적어 준다.
+      APP_UPSTREAM: ${APP_UPSTREAM:?APP_UPSTREAM 이 필요하다. 부팅 스크립트가 network.tf 의 app_private_ip 로 만든다}
+      # 템플릿 결과를 `conf.d`가 아니라 `/etc/nginx/nginx.conf`로 쓰게 한다. conf.d에 얹으면
+      # 이미지 기본 `default.conf`의 default server와 80번 포트가 겹쳐 기동이 실패한다.
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      # 치환 대상을 `APP_`으로 시작하는 변수로 좁힌다. 안 좁히면 환경에 우연히 같은 이름이
+      # 있을 때 설정 안의 Nginx 변수(`$host` 등)까지 빈 문자열로 치환될 수 있다.
+      NGINX_ENVSUBST_FILTER: "^APP_"
+    volumes:
+      # 읽기 전용은 **templates 쪽만**이다. 엔트리포인트가 `/etc/nginx/nginx.conf`를 새로
+      # 쓰므로 그쪽을 마운트해 잠그면 기동이 실패한다.
+      - ./nginx:/etc/nginx/templates:ro
+    # BUSINESS: **이 인스턴스는 Private Subnet의 NAT 겸용이기도 하다**(ADR-021). 프록시 버퍼가
+    #           2 GiB를 다 먹으면 진입점만 죽는 게 아니라 Private 전체의 아웃바운드가 같이
+    #           끊긴다. 7절의 컨테이너 예산 표에 앞단 줄은 없지만(앱·브로커만 있다) 상한을
+    #           비워 두지 않는 이유가 이것이다.
+    mem_limit: 256m
+    healthcheck:
+      # 앱과 무관하게 앞단만 본다. `/`로 치면 앱이 없을 때 503이라 앞단이 unhealthy로 뜬다.
+      #
+      # NOTE: `localhost`가 아니라 `127.0.0.1`이다. 설정이 `listen 80`(IPv4)뿐인데 컨테이너
+      #       안에서 `localhost`는 `::1`을 먼저 잡아, busybox wget이 "Connection refused"로
+      #       떨어진다 — 2026-09-12 실제로 그렇게 unhealthy가 났다.
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped

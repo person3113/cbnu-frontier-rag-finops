@@ -1,0 +1,77 @@
+{
+  "specVersion": "v0.30-zero-think-arrival",
+  "manifest": "_docs/reports/raw/261113-zero-manifest-m8.json",
+  "manifestSha256": "59f607020a1054ea489c6319196d2ae5011dda6e5abc08b4bf2f9b3dc717bd14",
+  "validationScriptSha256": "73fc16f1153fdb372868b629431e434b649ec1e45a861b3f53c3f4f7da269fe0",
+  "pilotSelection": "261113-zero-r2-arrival-pilot/selection.json",
+  "pilotOriginalReplay": [
+    {
+      "rate": 50,
+      "count": 500,
+      "rawSha256": "bf5960a84017678c43cc9bc631625f1e1eb9bb3e6ba88ece069b830923816b5d"
+    },
+    {
+      "rate": 150,
+      "count": 1500,
+      "rawSha256": "3a611d165cfc62dad89e80a4af745303efa25dd4689c65607efdc871c80c1efd"
+    },
+    {
+      "rate": 300,
+      "count": 2700,
+      "rawSha256": "260db51722afc01db090ce005050c825c986eaf415f48423f55d24b92901be87"
+    }
+  ],
+  "pilotRequests": 4700,
+  "selectedRate": 300,
+  "thinkMs": 0,
+  "aiFixedDelayMs": 1100,
+  "circuitEnabled": false,
+  "inputChecksBeforeAndAfterPassed": true,
+  "hostChecks": {
+    "app": {
+      "minimumAvailableRatio": 0.8180204034110071,
+      "sourceSha256": "8b9a0a60f57339823518dd2dec226cbfa8b34f44afd63908a00e99858c0dd675"
+    },
+    "ai": {
+      "minimumAvailableRatio": 0.7524229795720093,
+      "sourceSha256": "34513fa726f6b5602650f8c83908fd0da79c41e6708cdc3aa5de064918c425ab"
+    },
+    "agent": {
+      "minimumAvailableRatio": 0.8390039117428988,
+      "sourceSha256": "ce58bcfbe202c5e20dee6deb9ca5dbbaebc653200077359fc90b3ed2e8335977"
+    },
+    "controller": {
+      "minimumAvailableRatio": 0.6899036126096183,
+      "sourceSha256": "900abe3f6314a29e29a48830fb45eeeeb2d7d736f49785c69705d3a9f99dc69e"
+    }
+  },
+  "oomRestartContainerAndMemoryChecksPassed": true,
+  "cleanupExit": 0,
+  "finalRunningOrPendingInstances": [],
+  "mainRoundKeys": [
+    "dx-blocking-t100-rps300-obs1-imp0-r1",
+    "dx-blocking-t200-rps300-obs1-imp0-r1",
+    "dx-blocking-t400-rps300-obs1-imp0-r1",
+    "dx-blocking-t800-rps300-obs1-imp0-r1",
+    "dx-blocking-t1600-rps300-obs1-imp0-r1",
+    "dx-inmemory-t100-p40-rps300-obs1-imp0-r1",
+    "dx-inmemory-t200-p40-rps300-obs1-imp0-r1",
+    "dx-inmemory-t400-p40-rps300-obs1-imp0-r1",
+    "dx-inmemory-t800-p40-rps300-obs1-imp0-r1",
+    "dx-inmemory-t1600-p40-rps300-obs1-imp0-r1",
+    "dx-kafka-t100-p40-rps300-obs1-imp0-r1",
+    "dx-kafka-t200-p40-rps300-obs1-imp0-r1",
+    "dx-kafka-t400-p40-rps300-obs1-imp0-r1",
+    "dx-kafka-t800-p40-rps300-obs1-imp0-r1",
+    "dx-kafka-t1600-p40-rps300-obs1-imp0-r1",
+    "dx-blocking-tvirt-rps300-obs1-imp0-r1"
+  ],
+  "sequentialBudgetAndPowerShellDryRunPassed": true,
+  "seventeenthRoundRejected": true,
+  "mainRequestsUpperFor16Rounds": 4176016,
+  "mainRoundsExecuted": 0,
+  "environment": {
+    "TF_VAR_availability_zone": "ap-northeast-2b"
+  },
+  "limitation": "Short rate-selection pilot only; no sustained 870-second run or cross-method performance claim."
+}

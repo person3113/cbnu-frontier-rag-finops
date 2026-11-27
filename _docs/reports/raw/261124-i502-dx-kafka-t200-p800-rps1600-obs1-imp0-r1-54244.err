@@ -1,0 +1,14 @@
+브로커 배포 실패: topics-incomplete
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\start-stack.ps1:427 char:36
++ ... $RequireHealthy) { throw "브로커 배포 실패: $($brokerRecord.deployStatus)" }
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (브로커 배포 실패: topics-incomplete:String) [], RuntimeException
+    + FullyQualifiedErrorId : 브로커 배포 실패: topics-incomplete
+ 
+powershell 실패:1
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\run-arrival-round.ps1:38 char:106
++ ... guments;if ($LASTEXITCODE -ne 0) {throw "$Command 실패:$LASTEXITCODE"}}
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (powershell 실패:1:String) [], RuntimeException
+    + FullyQualifiedErrorId : powershell 실패:1
+ 

@@ -1,0 +1,10 @@
+﻿{
+    "manifestSha256":  "0c8c3ffcbf1098ac524ef0757dd837676742a0f53bf763e66ac5a7739edcf659",
+    "summarySha256":  "1c8d67a264f8f99e8fd9390614833cbb27f23dd567ea18cb0e4baa8e9cc5eb58",
+    "utc":  "2026-11-14T10:05:01.1461310Z",
+    "stamp":  "261114",
+    "doneSha256":  "411ea53ab2b59e911708bff85212321ffb654bee8bf763e0de11531f67760580",
+    "folder":  "_docs/reports/raw/261114-arrival-dx-blocking-t1600-rps300-obs1-imp0-r1",
+    "key":  "dx-blocking-t1600-rps300-obs1-imp0-r1",
+    "promSha256":  "4c114a29256ba337b8e29acdc0b02e2a17f814cb2a4d7e0c69b217b2f6867be7"
+}

@@ -1,0 +1,70 @@
+﻿{
+    "issue":  289,
+    "createdAt":  "2026-10-22T15:26:53.7391213Z",
+    "decision":  "ADR-043",
+    "specVersion":  "v0.28-retrieval-region-filter",
+    "imageTag":  "b9bd5ed801394a982dd0f13224737f1f0b47f28d",
+    "images":  {
+                   "api":  "sha256:7a9e30f20f52d4355aa994e9841579f902ea5840fe0a8b65ccf01601b842a875",
+                   "ai":  "sha256:bf740d2e7ae413dfffae9761cab1d44f9c4312751a4100932bea330bd03b9922"
+               },
+    "corpusChunks":  25991,
+    "inputs":  [
+                   {
+                       "sha256":  "475a8fca973712bf5ef2281036e3a6408f7db6b0335cf837e1aa9777642e8d1c",
+                       "file":  "data/chunks/cultural-events.jsonl"
+                   },
+                   {
+                       "sha256":  "7e9cbc72a92bf205c7421a20b23b94d1b3d0f1ff00f1b5b5d26e83451e5f2881",
+                       "file":  "data/chunks/tourist-spots.jsonl"
+                   },
+                   {
+                       "sha256":  "8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1",
+                       "file":  "scripts/measure/queries/load-queries.txt"
+                   },
+                   {
+                       "sha256":  "a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9",
+                       "file":  "scripts/measure/ngrinder/recommendation-load.groovy"
+                   }
+               ],
+    "cost":  {
+                 "currency":  "KRW",
+                 "spotEstimateAllSixHostsPerHourKrw":  140,
+                 "octoberUsageUsd":  0.4359068877,
+                 "monthlyCapKrw":  30000,
+                 "maxHours":  4,
+                 "usdToKrw":  1400,
+                 "usageEstimated":  true,
+                 "lookupUsd":  0.01,
+                 "maxAdditionalKrw":  4000,
+                 "spotHourlyUsd":  {
+                                       "m7i-flex.large":  0.0266,
+                                       "t4g.small":  0.0027,
+                                       "c7i-flex.large":  0.0138
+                                   },
+                 "usagePeriodEndExclusive":  "2026-10-23",
+                 "onDemandConservativePerHourKrw":  1000
+             },
+    "load":  {
+                 "durationSeconds":  870,
+                 "rounds":  6,
+                 "parallelism":  [
+                                     3,
+                                     6,
+                                     12
+                                 ],
+                 "automaticRetries":  0,
+                 "maxMainRequests":  2094000,
+                 "minimumThinkSeconds":  2.5,
+                 "implementations":  [
+                                         "inmemory",
+                                         "kafka"
+                                     ],
+                 "maxRequestsPerRound":  349000,
+                 "maxPaidLlmCalls":  0,
+                 "vusers":  1000,
+                 "smokeMaxRequests":  1000,
+                 "maxPreflightRequests":  5000,
+                 "maxTotalHttpRequests":  2100000
+             }
+}

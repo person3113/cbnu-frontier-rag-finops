@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-11-07T04:14:00Z",
+  "region": "ap-northeast-2",
+  "availabilityZone": "ap-northeast-2b",
+  "spotPricesUsdPerHour": {
+    "m7i-flex.large": 0.0381,
+    "c7i-flex.large": 0.03,
+    "t4g.small": 0.0067
+  },
+  "onDemandPricesUsdPerHour": {
+    "m7i-flex.large": 0.11771,
+    "c7i-flex.large": 0.09576,
+    "t4g.small": 0.0208,
+    "publicIpv4InUse": 0.005,
+    "ebsGp3PerGbMonth": 0.0912
+  },
+  "stackRateUsdPerHour": {
+    "onDemandWithoutBroker": 0.46147,
+    "onDemandWithBroker": 0.55873,
+    "spotWithoutBroker": 0.16275,
+    "spotWithBroker": 0.19425
+  }
+}

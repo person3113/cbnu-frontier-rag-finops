@@ -1,0 +1,71 @@
+# 브로커 인스턴스 override — Private Subnet의 `c7i-flex.large` 한 대에 **Kafka만** 올린다(#197).
+#
+# 상위(호출자): infra/terraform/broker-user-data.sh.tftpl (부팅이 S3에서 받아 `docker compose ... up -d`)
+# 하위(협력 모듈): docker-compose.yml(kafka · kafka-init 정의 · heap · mem_limit),
+#                  infra/terraform/broker.tf(인스턴스 · 고정 사설 IP), docker-compose.app.yml(붙는 쪽)
+# 워크플로우 단계: 앞단 기동 -> 앱 인스턴스 기동 -> [브로커 기동] -> 앱 Spring이 EXTERNAL 리스너로 붙는다
+#
+# **이 파일은 `docker-compose.yml`을 대체하지 않고 겹쳐 쓴다.** 항상 두 개를 함께 준다:
+#
+#   docker compose --env-file /opt/broker/.env --profile kafka \
+#     -f docker-compose.yml -f docker-compose.broker.yml up -d
+#
+# BUSINESS: **`K-7`이 재는 대상이 이 인스턴스 위에 혼자 있어야 한다.** 브로커와 무언가를 함께
+#           두면 2차 측정의 CPU·I/O가 무엇의 몫인지 나눌 수 없고, 그러면 "전환 개선 폭"이
+#           파티션의 효과인지 동거인의 소음인지 설명할 수 없다(ARCHITECTURE.md 7절
+#           "왜 브로커 인스턴스에는 Kafka만 두나"). 다중 Redis 노드(#143)도 여기가 아니라
+#           앱 인스턴스다.
+#
+# BUSINESS: **heap과 `mem_limit`을 여기 다시 적지 않는다.** ARCHITECTURE.md 7절 브로커 표
+#           (Kafka JVM 1.5 GiB / OS·Docker 0.5 GiB / 페이지 캐시 몫 2.0 GiB)를 집행하는 자리는
+#           공통 파일 하나다 — docker-compose.app.yml과 같은 규약이고, 두 벌이 되면 한쪽만
+#           바뀌는 날 배포된 상한과 문서가 조용히 어긋난다.
+
+services:
+  # BUSINESS: **다섯 서비스를 `!reset`으로 지운다.** 공통 파일은 앱 인스턴스 배치도 겹쳐 쓰는
+  #           정의 모음이라, 지우지 않으면 `up -d` 한 번에 Spring·FastAPI·Chroma·PostgreSQL·
+  #           Redis가 이 인스턴스에 같이 뜬다 — 4 GiB에 8 GiB 배치를 올리는 것이고 위의
+  #           "Kafka만 둔다"가 그 자리에서 깨진다. `up -d`에 서비스 이름을 나열하는 방식으로도
+  #           같은 결과가 되지만, 그러면 **배치가 파일이 아니라 부팅 스크립트의 인자에만 있게
+  #           된다** — 무엇이 올라가는지는 여기서 읽혀야 한다(docker-compose.app.yml 말미).
+  ai: !reset null
+  api: !reset null
+  chroma: !reset null
+  postgres: !reset null
+  redis-0: !reset null
+  redis-1: !reset null
+  redis-2: !reset null
+
+  kafka:
+    environment:
+      # BUSINESS: **Kafka 구성에서 가장 자주 틀리는 자리다**(#197 완료 조건). 브로커는 부트스트랩
+      #           요청에 "나에게 붙을 주소"를 되돌려주고, 클라이언트는 그 주소로 다시 붙는다.
+      #           공통 파일의 기본값(`localhost`)이 그대로 나가면 **앱 인스턴스의 Spring이
+      #           자기 자신에게 붙으려 한다** — 로컬에서는 되고 배포에서만 안 되는 전형적인
+      #           증상이다. 그래서 여기서 `:?`로 요구한다. 값은 부팅 스크립트가 브로커의 고정
+      #           사설 IP(`network.tf`의 `broker_private_ip`)로 채운다.
+      #
+      # **PLAINTEXT는 `kafka:9092` 그대로 둔다.** 같은 호스트의 `kafka-init`과 브로커 자신의
+      # 헬스체크가 그 리스너로 붙으므로, 여기까지 인스턴스 IP로 바꾸면 컨테이너가 자기
+      # 호스트의 발행 포트로 되돌아 나가는 헤어핀이 된다. 인스턴스 경계를 넘는 쪽만
+      # EXTERNAL이다 — 공통 파일이 리스너를 둘로 나눠 둔 이유가 이것이다.
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://${KAFKA_EXTERNAL_HOST:?KAFKA_EXTERNAL_HOST 가 필요하다. 부팅 스크립트가 broker.tf 의 broker_private_ip 로 만든다}:29092
+    ports:
+      # BUSINESS: **인스턴스 경계를 넘어오는 유일한 포트다.** 앱 인스턴스의 Spring이 여기로
+      #           붙는다(`docker-compose.app.yml`의 `api` 8080과 같은 규약 — 컨테이너 네트워크
+      #           안에만 있으면 다른 인스턴스에서는 닿지 않는다). 밖에서 못 들어오는 것은
+      #           여기가 아니라 망이 막는다 — 브로커 인스턴스에는 Public IP가 없고(broker.tf),
+      #           앱 SG의 인바운드는 앞단 SG와 같은 SG에서 오는 것뿐이다(network.tf).
+      #
+      # **9092가 아니라 29092다.** 9092는 PLAINTEXT 리스너이고 자기 주소를 `kafka:9092`로
+      # 광고하므로, 다른 인스턴스가 그 포트로 붙으면 풀 수 없는 이름을 되돌려받는다.
+      - "29092:29092"
+
+  # 요청 · reply · DLQ 토픽을 만들고 끝나는 일회성 컨테이너다(공통 파일). **파티션 수는 앱
+  # 인스턴스의 컨슈머 동시성과 같아야 하고**(contracts/queue.md 6절) 두 값이 같은 환경변수
+  # 하나(`RECOMMENDATION_DISPATCH_PARALLELISM`)를 읽는다 — 배포에서는 그 값을 SSM이 아니라
+  # Terraform이 두 인스턴스에 같은 값으로 넣는다(`ssm.tf` · `broker.tf`의 `dispatch_parallelism`).
+  #
+  # 여기서 바꾸는 것이 없어도 키를 적어 두는 이유는 위 `!reset` 목록과 같다 — 이 인스턴스에
+  # 무엇이 올라가는지가 파일에서 읽혀야 한다.
+  kafka-init: {}

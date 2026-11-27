@@ -1,0 +1,58 @@
+﻿create -> 200 {
+  "id" : 3,
+  "createdAt" : 1792773588845,
+  "createdBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    "email" : "ngrinder-admin@naver.com"
+  },
+  "lastModifiedAt" : 1792773588845,
+  "lastModifiedBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    
+test id=3
+[   22s] status=TESTING
+[   44s] status=TESTING
+[   66s] status=TESTING
+[   88s] status=TESTING
+[  110s] status=TESTING
+[  132s] status=TESTING
+[  154s] status=TESTING
+[  176s] status=TESTING
+[  198s] status=TESTING
+[  220s] status=TESTING
+[  242s] status=TESTING
+[  264s] status=TESTING
+[  286s] status=TESTING
+[  308s] status=TESTING
+[  330s] status=TESTING
+[  353s] status=TESTING
+[  375s] status=TESTING
+[  397s] status=TESTING
+[  419s] status=TESTING
+[  441s] status=TESTING
+[  463s] status=TESTING
+[  485s] status=TESTING
+[  507s] status=TESTING
+[  529s] status=TESTING
+[  551s] status=TESTING
+[  573s] status=TESTING
+[  595s] status=TESTING
+[  617s] status=TESTING
+[  639s] status=TESTING
+[  661s] status=TESTING
+[  683s] status=TESTING
+[  705s] status=TESTING
+[  727s] status=TESTING
+[  750s] status=TESTING
+[  772s] status=TESTING
+[  794s] status=TESTING
+[  816s] status=TESTING
+[  838s] status=TESTING
+[  860s] status=TESTING
+[  882s] status=FINISHED
+요약 -> C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261024-ngrinder-kafka-c-vu1000.json
+최종 status=FINISHED · The test is successfully finished.

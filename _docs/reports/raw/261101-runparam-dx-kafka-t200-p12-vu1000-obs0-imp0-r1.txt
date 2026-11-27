@@ -1,0 +1,5 @@
+RUN_PARAM 줄 없음 — 워커 로그 회전으로 앞부분이 잘렸다
+scriptName=recommendation-load.groovy scriptRevision=3
+param=targetUrl=http://15.165.49.148/api/v1/recommendations,thinkTimeMs=3000,runKey=dx-kafka-t200-p12-vu1000-obs0-imp0-r1,parallelism=12
+local_sha256 load-queries.txt=8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1
+local_sha256 recommendation-load.groovy=ec60de404d4af5a00fe37b2524f62767fcae409111570e3decea1b4e547f8dc4

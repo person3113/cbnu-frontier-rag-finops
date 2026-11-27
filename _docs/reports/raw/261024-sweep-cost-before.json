@@ -1,0 +1,58 @@
+﻿{
+    "GroupDefinitions":  [
+                             {
+                                 "Type":  "DIMENSION",
+                                 "Key":  "RECORD_TYPE"
+                             }
+                         ],
+    "ResultsByTime":  [
+                          {
+                              "TimePeriod":  {
+                                                 "Start":  "2026-10-01",
+                                                 "End":  "2026-10-24"
+                                             },
+                              "Total":  {
+
+                                        },
+                              "Groups":  [
+                                             {
+                                                 "Keys":  [
+                                                              "Credit"
+                                                          ],
+                                                 "Metrics":  {
+                                                                 "UnblendedCost":  {
+                                                                                       "Amount":  "-0.5729866112",
+                                                                                       "Unit":  "USD"
+                                                                                   }
+                                                             }
+                                             },
+                                             {
+                                                 "Keys":  [
+                                                              "Tax"
+                                                          ],
+                                                 "Metrics":  {
+                                                                 "UnblendedCost":  {
+                                                                                       "Amount":  "0",
+                                                                                       "Unit":  "USD"
+                                                                                   }
+                                                             }
+                                             },
+                                             {
+                                                 "Keys":  [
+                                                              "Usage"
+                                                          ],
+                                                 "Metrics":  {
+                                                                 "UnblendedCost":  {
+                                                                                       "Amount":  "0.5729864785",
+                                                                                       "Unit":  "USD"
+                                                                                   }
+                                                             }
+                                             }
+                                         ],
+                              "Estimated":  true
+                          }
+                      ],
+    "DimensionValueAttributes":  [
+
+                                 ]
+}

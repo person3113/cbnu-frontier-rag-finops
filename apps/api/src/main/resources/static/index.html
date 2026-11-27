@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<!--
+  이 파일은 추천 API를 사람이 눈으로 확인하는 정적 시연 화면입니다. 서버 코드가 아니라
+  앱 인스턴스가 함께 서빙하는 리소스 한 장이고, 빌드 도구 없이 이 파일만으로 동작합니다.
+
+  상위(호출자): 브라우저 (Nginx `location /` -> Spring 정적 리소스 핸들러)
+  하위(협력 모듈): POST /api/v1/recommendations (contracts/recommend-public-api.md)
+  워크플로우 단계: [질문 입력] -> 추천 API 호출 -> outcome 분기 렌더 -> 개발 패널에 응답시간 기록
+
+  BUSINESS: **이 화면은 공개 응답에 실제로 있는 필드와 브라우저가 잰 시간만 표시합니다.**
+  `meta`(프로바이더·토큰·`fallbackUsed`)는 계약상 밖으로 나오지 않고, 캐시 히트 여부도
+  응답에 드러나지 않습니다 — 히트와 미스가 같은 본문을 낸다는 것이 `S-06`의 실질이라서입니다
+  (contracts/recommend-public-api.md 7·8절). 그래서 캐시 효과를 `HIT` 배지로 적지 않고
+  **같은 질문 1회차·2회차의 응답시간 차이**로 보여줍니다. 배지는 서버의 주장이지만
+  시간 차이는 보는 사람이 직접 판정할 수 있습니다.
+
+  NOTE: 측정 경로에 영향을 주지 않습니다. 정적 리소스 핸들러는 `@RequestMapping`보다 뒤에
+  잡히고, 부하 회차(nGrinder)는 엔드포인트를 직접 호출합니다.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어디갈래 · 충청 여행 추천</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #e3e6ea;
+    --text: #1b1f24;
+    --muted: #6b7280;
+    --accent: #2f6f4f;
+    --accent-weak: #eaf3ee;
+    --warn: #8a5a00;
+    --warn-weak: #fdf3e0;
+    --danger: #b42318;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  }
+
+  main { max-width: 860px; margin: 0 auto; }
+
+  header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); font-size: 13px; }
+  .spacer { flex: 1; }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+  button:hover { border-color: var(--muted); }
+  button[disabled] { opacity: 0.5; cursor: default; }
+
+  .panel-toggle[aria-expanded="true"] {
+    background: var(--accent-weak);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  form { display: flex; gap: 8px; }
+  input[type="text"] {
+    flex: 1;
+    font: inherit;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .submit { background: var(--accent); color: #fff; border-color: var(--accent); padding: 12px 20px; }
+
+  .counter {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 6px 2px 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter.over { color: var(--danger); font-weight: 600; }
+
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .examples button { font-size: 13px; padding: 6px 12px; border-radius: 999px; color: var(--muted); }
+
+  section.result { margin-top: 32px; }
+
+  .answer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    font-size: 16px;
+    white-space: pre-wrap;
+  }
+  .answer.notice { color: var(--warn); background: var(--warn-weak); border-color: #f0dfbe; font-size: 15px; }
+  .answer.error { color: var(--danger); background: #fdf0ef; border-color: #f3d3d0; font-size: 15px; }
+
+  .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 8px 0 6px; font-size: 15px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .card .desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-weak);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .badge.event { background: #eef1fb; color: #3b4b9e; }
+
+  .devpanel {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .devpanel h2 {
+    font-size: 13px;
+    margin: 0 0 14px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .kv { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; font-family: var(--mono); font-size: 13px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-family: var(--mono); font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  td.ms, th.ms { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.fastest td.ms { color: var(--accent); font-weight: 700; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  pre { background: #f2f3f5; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 12px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>어디갈래</h1>
+    <span class="tagline">충청 여행·문화행사 추천</span>
+    <span class="spacer"></span>
+    <button type="button" class="panel-toggle" id="panelToggle" aria-expanded="false">개발 패널</button>
+  </header>
+
+  <form id="askForm">
+    <input type="text" id="query" placeholder="가족이랑 주말에 갈 만한 대전 실내 여행지" autocomplete="off">
+    <button type="submit" class="submit" id="submitBtn">물어보기</button>
+  </form>
+  <p class="counter" id="counter">0 / 150</p>
+
+  <div class="examples" id="examples">
+    <button type="button">가족이랑 주말에 갈 만한 대전 실내 여행지</button>
+    <button type="button">청주에서 이번 달에 하는 공연 있어?</button>
+    <button type="button">비 오는 날 혼자 조용히 걷기 좋은 곳</button>
+  </div>
+
+  <section class="result" id="result"></section>
+
+  <aside class="devpanel" id="devpanel" hidden>
+    <h2>개발 패널</h2>
+    <dl class="kv" id="devKv"></dl>
+    <div id="devHistory"></div>
+    <details id="devRawWrap" hidden>
+      <summary>원본 JSON</summary>
+      <pre id="devRaw"></pre>
+    </details>
+  </aside>
+</main>
+
+<script>
+"use strict";
+
+// 서버의 RecommendationRequest.MAX_QUERY_LENGTH와 같은 값이다. 여기서 먼저 막는 이유는
+// 상한을 넘긴 요청이 400으로 돌아오면 그 요청이 K-1(에러율 <1%) 집계에 섞이기 때문이다
+// (contracts/recommend-public-api.md 4절 "여기서 먼저 거는 이유").
+const MAX_QUERY_LENGTH = 150;
+const ENDPOINT = "/api/v1/recommendations";
+
+// 저하 사유를 사용자 문장으로 옮긴 표. enum 원문은 개발 패널이 그대로 보여준다 — 계약 8절이
+// 말하는 "번역"이 실제로 일어나는 자리가 여기다.
+const DEGRADED_MESSAGE = {
+  QUEUE_SATURATED: "지금 요청이 몰려 답변을 만들지 못했어요. 대신 찾은 곳들을 먼저 보여드려요.",
+  WAIT_TIMEOUT: "답변이 제시간에 오지 않았어요. 대신 찾은 곳들을 먼저 보여드려요.",
+  AI_PATH_FAILED: "답변을 만드는 데 실패했어요. 대신 찾은 곳들을 먼저 보여드려요.",
+};
+
+const CONTENT_TYPE_LABEL = { TOURIST_SPOT: "관광지", CULTURAL_EVENT: "문화행사" };
+
+const el = (id) => document.getElementById(id);
+const queryInput = el("query");
+const counter = el("counter");
+const submitBtn = el("submitBtn");
+const result = el("result");
+const devpanel = el("devpanel");
+
+// 요청 한 건의 기록. 같은 질문끼리 묶어 응답시간을 나란히 놓는 것이 개발 패널의 본체다.
+const history = [];
+
+function escapeHtml(value) {
+  const replacements = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value === null || value === undefined ? "" : value).replace(
+    /[&<>"']/g,
+    (character) => replacements[character]
+  );
+}
+
+function updateCounter() {
+  const length = queryInput.value.length;
+  counter.textContent = length + " / " + MAX_QUERY_LENGTH;
+  counter.classList.toggle("over", length > MAX_QUERY_LENGTH);
+}
+
+/**
+ * 질문 하나를 보내고 응답과 걸린 시간을 함께 돌려줍니다. 전체 흐름의 호출 단계입니다.
+ *
+ * 응답시간은 서버가 알려 주는 값이 아니라 여기서 잽니다 — 계약이 `meta`를 내보내지 않으므로,
+ * 사용자가 체감하는 시간을 재려면 브라우저가 직접 재는 수밖에 없습니다. K-3이 재는 것과
+ * 같은 종류의 값입니다.
+ */
+async function ask(query) {
+  const startedAt = performance.now();
+  const response = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+  });
+  const elapsedMs = Math.round(performance.now() - startedAt);
+  // 저하도 400도 본문이 JSON이다. 파싱이 실패하는 건 앞단이 끼어든 경우(502·503 평문)라
+  // null로 두고 화면에서 그대로 드러낸다.
+  const body = await response.json().catch(() => null);
+  return { status: response.status, body: body, elapsedMs: elapsedMs };
+}
+
+function renderItems(items) {
+  if (!items || items.length === 0) {
+    return "";
+  }
+  const cards = items.map(function (item) {
+    const isEvent = item.contentType === "CULTURAL_EVENT";
+    const label = CONTENT_TYPE_LABEL[item.contentType] || item.contentType;
+    const footer = item.eventPeriod
+      ? escapeHtml(item.eventPeriod.startDate) + " ~ " + escapeHtml(item.eventPeriod.endDate)
+      : escapeHtml(item.address);
+    return [
+      '<article class="card">',
+      '<span class="badge' + (isEvent ? " event" : "") + '">' + escapeHtml(label) + "</span>",
+      "<h3>" + escapeHtml(item.title) + "</h3>",
+      '<p class="desc">' + escapeHtml(item.description) + "</p>",
+      "<p>" + footer + "</p>",
+      "</article>",
+    ].join("");
+  });
+  return '<div class="items">' + cards.join("") + "</div>";
+}
+
+/** `outcome` 세 갈래를 각각 다른 화면으로 그립니다. 셋 다 HTTP `200`입니다 (ADR-007). */
+function renderResult(record) {
+  const body = record.body;
+
+  if (record.status !== 200) {
+    const code = (body && body.error && body.error.code) || "UNKNOWN";
+    const message = (body && body.error && body.error.message) || "응답을 읽지 못했어요.";
+    result.innerHTML =
+      '<div class="answer error">[' + escapeHtml(code) + "] " + escapeHtml(message) + "</div>";
+    return;
+  }
+
+  if (body.outcome === "ANSWERED") {
+    result.innerHTML = '<div class="answer">' + escapeHtml(body.answer) + "</div>" + renderItems(body.items);
+    return;
+  }
+
+  if (body.outcome === "NO_EVIDENCE") {
+    // 저하가 아니다. 검색은 했는데 근거가 없었던 것이라 LLM을 부르지도 않았다 (S-03).
+    result.innerHTML =
+      '<div class="answer notice">질문에 맞는 곳을 찾지 못했어요. 지역이나 상황을 조금 더 적어 주시면 좋아요.</div>';
+    return;
+  }
+
+  const notice = DEGRADED_MESSAGE[body.degradedReason] || "지금은 답변을 만들지 못했어요.";
+  result.innerHTML = '<div class="answer notice">' + escapeHtml(notice) + "</div>" + renderItems(body.items);
+}
+
+function renderDevPanel() {
+  const latest = history[history.length - 1];
+  const body = latest.body || {};
+
+  const rows = [
+    ["HTTP", latest.status],
+    ["outcome", body.outcome || "—"],
+    ["degradedReason", body.degradedReason || "null"],
+    ["items", body.items ? body.items.length : 0],
+    ["응답시간", latest.elapsedMs + " ms"],
+  ];
+  el("devKv").innerHTML = rows
+    .map((pair) => "<dt>" + escapeHtml(pair[0]) + "</dt><dd>" + escapeHtml(pair[1]) + "</dd>")
+    .join("");
+
+  // 같은 질문만 모은다. 캐시 키는 질문의 함수이므로(S-06) 질문이 다르면 비교 대상이 아니다.
+  const sameQuery = history.filter((entry) => entry.query === latest.query);
+  const fastestMs = Math.min.apply(null, sameQuery.map((entry) => entry.elapsedMs));
+  const historyRows = sameQuery
+    .map(function (entry, index) {
+      const isFastest = sameQuery.length > 1 && entry.elapsedMs === fastestMs;
+      return [
+        '<tr class="' + (isFastest ? "fastest" : "") + '">',
+        "<td>#" + (index + 1) + "</td>",
+        '<td class="ms">' + entry.elapsedMs + " ms</td>",
+        "<td>" + escapeHtml((entry.body && entry.body.outcome) || entry.status) + "</td>",
+        "</tr>",
+      ].join("");
+    })
+    .join("");
+
+  el("devHistory").innerHTML = [
+    "<table>",
+    '<thead><tr><th>같은 질문 재요청</th><th class="ms">응답시간</th><th>outcome</th></tr></thead>',
+    "<tbody>" + historyRows + "</tbody>",
+    "</table>",
+    '<p class="hint">캐시 히트 여부는 응답에 없다 — 히트와 미스가 같은 본문을 낸다는 것이 ',
+    "<code>S-06</code>의 실질이다. 캐시가 일했는지는 위 시간 차이로 판정한다.</p>",
+  ].join("");
+
+  el("devRawWrap").hidden = false;
+  el("devRaw").textContent = JSON.stringify(latest.body, null, 2);
+}
+
+async function submit(rawQuery) {
+  const query = rawQuery.trim();
+  if (query.length === 0) {
+    return;
+  }
+  if (query.length > MAX_QUERY_LENGTH) {
+    result.innerHTML =
+      '<div class="answer error">질문은 ' + MAX_QUERY_LENGTH + "자까지예요. 지금 " + query.length + "자입니다.</div>";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "찾는 중…";
+  try {
+    const record = await ask(query);
+    history.push({ query: query, status: record.status, body: record.body, elapsedMs: record.elapsedMs });
+    renderResult(record);
+    renderDevPanel();
+  } catch (error) {
+    // fetch 자체가 실패한 경우다 — 앱이 안 떠 있거나 앞단이 503 평문을 냈다.
+    result.innerHTML = '<div class="answer error">서버에 닿지 못했어요. (' + escapeHtml(error.message) + ")</div>";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "물어보기";
+  }
+}
+
+el("askForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  submit(queryInput.value);
+});
+
+queryInput.addEventListener("input", updateCounter);
+
+el("examples").addEventListener("click", function (event) {
+  if (event.target.tagName !== "BUTTON") {
+    return;
+  }
+  queryInput.value = event.target.textContent;
+  updateCounter();
+  submit(queryInput.value);
+});
+
+el("panelToggle").addEventListener("click", function (event) {
+  const expanded = event.target.getAttribute("aria-expanded") === "true";
+  event.target.setAttribute("aria-expanded", String(!expanded));
+  devpanel.hidden = expanded;
+});
+
+updateCounter();
+</script>
+</body>
+</html>

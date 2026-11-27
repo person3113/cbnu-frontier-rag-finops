@@ -1,0 +1,177 @@
+#!/bin/bash
+#
+# 앞단 인스턴스 부팅 스크립트(#18 · #187). edge.tf가 templatefile()로 읽어 user_data에 넣는다.
+#
+# 상위(호출자): infra/terraform/edge.tf (aws_instance.edge)
+# 하위(협력 모듈): AL2023의 dnf 패키지(iptables · docker), Docker Compose 플러그인(GitHub 릴리스),
+#                  infra/compose/docker-compose.edge.yml · nginx/nginx.conf.template(그대로 실려 온다),
+#                  scripts/ops/spot-interruption-watch.sh(회수 기록, #167 — 이것만 S3 `deploy/`에서 받는다)
+# 워크플로우 단계: Spot 기동 -> [NAT 켜기 + Nginx 컨테이너 띄우기] -> Private 아웃바운드 개통 · 공개 진입점 개통
+#
+# 이 인스턴스는 역할이 둘이다.
+#   ① Private Subnet의 아웃바운드 경유지(NAT 겸용) — ADR-021
+#   ② 공개 진입점 Nginx — 이수계획서가 약속한 "Nginx에만 단일 Public IP"
+#
+# **순서를 바꾸지 않는다. NAT이 먼저다.** 앱 인스턴스의 부팅이 NAT을 기다리며 `natWaitSeconds`를
+# 재고 있고(app-user-data.sh.tftpl), 그 값이 K-6 증빙의 재기동 시간에 들어간다. Docker 설치를
+# 앞에 두면 그 시간만큼 앱이 더 기다린다.
+#
+# **compose 파일과 Nginx 설정은 S3가 아니라 user_data에 실려 온다.** 앱 인스턴스와 다른 이유는
+# 둘이다 — ① 앞단의 인스턴스 프로파일은 회수 기록 쓰기와 감시 스크립트 한 파일 읽기뿐이라
+# (#167 · iam.tf) 배치 파일을 받을 권한이 없고, ② 앞단은 Public Subnet이라 S3 Gateway 엔드포인트(Private 라우트 테이블
+# 전용)를 타지도 못한다. 읽기 권한을 더 여는 대신 파일을 싣는다 — edge의 user_data는
+# 앱(상한의 92%)과 달리 여유가 크다. **원본은 저장소 파일 하나다**(edge.tf가 file()로 읽는다).
+set -euxo pipefail
+
+# ---- ① NAT 겸용 ----
+
+echo 'net.ipv4.ip_forward = 1' >/etc/sysctl.d/99-nat.conf
+sysctl --system
+
+dnf install -y iptables-nft
+
+# 인터페이스 이름을 고정하지 않는다. Nitro 세대는 enX0, 구세대는 eth0이라 세대가 바뀌면
+# 하드코딩한 이름으로는 규칙이 아무 데도 안 붙는다.
+UPLINK=$(ip -4 route show default | awk '{print $5}' | head -n 1)
+
+# NOTE: `-C`로 먼저 확인하고 없을 때만 붙인다. Docker가 데몬 기동 때 FORWARD 체인을 다시
+#       쓰고 정책을 DROP으로 바꾸기 때문에, **Docker 설치 뒤에 이 함수를 한 번 더 부른다.**
+#       규칙이 살아 있으면 아무 일도 하지 않는다 — 두 번 붙으면 그것대로 진단이 어려워진다.
+ensure_nat_rules() {
+  iptables -t nat -C POSTROUTING -s ${private_subnet_cidr} -o "$UPLINK" -j MASQUERADE 2>/dev/null ||
+    iptables -t nat -A POSTROUTING -s ${private_subnet_cidr} -o "$UPLINK" -j MASQUERADE
+
+  iptables -C FORWARD -s ${private_subnet_cidr} -j ACCEPT 2>/dev/null ||
+    iptables -A FORWARD -s ${private_subnet_cidr} -j ACCEPT
+
+  iptables -C FORWARD -d ${private_subnet_cidr} -m state --state ESTABLISHED,RELATED -j ACCEPT 2>/dev/null ||
+    iptables -A FORWARD -d ${private_subnet_cidr} -m state --state ESTABLISHED,RELATED -j ACCEPT
+}
+
+ensure_nat_rules
+
+# 규칙을 파일로 남기지 않는다. 이 인스턴스는 Spot이라 회수되면 재부팅이 아니라
+# 재생성이고(ADR-014), 그때 이 스크립트가 처음부터 다시 돈다.
+
+# ---- 회수 감시 — 기록만 남긴다 (#167) ----
+#
+# 앱 인스턴스와 같은 스크립트를 `--record-only`로 돌린다. 앞단은 상태가 없어 스냅샷할 것이 없고,
+# 남기는 것은 상태 버킷 `interruptions/`의 기록 한 줄이다 — ARCHITECTURE.md 7절이 "앞단을
+# 온디맨드로 올릴지"를 재판정할 재료다.
+#
+# **NAT 바로 뒤, Docker 앞에 둔다.** NAT이 먼저인 이유는 위에 있고, Docker 설치·이미지 pull
+# 뒤로 미루면 그 1~2분만큼 감시 없이 떠 있게 된다.
+#
+# NOTE: 원본은 앱과 같은 S3 객체다(edge.tf가 user_data에 싣지 않는 이유는 거기 있다).
+#       앞단은 Public Subnet이라 이 요청이 Gateway 엔드포인트가 아니라 인터넷 게이트웨이를
+#       탄다. 스크립트 하나와 기록 한 줄이라 전송량은 무시할 수준이다.
+# 리비전: ${watch_script_revision}
+WATCH_SCRIPT=/usr/local/bin/spot-interruption-watch.sh
+
+# NOTE: 받기에 실패해도 부팅을 멈추지 않는다. 이 스크립트는 `set -e`라 그대로 두면 관측 경로
+#       하나 때문에 진입점 전체가 안 뜬다. 실패는 `interruptions/`에 드릴 기록이 없는 것으로 드러난다.
+if aws s3 cp "s3://${state_bucket}/${watch_script_key}" "$WATCH_SCRIPT" \
+  --region "${region}" --only-show-errors; then
+  chmod 0755 "$WATCH_SCRIPT"
+
+  cat >/etc/default/spot-interruption-watch <<ENVFILE
+STATE_BUCKET=${state_bucket}
+AWS_REGION=${region}
+INSTANCE_TIER=edge
+ENVFILE
+
+  # **부팅마다 드릴을 한 번 돌린다**(앱과 같은 규약). 앞단에는 부팅 기록(`boot/`)이 없어서,
+  # `interruptions/`에 `kind=drill` · `tier=edge` 기록이 생겼는지가 **이 경로가 도는지 볼 유일한
+  # 증거다.** 권한이 틀렸으면 여기서 드러나고, 실제 회수 때 처음 알게 되지 않는다.
+  #
+  # 드릴 실패도 위와 같은 이유로 `|| true`로 삼킨다.
+  env $(cat /etc/default/spot-interruption-watch) "$WATCH_SCRIPT" --drill --record-only || true
+
+  cat >/etc/systemd/system/spot-interruption-watch.service <<UNIT
+[Unit]
+Description=Spot interruption watcher, record only (#167)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/default/spot-interruption-watch
+ExecStart=$WATCH_SCRIPT --record-only
+# 루프가 죽으면 감시가 없는 채로 떠 있게 된다. 그건 통지를 놓치는 것과 같다.
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+  systemctl daemon-reload
+  systemctl enable --now spot-interruption-watch.service
+fi
+
+# ---- ② Nginx 컨테이너 ----
+#
+# 패키지(dnf nginx)에서 컨테이너로 옮긴 이유는 #187에 있다. 9월에는 프록시할 앱이 없어
+# 패키지로 띄웠고, 앱이 올라온 지금은 배치가 저장소의 compose 파일 하나에서 읽혀야 한다.
+
+EDGE_DIR=/opt/edge
+
+# BUSINESS: **AL2023에는 Compose 플러그인이 없다.** 버전을 고정하는 이유는 측정 회차 간
+#           동일성이고(CONVENTIONS.md 6절), **앱 인스턴스와 같은 값이어야 한다**
+#           (app-user-data.sh.tftpl의 `COMPOSE_VERSION`) — 한쪽을 바꾸면 다른 쪽도 바꾼다.
+#           바이너리는 `aarch64`다. 앞단만 `t4g`(Graviton)라 앱 쪽 `x86_64`를 그대로 쓰면
+#           "Exec format error"로 떨어진다.
+COMPOSE_VERSION=5.5.1
+
+dnf install -y docker
+systemctl enable --now docker
+
+# 데몬이 소켓을 받기까지 한두 초가 걸린다. 바로 compose를 때리면 "Cannot connect to the
+# Docker daemon"으로 떨어지는데, 원인은 설치 실패가 아니다.
+WAITED=0
+until docker info >/dev/null 2>&1; do
+  if [ "$WAITED" -ge 60 ]; then
+    echo "docker daemon did not come up" >&2
+    exit 1
+  fi
+  sleep 3
+  WAITED=$((WAITED + 3))
+done
+
+# Docker가 FORWARD 체인을 다시 쓰고 정책을 DROP으로 바꾼 뒤다. **여기서 확인하지 않으면
+# Private 전체의 아웃바운드가 조용히 끊긴다** — 앞단에는 셸이 없어 나중에 확인할 방법도 없다.
+ensure_nat_rules
+iptables -t nat -S POSTROUTING
+iptables -S FORWARD
+
+install -d -m 0755 /usr/local/lib/docker/cli-plugins
+curl -fsSL --retry 3 --max-time 180 \
+  "https://github.com/docker/compose/releases/download/v$COMPOSE_VERSION/docker-compose-linux-aarch64" \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+chmod 0755 /usr/local/lib/docker/cli-plugins/docker-compose
+docker compose version
+
+install -d -m 0755 "$EDGE_DIR/nginx"
+
+# 아래 두 heredoc의 내용은 **저장소 파일 그대로다.** edge.tf가 file()로 읽어 넣으므로 여기에
+# 옮겨 적은 사본이 아니다 — 구분자를 따옴표로 감싸 셸이 `$host` 같은 Nginx 변수를 건드리지
+# 못하게 한다.
+cat >"$EDGE_DIR/docker-compose.edge.yml" <<'EDGE_COMPOSE'
+${edge_compose}
+EDGE_COMPOSE
+
+cat >"$EDGE_DIR/nginx/nginx.conf.template" <<'NGINX_TEMPLATE'
+${nginx_conf_template}
+NGINX_TEMPLATE
+
+# 앱 인스턴스의 고정 사설 IP다(network.tf `app_private_ip`). compose가 컨테이너에 넘기고
+# envsubst가 설정의 `$${APP_UPSTREAM}`을 이 값으로 채운다.
+cat >"$EDGE_DIR/.env" <<ENVFILE
+APP_UPSTREAM=${app_upstream}
+ENVFILE
+
+cd "$EDGE_DIR"
+docker compose --env-file "$EDGE_DIR/.env" -f "$EDGE_DIR/docker-compose.edge.yml" up -d
+
+# 앱이 아직 없어도 200이어야 한다. 여기서 실패하면 프록시 이전에 앞단 자체가 안 뜬 것이고,
+# 그 구분이 #188의 진단 첫 갈래다.
+curl -fsS --retry 10 --retry-delay 2 --retry-connrefused http://127.0.0.1/healthz

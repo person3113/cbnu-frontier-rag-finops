@@ -1,0 +1,12 @@
+phase=after
+role=ai
+capturedAt=2026-11-10T01:43:31Z
+instanceType=c7i-flex.large
+nproc=2
+loadAverage=0.27 0.81 1.26
+aiImage=cbnu-frontier-ai:78773861ef2fd021eaf100c390611d8506644f0a
+container=compose-ai-1 cbnu-frontier-ai:78773861ef2fd021eaf100c390611d8506644f0a
+container=compose-chroma-1 chromadb/chroma:1.5.9
+digest=compose-ai-1 cbnu-frontier-ai@sha256:ea6a43d579e3eb228c0498e0dd78f63863d229a2db00e68d0e7d06e3d3aa9316
+digest=compose-chroma-1 chromadb/chroma@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6
+memTotalKb=3907404

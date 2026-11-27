@@ -1,0 +1,50 @@
+[
+    {
+        "id": "i-0d44062eb8ffe996f",
+        "type": "c7i-flex.large",
+        "lifecycle": null,
+        "az": "ap-northeast-2b",
+        "image": "ami-03329d4c415162dc3",
+        "name": "cbnu-frontier-rag-finops-loadgen-controller"
+    },
+    {
+        "id": "i-02395fee10c6bd60f",
+        "type": "m7i-flex.large",
+        "lifecycle": null,
+        "az": "ap-northeast-2b",
+        "image": "ami-03329d4c415162dc3",
+        "name": "cbnu-frontier-rag-finops-app"
+    },
+    {
+        "id": "i-0f4294485274e2971",
+        "type": "t4g.small",
+        "lifecycle": null,
+        "az": "ap-northeast-2b",
+        "image": "ami-01acafc35d91f2778",
+        "name": "cbnu-frontier-rag-finops-edge"
+    },
+    {
+        "id": "i-01f4ba8d47d61e9db",
+        "type": "c7i-flex.large",
+        "lifecycle": null,
+        "az": "ap-northeast-2b",
+        "image": "ami-03329d4c415162dc3",
+        "name": "cbnu-frontier-rag-finops-ai"
+    },
+    {
+        "id": "i-0303189abec8bdb08",
+        "type": "c7i-flex.large",
+        "lifecycle": null,
+        "az": "ap-northeast-2b",
+        "image": "ami-03329d4c415162dc3",
+        "name": "cbnu-frontier-rag-finops-loadgen-agent"
+    },
+    {
+        "id": "i-02be722c77a64b5ca",
+        "type": "t4g.small",
+        "lifecycle": null,
+        "az": "ap-northeast-2b",
+        "image": "ami-01acafc35d91f2778",
+        "name": "cbnu-frontier-rag-finops-obs"
+    }
+]

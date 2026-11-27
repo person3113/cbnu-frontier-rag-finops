@@ -1,0 +1,24 @@
+{
+  "instanceId": "i-0c0ccb111bf8d086f",
+  "metrics": {
+    "CPUUtilization": [
+      {
+        "t": "2026-10-24T01:16:00+09:00",
+        "avg": 21.19,
+        "max": 38.74
+      },
+      {
+        "t": "2026-10-24T01:21:00+09:00",
+        "avg": 28.3,
+        "max": 38.62
+      },
+      {
+        "t": "2026-10-24T01:26:00+09:00",
+        "avg": 27.97,
+        "max": 27.97
+      }
+    ],
+    "CPUCreditBalance": "absent",
+    "CPUSurplusCreditBalance": "absent"
+  }
+}

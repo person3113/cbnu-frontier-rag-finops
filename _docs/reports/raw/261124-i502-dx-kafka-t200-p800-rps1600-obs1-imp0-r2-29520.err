@@ -1,0 +1,14 @@
+앱 배포 실패: unhealthy
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\start-stack.ps1:571 char:28
++     if ($RequireHealthy) { throw "앱 배포 실패: $($record.deployStatus)" }
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (앱 배포 실패: unhealthy:String) [], RuntimeException
+    + FullyQualifiedErrorId : 앱 배포 실패: unhealthy
+ 
+powershell 실패:1
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\run-arrival-round.ps1:38 char:106
++ ... guments;if ($LASTEXITCODE -ne 0) {throw "$Command 실패:$LASTEXITCODE"}}
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (powershell 실패:1:String) [], RuntimeException
+    + FullyQualifiedErrorId : powershell 실패:1
+ 

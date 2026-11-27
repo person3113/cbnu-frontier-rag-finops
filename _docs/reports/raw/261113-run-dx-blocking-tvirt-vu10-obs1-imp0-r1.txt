@@ -1,0 +1,24 @@
+﻿create -> 200 {
+  "id" : 1,
+  "createdAt" : 1794502291417,
+  "createdBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    "email" : "ngrinder-admin@naver.com"
+  },
+  "lastModifiedAt" : 1794502291417,
+  "lastModifiedBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    
+test id=1
+[   22s] status=TESTING
+[   45s] status=TESTING
+[   68s] status=TESTING
+[   91s] status=TESTING
+[  114s] status=TESTING
+[  137s] status=FINISHED
+요약 -> C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261113-ngrinder-dx-blocking-tvirt-vu10-obs1-imp0-r1.json
+최종 status=FINISHED · The test is successfully finished.

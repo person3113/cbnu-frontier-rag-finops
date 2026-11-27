@@ -1,0 +1,130 @@
+{
+  "roundKey": "dx-blocking-t200-vu1000-obs1-imp0-r1",
+  "testId": 1,
+  "startTime": 1793897270033,
+  "window_epoch_sec": [
+    1793897660,
+    1793898140
+  ],
+  "ngrinder": {
+    "tps": 111.14,
+    "peakTps": 159.0,
+    "meanTestTime": 4520.46,
+    "tests": 93388,
+    "errors": 0
+  },
+  "outcome": {
+    "all": {
+      "ANSWERED": 94633
+    },
+    "window": {
+      "ANSWERED": 55343
+    }
+  },
+  "latency": {
+    "all": {
+      "*": {
+        "p50": "<=6000ms",
+        "p95": "<=8000ms",
+        "p99": "<=8000ms",
+        "n": "94633"
+      },
+      "ANSWERED": {
+        "p50": "<=6000ms",
+        "p95": "<=8000ms",
+        "p99": "<=8000ms",
+        "n": "94633"
+      }
+    },
+    "window": {
+      "*": {
+        "p50": "<=6000ms",
+        "p95": "<=8000ms",
+        "p99": "<=8000ms",
+        "n": "55343"
+      },
+      "ANSWERED": {
+        "p50": "<=6000ms",
+        "p95": "<=8000ms",
+        "p99": "<=8000ms",
+        "n": "55343"
+      }
+    }
+  },
+  "exact": {
+    "schema": "completion-second-v1",
+    "coverage": "sample",
+    "problems": [
+      "controller_count_mismatch_or_missing"
+    ],
+    "processes": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "by_reason": {
+      "all": {
+        "ANSWERED": {
+          "count": 94633,
+          "latency_sum_ns": 428210860147143
+        }
+      },
+      "window": {
+        "ANSWERED": {
+          "count": 55730,
+          "latency_sum_ns": 312917129929235
+        }
+      }
+    },
+    "means": {
+      "all": {
+        "normal_count": 94633,
+        "normal_mean_ms": 4524.963386420624,
+        "including_degraded_mean_ms": 4524.963386420624
+      },
+      "window": {
+        "normal_count": 55730,
+        "normal_mean_ms": 5614.877622990041,
+        "including_degraded_mean_ms": 5614.877622990041
+      }
+    },
+    "k3_below_2000ms": null
+  }
+}

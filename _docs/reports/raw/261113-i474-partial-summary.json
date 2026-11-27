@@ -1,0 +1,88 @@
+{
+  "issue": 474,
+  "manifestSha256": "59f607020a1054ea489c6319196d2ae5011dda6e5abc08b4bf2f9b3dc717bd14",
+  "engine": "vegeta-fixed-arrival-v1",
+  "validRounds": 1,
+  "plannedRounds": 16,
+  "rows": [
+    {
+      "key": "dx-blocking-t100-rps300-obs1-imp0-r1",
+      "stamp": "261113",
+      "impl": "blocking",
+      "threads": 100,
+      "sourceValid": true,
+      "replayedRecords": 261000,
+      "actualRate": 300.0,
+      "maxScheduleLagMs": 14.566382,
+      "sequenceComplete": true,
+      "completed": 261000,
+      "windowCounts": {
+        "TRANSPORT_ERROR": 100629,
+        "ANSWERED": 43371
+      },
+      "allCounts": {
+        "ANSWERED": 79281,
+        "TRANSPORT_ERROR": 181719
+      },
+      "answeredPerSec": 90.35625,
+      "completedPerSec": 300.0,
+      "windowMeanMs": 3406.545460196944,
+      "answeredMeanMs": 11306.671200319754,
+      "windowP95Ms": 11378.847017,
+      "answeredP95Ms": 11432.513313,
+      "windowAnsweredRate": 0.3011875,
+      "windowSeconds": 480.0,
+      "resources": {
+        "api_process_cpu": {
+          "samples": 0,
+          "mean": null,
+          "max": null,
+          "status": "missing"
+        },
+        "api_heap_used_bytes": {
+          "samples": 0,
+          "mean": null,
+          "max": null,
+          "status": "missing"
+        },
+        "tomcat_threads_current": {
+          "samples": 0,
+          "mean": null,
+          "max": null,
+          "status": "missing"
+        },
+        "tomcat_threads_busy": {
+          "samples": 0,
+          "mean": null,
+          "max": null,
+          "status": "missing"
+        },
+        "ai_inflight": {
+          "samples": 96,
+          "mean": 99.23958333333333,
+          "max": 100.0,
+          "status": "present"
+        },
+        "ai_cpu_cores": {
+          "samples": 96,
+          "mean": 0.07088749999999999,
+          "max": 0.07919999999999988,
+          "status": "present"
+        },
+        "app_container_memory_bytes": {
+          "samples": 85,
+          "max": 477206937.6
+        },
+        "ai_container_memory_bytes": {
+          "samples": 86,
+          "max": 133798297.6
+        }
+      },
+      "apiCpuMeanPct": null,
+      "apiHeapMaxMiB": null,
+      "apiContainerMaxMiB": 455.1,
+      "aiContainerMaxMiB": 127.6,
+      "tomcatCurrentMax": null
+    }
+  ]
+}

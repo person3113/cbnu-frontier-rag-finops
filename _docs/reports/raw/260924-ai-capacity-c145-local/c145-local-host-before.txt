@@ -1,0 +1,12 @@
+phase=before
+role=app
+capturedAt=2026-09-24T14:07:26Z
+instanceType=m7i-flex.large
+nproc=2
+loadAverage=1.59 0.52 0.19
+aiImage=cbnu-frontier-ai:latest
+container=compose-api-1 cbnu-frontier-api:latest
+container=compose-redis-0-1 redis:8-alpine
+container=compose-redis-2-1 redis:8-alpine
+container=compose-redis-1-1 redis:8-alpine
+container=compose-postgres-1 postgres:18-alpine

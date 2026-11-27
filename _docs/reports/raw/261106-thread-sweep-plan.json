@@ -1,0 +1,75 @@
+{
+  "issue": 459,
+  "preparedAt": "2026-11-05T16:15:11.572804+00:00",
+  "manifest": "261101-diag-manifest-m1.json",
+  "basicThreads": [
+    200,
+    400,
+    600,
+    800
+  ],
+  "refinementThreads": [
+    300,
+    500,
+    700
+  ],
+  "refinementMaxRounds": 2,
+  "confirmationMaxRounds": 2,
+  "maxRoundsIncludingFailed": 8,
+  "maxRequests": 2784000,
+  "maxStackHours": 5,
+  "priorStackHoursUpperBound": 4.621944999999999,
+  "priorHoursMethod": "11/1 t4g.small BoxUsage plus 10/28 t4g.small BoxUsage and SpotUsage; edge+obs sum bounds union wall time from above",
+  "grossBeforeUSD": 1.8206355237,
+  "planningKrwPerUSD": 1600,
+  "planningFxIsBufferNotQuote": true,
+  "hourlyOnDemandAllSixUSD": 0.46146999999999994,
+  "extraStorageRequestsUSD": 0.25,
+  "costContingencyFactor": 1.2,
+  "maxCostKRW": 4911,
+  "otherNovemberReservationKRW": 20300,
+  "novemberGrossCapKRW": 40000,
+  "apiCostKRW": 0,
+  "lifecycle": "Spot preferred, on-demand fallback only after capacity error; same host types",
+  "stop": "existing round watchdog; any aborted basic round skips larger points; deadline prevents next round and cleanup finally",
+  "selection": "contract section13: <5% two successive increases without answer-rate/p95 improvement stops upward exploration; smallest >=95% of observed best without worse quality; refinements only at first knee; confirm baseline and candidate in reverse order",
+  "notes": [
+    "pricing:GetProducts denied; official public regional CSV used; no IAM change",
+    "CloudTrail lookup denied; Cost Explorer instance usage used as conservative wall-time bound",
+    "Fixed existing Groovy scenario: exact sample coverage must remain labelled; no TPS times mismatched ratio"
+  ],
+  "executionAZ": "ap-northeast-2b",
+  "executionLifecycle": "on-demand",
+  "initialInstanceLaunchUTC": "2026-11-05T16:24:42Z",
+  "cleanupDeadlineUTC": "2026-11-05T21:24:42Z",
+  "placementChanges": [
+    "2d Spot and on-demand both InsufficientInstanceCapacity",
+    "2a edge started but c7i-flex.large unsupported; no load executed",
+    "all three types supported in 2b; all measured points will use 2b",
+    "restore network.tf local.az=ap-northeast-2d after all stack resources stop"
+  ],
+  "temporaryAmiPins": {
+    "app": "ami-05f435a546d578522",
+    "ai": "ami-05becc39a92b78fa5",
+    "loadgen": "ami-05f435a546d578522",
+    "edge": "ami-00c2a9fd859315723",
+    "obs": "ami-00c2a9fd859315723"
+  },
+  "amiPinReason": "most_recent AMI query changed loadgen between preparation and first round; pin each role to current actual AMI for all measured points and restore filters after teardown",
+  "localPorts": {
+    "ngrinder": 18081,
+    "prometheus": 19091
+  },
+  "measurementChunkDir": "data/raw/measurement-459-m1-261106",
+  "afterWaitSeconds": {
+    "t200r1": 420,
+    "t200r2": 420,
+    "subsequent": 300
+  },
+  "afterWaitReason": "contract section7 permits5-10min; 5min applies only after load ends; same870s load and480s analysis window, snapshots retain CloudWatch300s minimum; reduces total wall time within4.5h",
+  "initialMaxStackHours": 4.5,
+  "initialMaxCostKRW": 4467,
+  "executionPlanRevisedAtUTC": "2026-11-05T18:35:03.916543+00:00",
+  "executionPlanRevisionReason": "Input recovery and one invalid loaded round consumed time; revise internal estimate within original authorized issue8/total32 rounds, global16h and KRW5000 one-action/40000 November guards. No increase to user-defined round or global time caps.",
+  "novemberWithOtherReservationKRW": 28125
+}

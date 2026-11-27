@@ -1,0 +1,6 @@
+RUN_PARAM queryFile=/opt/ngrinder-agent/.ngrinder-agent/file-store/admin/current/./resources/load-queries.txt queryCount=100 sha256=8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1
+RUN_PARAM runKey=dx-blocking-tvirt-vu10-obs1-imp0-r1 targetUrl=http://15.164.175.161/api/v1/recommendations thinkTimeMs=3000 thinkJitterMs=500 parallelism=unset
+scriptName=recommendation-load.groovy scriptRevision=3
+param=targetUrl=http://15.164.175.161/api/v1/recommendations,thinkTimeMs=3000,runKey=dx-blocking-tvirt-vu10-obs1-imp0-r1,parallelism=unset
+local_sha256 load-queries.txt=8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1
+local_sha256 recommendation-load.groovy=275f9db4f3c15effbcb076183844fa43632e33f1a8690a0b2a87d1d194709a85

@@ -1,0 +1,46 @@
+{
+  "issue": 485,
+  "specVersion": "v0.30-zero-think-arrival",
+  "manifest": "261113-zero-manifest-m8.json",
+  "selectedArrivalRate": 300,
+  "thinkMs": 0,
+  "aiFixedDelayMs": 1100,
+  "circuitEnabled": false,
+  "actualRequests": 4700,
+  "reservedRequestUpper": 4703,
+  "preparationRequestCap": 5000,
+  "cumulativeSetupWallMinutesIncludingInterruptedRun": 25.59,
+  "wallMinutesCap": 45,
+  "cumulativeCostUpperKrw": 299.0,
+  "costCapKrw": 500,
+  "costNote": "45-minute all-six-host envelope with fx1600, 20% reserve and $0.03 extras; conservative estimate, not invoice.",
+  "future474Only": {
+    "allocatedRounds": 16,
+    "allocatedStackHours": 10,
+    "requestUpper": 4176016,
+    "currentPriceCostUpperKrw": 3958,
+    "projectedMonthKrw": 38305,
+    "monthlyCapKrw": 40000,
+    "requiresFreshCostCheckBeforeActualStart": true,
+    "issue475NotAllocated": true
+  },
+  "linuxGeneratorPython": "3.9.25",
+  "beforeAfterModeImageCorpusJvmChecksPassed": true,
+  "rawReplayRequests": 4700,
+  "dryRunKeys": 16,
+  "seventeenthRejected": true,
+  "mainRoundsExecuted": 0,
+  "sourceAndHostChecks": "261113-zero-readiness.json",
+  "finalRunningPendingInstances": [],
+  "ci": {
+    "runId": 43361201190,
+    "passed": 738,
+    "skipped": 14,
+    "ruff": "passed"
+  },
+  "limitations": [
+    "Short candidate probes; no870-second sustained run.",
+    "No causal improvement comparison with legacy3-second KPI profile.",
+    "Actual platform thread count must be observed; configured maximum1600 does not mean1600 threads were created."
+  ]
+}

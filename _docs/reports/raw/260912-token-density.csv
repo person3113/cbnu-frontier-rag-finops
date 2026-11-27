@@ -1,0 +1,170 @@
+kind,sample_id,chars,korean_chars,local_tokens,provider_tokens,note
+replay,seq1,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq2,881,607,530,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq3,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq4,882,608,531,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq5,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq6,875,604,527,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq7,875,605,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq8,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq9,876,605,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq10,881,607,530,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq11,877,606,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq12,873,602,525,521,model=gemini-3.5-flash-lite prompt=p1
+replay,seq13,877,605,528,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq14,877,606,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq15,876,604,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq16,876,605,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq17,882,609,531,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq18,887,611,533,526,model=gemini-3.5-flash-lite prompt=p1
+replay,seq19,882,609,531,527,model=gemini-3.5-flash-lite prompt=p1
+replay,seq20,886,611,533,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq21,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq22,881,607,530,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq23,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq24,882,608,531,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq25,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq26,875,604,527,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq27,875,605,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq28,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq29,876,605,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq30,881,607,530,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq31,877,606,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq32,873,602,525,521,model=gemini-3.5-flash-lite prompt=p1
+replay,seq33,877,605,528,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq34,877,606,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq35,876,604,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq36,876,605,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq37,882,609,531,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq38,887,611,533,526,model=gemini-3.5-flash-lite prompt=p1
+replay,seq39,882,609,531,527,model=gemini-3.5-flash-lite prompt=p1
+replay,seq40,886,611,533,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq41,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq42,881,607,530,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq43,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq44,882,608,531,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq45,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq46,875,604,527,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq47,875,605,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq48,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq49,876,605,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq50,881,607,530,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq51,877,606,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq52,873,602,525,521,model=gemini-3.5-flash-lite prompt=p1
+replay,seq53,877,605,528,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq54,877,606,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq55,876,604,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq56,876,605,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq57,882,609,531,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq58,887,611,533,526,model=gemini-3.5-flash-lite prompt=p1
+replay,seq59,882,609,531,527,model=gemini-3.5-flash-lite prompt=p1
+replay,seq60,886,611,533,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq61,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq62,881,607,530,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq63,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq64,882,608,531,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq65,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq66,875,604,527,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq67,875,605,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq68,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq69,876,605,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq70,881,607,530,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq71,877,606,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq72,873,602,525,521,model=gemini-3.5-flash-lite prompt=p1
+replay,seq73,877,605,528,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq74,877,606,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq75,876,604,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq76,876,605,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq77,882,609,531,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq78,887,611,533,526,model=gemini-3.5-flash-lite prompt=p1
+replay,seq79,882,609,531,527,model=gemini-3.5-flash-lite prompt=p1
+replay,seq80,886,611,533,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq81,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq82,881,607,530,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq83,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq84,882,608,531,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq85,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq86,875,604,527,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq87,875,605,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq88,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq89,876,605,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq90,881,607,530,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq91,877,606,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq92,873,602,525,521,model=gemini-3.5-flash-lite prompt=p1
+replay,seq93,877,605,528,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq94,877,606,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq95,876,604,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq96,876,605,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq97,882,609,531,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq98,887,611,533,526,model=gemini-3.5-flash-lite prompt=p1
+replay,seq99,882,609,531,527,model=gemini-3.5-flash-lite prompt=p1
+replay,seq100,886,611,533,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq101,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq102,881,607,530,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq103,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq104,882,608,531,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq105,878,606,529,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq106,875,604,527,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq107,875,605,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq108,880,608,530,525,model=gemini-3.5-flash-lite prompt=p1
+replay,seq109,876,605,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq110,881,607,530,524,model=gemini-3.5-flash-lite prompt=p1
+replay,seq111,877,606,528,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq112,873,602,525,521,model=gemini-3.5-flash-lite prompt=p1
+replay,seq113,877,605,528,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq114,877,606,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq115,876,604,527,520,model=gemini-3.5-flash-lite prompt=p1
+replay,seq116,876,605,528,522,model=gemini-3.5-flash-lite prompt=p1
+replay,seq117,882,609,531,523,model=gemini-3.5-flash-lite prompt=p1
+replay,seq119,882,609,531,527,model=gemini-3.5-flash-lite prompt=p1
+replay,seq120,886,611,533,525,model=gemini-3.5-flash-lite prompt=p1
+component,prompt1/instruction,276,179,160,149,
+component,prompt1/evidence[1],640,446,387,410,
+component,prompt1/evidence[2],154,100,90,97,
+component,prompt1/evidence[3],150,108,93,102,
+component,prompt1/evidence[4],334,228,200,203,
+component,prompt1/evidence[5],275,190,166,179,
+component,prompt1/query,23,17,14,16,
+component,prompt1/whole,1860,1268,1112,1156,
+component,prompt2/instruction,276,179,160,149,
+component,prompt2/evidence[1],717,512,440,476,
+component,prompt2/evidence[2],660,437,388,389,
+component,prompt2/evidence[3],207,147,127,127,
+component,prompt2/evidence[4],413,300,256,248,
+component,prompt2/evidence[5],141,97,85,85,
+component,prompt2/query,26,18,16,14,
+component,prompt2/whole,2448,1690,1474,1488,
+query_ceiling,150chars,150,105,91,89,contracts/recommend-api.md 4절 maxQueryLength
+overview,2751090,359,245,215,221,
+overview,1745001,279,186,165,181,
+overview,126267,415,288,251,285,
+overview,1755094,409,283,247,264,
+overview,1029885,217,130,121,122,
+overview,1937648,171,122,105,102,
+overview,1914505,189,142,120,115,
+overview,130824,572,408,351,341,
+overview,4070216,235,169,145,127,
+overview,2360875,117,86,73,73,
+overview,126420,504,347,303,325,
+overview,125532,460,318,277,298,
+overview,3488421,475,349,297,266,
+overview,2372022,149,112,94,86,
+overview,130191,621,440,380,374,
+overview,4058556,280,201,173,143,
+overview,1185385,352,257,219,211,
+overview,126302,536,385,330,337,
+overview,130930,486,339,294,319,
+overview,126401,535,371,323,337,
+overview,125807,480,315,281,322,
+overview,126213,538,359,318,358,
+overview,1960694,54,40,34,32,
+overview,125976,785,532,468,526,
+overview,126348,295,208,180,193,
+overview,2383729,171,123,105,113,
+overview,1873245,179,129,111,108,
+overview,2728913,159,118,100,103,
+overview,125620,341,241,208,218,
+overview,1053905,200,148,125,123,
+overview,141236,411,300,256,249,
+overview,130157,248,176,152,131,
+overview,130917,401,275,240,240,

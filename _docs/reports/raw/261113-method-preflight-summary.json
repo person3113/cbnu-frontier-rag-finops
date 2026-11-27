@@ -1,0 +1,97 @@
+{
+  "normalArrivalPreflightPassed": true,
+  "burstPreflightPassed": false,
+  "burstResults": [
+    {
+      "source": "261113-i483-connection-t1600-r1-a1-connection.json",
+      "passed": false,
+      "counts": {
+        "HTTP_0": 62,
+        "ANSWERED": 1374,
+        "DEGRADED": 164
+      }
+    },
+    {
+      "source": "261113-i483-connection-tvirt-r1-a2-connection.json",
+      "passed": false,
+      "counts": {
+        "ANSWERED": 521,
+        "DEGRADED": 1079
+      }
+    }
+  ],
+  "serviceRequestsUpperBound": 4826,
+  "budgetScope": "유한 추천 요청·프로브의 명시적 계측 GET·시나리오·고정 가드 여유다. Prometheus/S3/CloudWatch 백그라운드 관측은 별도이며 가동시간·비용 상한으로 제한한다.",
+  "manifest": "_docs/reports/raw/261113-diag-manifest-m6.json",
+  "availabilityZone": "ap-northeast-2b",
+  "arms": [
+    {
+      "key": "dx-blocking-t1600-vu10-obs1-imp0-r1",
+      "requestedRateRps": 244,
+      "ngrinderRun": false,
+      "pipeline": null,
+      "runtimeLabel": "i483-rate244-t1600-r1-a3",
+      "stamp": "261113-rate-t1600",
+      "connectionAnswered": 400,
+      "connectionLatencyP50Ms": 2822.375,
+      "connectionLatencyP95Ms": 3436.637,
+      "observedAiInflightMax": 311.0,
+      "observedTomcatThreadsMax": 401.0,
+      "kernel": {
+        "i483-rate244-t1600-r1-a3-host.csv": {
+          "samples": 92,
+          "minimumAvailableRatio": 0.8051924120710752
+        },
+        "i483-rate244-t1600-r1-a3-ai-host.csv": {
+          "samples": 92,
+          "minimumAvailableRatio": 0.7088855743904149
+        }
+      }
+    },
+    {
+      "key": "dx-blocking-tvirt-vu10-obs1-imp0-r1",
+      "requestedRateRps": 244,
+      "ngrinderRun": true,
+      "pipeline": {
+        "outcomes": {
+          "ANSWERED": 289
+        },
+        "errors": 0.0,
+        "finalSnapshots": 1
+      },
+      "runtimeLabel": "i483-rate244-tvirt-r1-a3",
+      "stamp": "261113",
+      "connectionAnswered": 400,
+      "connectionLatencyP50Ms": 3230.696,
+      "connectionLatencyP95Ms": 4336.309,
+      "observedAiInflightMax": 304.0,
+      "observedTomcatThreadsMax": -1.0,
+      "kernel": {
+        "i483-rate244-tvirt-r1-a3-host.csv": {
+          "samples": 99,
+          "minimumAvailableRatio": 0.8070585222693917
+        },
+        "i483-rate244-tvirt-r1-a3-ai-host.csv": {
+          "samples": 100,
+          "minimumAvailableRatio": 0.708568655813425
+        }
+      }
+    }
+  ],
+  "mainRoundsExecuted": 0,
+  "shutdown": {
+    "active": {
+      "value": [],
+      "Count": 0
+    },
+    "utc": "2026-11-12T16:58:41.9758165Z",
+    "elapsedSeconds": 3155.2285099,
+    "cleanupExit": 0
+  },
+  "finalEc2": {
+    "capturedAt": "2026-11-12T17:01:03.771623+00:00",
+    "active": []
+  },
+  "problems": [],
+  "limitsOfInterpretation": "짧은 연결 점검이다. 발생기는 앱CPU를 공유한다. TPS 증빙이나1000VU 본회차 성능 또는1600건 순간폭주 통과를 보장하지 않는다."
+}

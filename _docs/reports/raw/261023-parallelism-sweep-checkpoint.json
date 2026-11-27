@@ -1,0 +1,253 @@
+{
+  "decision": "ADR-043",
+  "completePoints": [
+    {
+      "roundKey": "inmemory-c-vu1000",
+      "testId": 2,
+      "windowSeconds": 480,
+      "samples": 240,
+      "requests": 157820,
+      "errors": 0,
+      "tps": 328.7916666666667,
+      "meanIncludingDegradedMs": 41.14885581675326,
+      "pendingAfter": 0,
+      "actualWorkers": 3,
+      "degradedWholeRoundBefore": null,
+      "degradedWholeRoundAfter": {
+        "reason=QUEUE_SATURATED": 231429.0,
+        "reason=WAIT_TIMEOUT": 210.0
+      },
+      "sourcesSha256": {
+        "_docs\\reports\\raw\\261023-cloudwatch-app-inmemory-c-vu1000-p6.json": "6e482d4740244c4b4aadb74585aa690128774644a12baf950c614736438eaa0d",
+        "_docs\\reports\\raw\\261023-cloudwatch-app-inmemory-c-vu1000.json": "eaab4cf5ca2dc8eaa66169786f82866e91762c5073ad36b6ff69e899b2657a86",
+        "_docs\\reports\\raw\\261023-cloudwatch-edge-inmemory-c-vu1000-p6.json": "9625ee30f4d2b87cc441f6a71f4adbb1080aceab9f17f7386037c0874374e333",
+        "_docs\\reports\\raw\\261023-cloudwatch-edge-inmemory-c-vu1000.json": "3d2aaef26567436939a866492af972f9af8587acd2bcfcbcc7a03e8b8ff159fa",
+        "_docs\\reports\\raw\\261023-cloudwatch-gen-agent-inmemory-c-vu1000-p6.json": "b0fdbc6fbed9905146f2856447a4ee9625ead74d04f60b8ed8d879776a5ab2ed",
+        "_docs\\reports\\raw\\261023-cloudwatch-gen-agent-inmemory-c-vu1000.json": "8c8c23a10f04f3735e34b5f3bc19e5cafd49274e896634ca56e4382269b99d92",
+        "_docs\\reports\\raw\\261023-cloudwatch-gen-controller-inmemory-c-vu1000-p6.json": "d3da3d8b331c17fc2ab22221378bd80787e2b21fc44c02ed73e9e2c2dcc1e8db",
+        "_docs\\reports\\raw\\261023-cloudwatch-gen-controller-inmemory-c-vu1000.json": "f54b3107ffd00c41a0a4fd78930951c955f201ee113359cbd18eb26dedc88d20",
+        "_docs\\reports\\raw\\261023-config-inmemory-c-vu1000-p6.json": "cee249f0045bc52ed6693696c35cff8e1cc27f093b8dfc8886cfdfe5667f3ccb",
+        "_docs\\reports\\raw\\261023-config-inmemory-c-vu1000.json": "b9e97c033e10c7a846f98dbce2094e479214b8ea95e226a2af2f92c3df486e1c",
+        "_docs\\reports\\raw\\261023-latency-inmemory-c-vu1000-p6.csv": "afdd0ef4023579e97fa26c3a94c1d15ac37a5981e1d3bad0f4247d7d449d9198",
+        "_docs\\reports\\raw\\261023-latency-inmemory-c-vu1000.csv": "e0314510603fa8116142baf9ffe858ad8c531a0dfc5cb54325cd97af3c78aa94",
+        "_docs\\reports\\raw\\261023-metrics-ai-inmemory-c-vu1000-after.txt": "01e3142b19c0c88c0953ca4773b07e9533b11928b9e28efb9f89597b5eb61b52",
+        "_docs\\reports\\raw\\261023-metrics-ai-inmemory-c-vu1000-before.txt": "0ea2ce53e2456e2a361e8468f4b805a37a61b1f7dea60e7d50646d967f360f39",
+        "_docs\\reports\\raw\\261023-metrics-ai-inmemory-c-vu1000-p6-after.txt": "1ebe3ff105fca0cb6530d421eff09748b73190de397a009f7592dc024d7084ae",
+        "_docs\\reports\\raw\\261023-metrics-ai-inmemory-c-vu1000-p6-before.txt": "8fe6d8cdc2896eaa0ba6b1b3497f048af25c54c78f2593c44ffcd9866542e464",
+        "_docs\\reports\\raw\\261023-metrics-api-inmemory-c-vu1000-after.txt": "1cd0954a2e2abd4f9a2155e0caef76ea741191258939dfb0d0bd0874d0aa1265",
+        "_docs\\reports\\raw\\261023-metrics-api-inmemory-c-vu1000-before.txt": "d6c8cbb941be6fe1d9e8643d90adce224edd1e0a82d27a5f409a9fb89cb677fc",
+        "_docs\\reports\\raw\\261023-metrics-api-inmemory-c-vu1000-p6-after.txt": "f626eef19737800a4006045d94bfd8f55a3f537193b4630f596b4a3c224e7264",
+        "_docs\\reports\\raw\\261023-metrics-api-inmemory-c-vu1000-p6-before.txt": "628c7968af9aa3ac92d8f9527c847a8b4aa5eb1a02d0cb23cc546ba15a5ca99e",
+        "_docs\\reports\\raw\\261023-ngrinder-inmemory-c-vu1000-p6.json": "a04e734a10e76fa922faf04afca037ff0238cfdf5c1df4d78c8cdad3d097b74a",
+        "_docs\\reports\\raw\\261023-ngrinder-inmemory-c-vu1000.json": "ec0873c1240cd51da6cac4bce04142c504e2d353789aab40fd74bde33c71b921",
+        "_docs\\reports\\raw\\261023-outcome-inmemory-c-vu1000-p6.csv": "fbbf5191b5d534516a21a7f36360fb382436763d4e485fc8fc7416f33629bec2",
+        "_docs\\reports\\raw\\261023-outcome-inmemory-c-vu1000.csv": "e931a44a76f1ace2a4d86514f6ed25498dc9656f80885f24ca85d3386eb071a9",
+        "_docs\\reports\\raw\\261023-queue-inmemory-c-vu1000-p6.csv": "362ccef7407cdfdc96c4b0b4b09963e2ee73d677349461faf161b7825440eb56",
+        "_docs\\reports\\raw\\261023-queue-inmemory-c-vu1000.csv": "5ddc416c9d142f599ff6929f384fe4d94a599f93f569cec3556b39d11f64d139",
+        "_docs\\reports\\raw\\261023-run-inmemory-c-vu1000-p6.txt": "d1606f4e956e6f3473df242f13849b765802f546bc7ba7911ce8f206d1cc5a10",
+        "_docs\\reports\\raw\\261023-run-inmemory-c-vu1000.txt": "2b505864b7310017143658112e6276c0341bf8e62b2d7eaecc57b6355e2b3eee",
+        "_docs\\reports\\raw\\261023-runparam-inmemory-c-vu1000-p6.txt": "598fa7f5241a8cbf95959dd82b230ce16da4db0831a8ec23fde972bf82384c35",
+        "_docs\\reports\\raw\\261023-runparam-inmemory-c-vu1000.txt": "e5b7e0fbade6f3d66052eb6712469bc927248294cf4585cd8d5c11a4b354c468"
+      },
+      "generatorClassification": {
+        "roundKey": "inmemory-c-vu1000",
+        "testId": 2,
+        "startTime": 1792716363388,
+        "window_epoch_sec": [
+          1792716753,
+          1792717233
+        ],
+        "ngrinder": {
+          "tps": 275.49,
+          "peakTps": 358.0,
+          "meanTestTime": 48.69,
+          "tests": 232002,
+          "errors": 0
+        },
+        "outcome": {
+          "all": {
+            "DEGRADED:QUEUE_SATURATED": 231429,
+            "ANSWERED": 2078,
+            "DEGRADED:WAIT_TIMEOUT": 210
+          },
+          "window": {
+            "ANSWERED": 1132,
+            "DEGRADED:QUEUE_SATURATED": 148122,
+            "DEGRADED:WAIT_TIMEOUT": 100
+          }
+        },
+        "latency": {
+          "all": {
+            "*": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=50ms",
+              "n": "233717"
+            },
+            "DEGRADED:QUEUE_SATURATED": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=50ms",
+              "n": "231429"
+            },
+            "ANSWERED": {
+              "p50": "<=5000ms",
+              "p95": "<=6000ms",
+              "p99": "<=6000ms",
+              "n": "2078"
+            },
+            "DEGRADED:WAIT_TIMEOUT": {
+              "p50": "<=6000ms",
+              "p95": "<=6000ms",
+              "p99": "<=6000ms",
+              "n": "210"
+            }
+          },
+          "window": {
+            "*": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=50ms",
+              "n": "149354"
+            },
+            "ANSWERED": {
+              "p50": "<=5000ms",
+              "p95": "<=6000ms",
+              "p99": "<=6000ms",
+              "n": "1132"
+            },
+            "DEGRADED:QUEUE_SATURATED": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=50ms",
+              "n": "148122"
+            },
+            "DEGRADED:WAIT_TIMEOUT": {
+              "p50": "<=6000ms",
+              "p95": "<=6000ms",
+              "p99": "<=6000ms",
+              "n": "100"
+            }
+          }
+        }
+      }
+    },
+    {
+      "roundKey": "inmemory-c-vu1000-p6",
+      "testId": 3,
+      "windowSeconds": 480,
+      "samples": 240,
+      "requests": 157281,
+      "errors": 0,
+      "tps": 327.66875,
+      "meanIncludingDegradedMs": 50.499978166466384,
+      "pendingAfter": 0,
+      "actualWorkers": 6,
+      "degradedWholeRoundBefore": null,
+      "degradedWholeRoundAfter": {
+        "reason=QUEUE_SATURATED": 228200.0
+      },
+      "sourcesSha256": {
+        "_docs\\reports\\raw\\261023-cloudwatch-app-inmemory-c-vu1000-p6.json": "6e482d4740244c4b4aadb74585aa690128774644a12baf950c614736438eaa0d",
+        "_docs\\reports\\raw\\261023-cloudwatch-edge-inmemory-c-vu1000-p6.json": "9625ee30f4d2b87cc441f6a71f4adbb1080aceab9f17f7386037c0874374e333",
+        "_docs\\reports\\raw\\261023-cloudwatch-gen-agent-inmemory-c-vu1000-p6.json": "b0fdbc6fbed9905146f2856447a4ee9625ead74d04f60b8ed8d879776a5ab2ed",
+        "_docs\\reports\\raw\\261023-cloudwatch-gen-controller-inmemory-c-vu1000-p6.json": "d3da3d8b331c17fc2ab22221378bd80787e2b21fc44c02ed73e9e2c2dcc1e8db",
+        "_docs\\reports\\raw\\261023-config-inmemory-c-vu1000-p6.json": "cee249f0045bc52ed6693696c35cff8e1cc27f093b8dfc8886cfdfe5667f3ccb",
+        "_docs\\reports\\raw\\261023-latency-inmemory-c-vu1000-p6.csv": "afdd0ef4023579e97fa26c3a94c1d15ac37a5981e1d3bad0f4247d7d449d9198",
+        "_docs\\reports\\raw\\261023-metrics-ai-inmemory-c-vu1000-p6-after.txt": "1ebe3ff105fca0cb6530d421eff09748b73190de397a009f7592dc024d7084ae",
+        "_docs\\reports\\raw\\261023-metrics-ai-inmemory-c-vu1000-p6-before.txt": "8fe6d8cdc2896eaa0ba6b1b3497f048af25c54c78f2593c44ffcd9866542e464",
+        "_docs\\reports\\raw\\261023-metrics-api-inmemory-c-vu1000-p6-after.txt": "f626eef19737800a4006045d94bfd8f55a3f537193b4630f596b4a3c224e7264",
+        "_docs\\reports\\raw\\261023-metrics-api-inmemory-c-vu1000-p6-before.txt": "628c7968af9aa3ac92d8f9527c847a8b4aa5eb1a02d0cb23cc546ba15a5ca99e",
+        "_docs\\reports\\raw\\261023-ngrinder-inmemory-c-vu1000-p6.json": "a04e734a10e76fa922faf04afca037ff0238cfdf5c1df4d78c8cdad3d097b74a",
+        "_docs\\reports\\raw\\261023-outcome-inmemory-c-vu1000-p6.csv": "fbbf5191b5d534516a21a7f36360fb382436763d4e485fc8fc7416f33629bec2",
+        "_docs\\reports\\raw\\261023-queue-inmemory-c-vu1000-p6.csv": "362ccef7407cdfdc96c4b0b4b09963e2ee73d677349461faf161b7825440eb56",
+        "_docs\\reports\\raw\\261023-run-inmemory-c-vu1000-p6.txt": "d1606f4e956e6f3473df242f13849b765802f546bc7ba7911ce8f206d1cc5a10",
+        "_docs\\reports\\raw\\261023-runparam-inmemory-c-vu1000-p6.txt": "598fa7f5241a8cbf95959dd82b230ce16da4db0831a8ec23fde972bf82384c35"
+      },
+      "generatorClassification": {
+        "roundKey": "inmemory-c-vu1000-p6",
+        "testId": 3,
+        "startTime": 1792718207508,
+        "window_epoch_sec": [
+          1792718597,
+          1792719077
+        ],
+        "ngrinder": {
+          "tps": 274.47,
+          "peakTps": 348.0,
+          "meanTestTime": 59.92,
+          "tests": 231142,
+          "errors": 0
+        },
+        "outcome": {
+          "all": {
+            "ANSWERED": 4555,
+            "DEGRADED:QUEUE_SATURATED": 228200
+          },
+          "window": {
+            "ANSWERED": 2531,
+            "DEGRADED:QUEUE_SATURATED": 150840
+          }
+        },
+        "latency": {
+          "all": {
+            "*": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=4000ms",
+              "n": "232755"
+            },
+            "ANSWERED": {
+              "p50": "<=4000ms",
+              "p95": "<=4000ms",
+              "p99": "<=4000ms",
+              "n": "4555"
+            },
+            "DEGRADED:QUEUE_SATURATED": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=50ms",
+              "n": "228200"
+            }
+          },
+          "window": {
+            "*": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=3000ms",
+              "n": "153371"
+            },
+            "ANSWERED": {
+              "p50": "<=4000ms",
+              "p95": "<=4000ms",
+              "p99": "<=4000ms",
+              "n": "2531"
+            },
+            "DEGRADED:QUEUE_SATURATED": {
+              "p50": "<=50ms",
+              "p95": "<=50ms",
+              "p99": "<=50ms",
+              "n": "150840"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "pausedByUser": true,
+  "remaining": [
+    "inmemory-p12",
+    "kafka-p3",
+    "kafka-p6",
+    "kafka-p12"
+  ],
+  "pausedAtKst": "2026-10-23T10:43:00+09:00",
+  "awsRunningInstancesAfterCleanup": 0,
+  "pauseReason": "사용자가 10:50 전에 현재 회차까지 저장하고 전체 종료하도록 요청했다. 이후 네트워크 불안정·단절 예정. 자동 재개 없음.",
+  "notes": [
+    "p12 기동 전 임시 중지 가드가 차단했다. 배치의 FAILED 문구는 사용자 일정에 따른 정지이며 p6는 FINISHED·전후 스냅샷 수신까지 완료됐다.",
+    "261023-failed-ai-capacity-q211-inmemory-c-vu10는 첫 실패의 진단 자료다. 오래된 host-after 파일은 이번 회차 증빙에서 제외한다.",
+    "첫 실패는 시작 단계 traceback이 PowerShell에 잘렸다. 원인 미확정이며 오류 전체 보존 수정 후 같은 조건의 스모크와 두 본 회차에서는 재현되지 않았다.",
+    "발생기 히스토그램은 버킷·수집 종료 경계가 서버 카운터·nGrinder와 다르다. 저하 사유 전체 건수는 서버 전후 카운터가 정본이다."
+  ]
+}

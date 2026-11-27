@@ -1,0 +1,47 @@
+# Prometheus 스크레이프 설정(#414 · ADR-039). obs.tf가 templatefile()로 렌더링해 S3로 올린다.
+#
+# 상위(호출자): infra/terraform/obs.tf (`local.obs_files["prometheus.yml"]`)
+# 하위(협력 모듈): 앱 인스턴스의 Spring(`/actuator/prometheus`), AI 인스턴스의 FastAPI(`/internal/metrics`)
+# 워크플로우 단계: obs 기동 -> [5초 주기 pull] -> Grafana 대시보드(infra/compose/obs/dashboards/)
+#
+# BUSINESS: **5초 주기다**(ADR-039 결정 2). 회차 하나가 10분이라 CloudWatch 기본 5분 해상도로는
+#           한 점도 못 본다. "34 TPS"의 원인이던 위상 맞은 VUser 파도가 0.1초 간격 CSV 집계로 겨우 보였던
+#           수준이라, 그 파도의 주기(수 초)를 시계열로 보려면 이보다 거칠면 안 된다.
+#
+# **대상 주소는 network.tf의 고정 사설 IP에서 온다**(아래 `targets`). 이 파일에 IP를
+# 직접 적지 않는다 — 두 곳이 되면 한쪽만 고쳐진다.
+#
+# NOTE: 이 파일 안의 달러+중괄호 표기는 Terraform이 보간한다. Prometheus 쪽 달러 표현식은 쓰지 않는다.
+
+global:
+  scrape_interval: 5s
+
+  # 간격보다 짧아야 한다. 같거나 길면 느린 응답 하나가 다음 스크레이프와 겹쳐 간격이 조용히 벌어진다.
+  scrape_timeout: 4s
+
+scrape_configs:
+  # 메인 서버 — Tomcat busy · `recommendation.pending` · 큐 depth/process · 저하 사유.
+  - job_name: app
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["${app_target}"]
+
+    # BUSINESS: **시리즈 수 상한이다**(ADR-039 "남은 위험" — Kafka 클라이언트 지표 등으로 시리즈가 늘어
+    #           `obs` 자체가 포화하는 경우). 한 번의 스크레이프가 이 수를 넘으면 그 스크레이프가
+    #           통째로 실패하고 `up`이 0이 된다 — **조용히 느려지는 대신 눈에 띄게 끊긴다.**
+    #           현재 값은 아직 재지 않은 가정이다. 처음 진단 회차에서 `scrape_samples_scraped`를 보고 조정한다.
+    sample_limit: 20000
+
+  # AI 서버 — 처리 시간 · 프로세스 CPU · 메모리. in-flight 게이지는 아직 없다(ADR-039 결정 3 마지막 줄 —
+  # 계측 추가는 2차 이후다).
+  - job_name: ai
+    metrics_path: /internal/metrics
+    static_configs:
+      - targets: ["${ai_target}"]
+    sample_limit: 20000
+
+  # 관측 인스턴스 자신. 포화했을 때 "obs가 느려서 점이 비었다"를 대상의 문제와 가르려면 필요하다.
+  - job_name: prometheus
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["localhost:9090"]

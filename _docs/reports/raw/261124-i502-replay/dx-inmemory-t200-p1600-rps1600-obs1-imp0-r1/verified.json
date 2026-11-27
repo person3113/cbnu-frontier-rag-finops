@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "results.bin.gz": "3a3c0f571fdc27489b8fe36644ee5692a42ee036b58a5b21dee95788102408e7",
+    "config.json": "92820431f737ad39e16a29a3e4b4a37a4b01cdcfb1f1eac703dd12eb71eedd02",
+    "summary.json": "f338f58b9142d6a80fe9ef066bb6fdad6a1c7bba9541291ae3dfd2c763daf955"
+  },
+  "records": 1392000,
+  "metricsMatched": [
+    "sourceValid",
+    "actualRate",
+    "maxScheduleLagMs",
+    "sequenceComplete",
+    "completed",
+    "windowCounts",
+    "allCounts",
+    "answeredPerSec",
+    "completedPerSec",
+    "windowMeanMs",
+    "answeredMeanMs",
+    "windowP95Ms",
+    "answeredP95Ms",
+    "windowAnsweredRate"
+  ]
+}

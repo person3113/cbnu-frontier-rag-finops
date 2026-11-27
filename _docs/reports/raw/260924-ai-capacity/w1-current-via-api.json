@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "label": "w1-current-via-api",
+    "target": "api",
+    "seconds": 30,
+    "procs": 4,
+    "started_at": "2026-09-24T01:09:57+09:00",
+    "config": [
+      "recommendation_embedding_config_info{backend=\"stub\",max_concurrency=\"2\"} 1.0",
+      "recommendation_llm_config_info{provider=\"stub\",stub_latency_ms=\"1100\"} 1.0"
+    ]
+  },
+  "levels": [
+    {
+      "target": "api",
+      "concurrency": 40,
+      "window_s": 25.0,
+      "completed": 843,
+      "tps": 33.7,
+      "labels": {
+        "ANSWERED": 843
+      },
+      "client_mean_ms": 1173.8,
+      "p50_ms": 1152.2,
+      "p95_ms": 1264.0,
+      "p99_ms": 1506.5,
+      "ai_handled": 865,
+      "ai_handler_mean_ms": 1156.6,
+      "outside_handler_ms": 17.2,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {
+        "compose-ai-1": 46.7,
+        "compose-api-1": 36.0,
+        "compose-chroma-1": 47.6,
+        "compose-postgres-1": 1.1,
+        "compose-redis-0-1": 0.3,
+        "compose-redis-1-1": 0.3,
+        "compose-redis-2-1": 0.3
+      },
+      "generator_cores": 0.2,
+      "generator_procs": 4
+    },
+    {
+      "target": "api",
+      "concurrency": 80,
+      "window_s": 25.0,
+      "completed": 1547,
+      "tps": 61.9,
+      "labels": {
+        "ANSWERED": 1547
+      },
+      "client_mean_ms": 1295.0,
+      "p50_ms": 1295.8,
+      "p95_ms": 1484.2,
+      "p99_ms": 1551.8,
+      "ai_handled": 1537,
+      "ai_handler_mean_ms": 1274.3,
+      "outside_handler_ms": 20.7,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {
+        "compose-ai-1": 100.4,
+        "compose-api-1": 48.3,
+        "compose-chroma-1": 91.4,
+        "compose-postgres-1": 0.3,
+        "compose-redis-0-1": 0.3,
+        "compose-redis-1-1": 0.2,
+        "compose-redis-2-1": 0.3
+      },
+      "generator_cores": 0.27,
+      "generator_procs": 4
+    },
+    {
+      "target": "api",
+      "concurrency": 160,
+      "window_s": 25.0,
+      "completed": 1751,
+      "tps": 70.0,
+      "labels": {
+        "ANSWERED": 1751
+      },
+      "client_mean_ms": 2280.2,
+      "p50_ms": 2267.3,
+      "p95_ms": 2466.5,
+      "p99_ms": 2561.6,
+      "ai_handled": 1742,
+      "ai_handler_mean_ms": 2266.1,
+      "outside_handler_ms": 14.2,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {
+        "compose-ai-1": 119.0,
+        "compose-api-1": 35.4,
+        "compose-chroma-1": 101.6,
+        "compose-postgres-1": 0.0,
+        "compose-redis-0-1": 1.3,
+        "compose-redis-1-1": 1.4,
+        "compose-redis-2-1": 0.2
+      },
+      "generator_cores": 0.32,
+      "generator_procs": 4
+    },
+    {
+      "target": "api",
+      "concurrency": 240,
+      "window_s": 25.0,
+      "completed": 1726,
+      "tps": 69.0,
+      "labels": {
+        "ANSWERED": 1726
+      },
+      "client_mean_ms": 3505.0,
+      "p50_ms": 3465.3,
+      "p95_ms": 3775.2,
+      "p99_ms": 4545.4,
+      "ai_handled": 1730,
+      "ai_handler_mean_ms": 2876.1,
+      "outside_handler_ms": 628.9,
+      "search_mean_ms": null,
+      "search_p95_ms": null,
+      "llm_mean_ms": null,
+      "cpu_mean_pct": {
+        "compose-ai-1": 118.4,
+        "compose-api-1": 38.6,
+        "compose-chroma-1": 96.6,
+        "compose-postgres-1": 1.5,
+        "compose-redis-0-1": 0.2,
+        "compose-redis-1-1": 0.3,
+        "compose-redis-2-1": 0.2
+      },
+      "generator_cores": 0.35,
+      "generator_procs": 4
+    }
+  ]
+}

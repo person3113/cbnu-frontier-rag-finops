@@ -1,0 +1,76 @@
+{
+  "issue": 406,
+  "spec": ["R-01", "F-01", "S-01", "S-04", "K-1", "K-2", "K-3", "K-7"],
+  "specVersion": "v0.28-retrieval-region-filter",
+  "preparedAt": "2026-11-10T00:45:00Z",
+  "cleanupDeadlineUTC": "2026-11-10T05:00:00Z",
+  "manifest": "_docs/reports/raw/261110-diag-manifest-m3.json",
+  "baselineManifests": [
+    "_docs/reports/raw/261101-diag-manifest-m1.json",
+    "_docs/reports/raw/261107-diag-manifest-m2.json"
+  ],
+  "imageTag": "78773861ef2fd021eaf100c390611d8506644f0a",
+  "imageTagNote": "m2 이미지 cd9fb8c0이 ECR 3세대 정책으로 만료돼 현재 main 이미지로 고정한다. git diff cd9fb8c0 7877386 -- apps/api apps/ai/app apps/ai/Dockerfile apps/ai/pyproject.toml 은 0 바이트다. 입력·부하·스텁·호스트·런타임 항목은 m2와 같고 이미지 태그·digest만 다르다.",
+  "userApproval": "2026-11-10 사용자 승인: 공통 스택 가동 상한 16h를 20h로 올리고 계획대로 최대 5회 실행한다.",
+  "reusedFrom459": [
+    "dx-blocking-t200-vu1000-obs1-imp0-r2",
+    "dx-blocking-t200-vu1000-obs1-imp0-r3",
+    "dx-blocking-t400-vu1000-obs1-imp0-r1"
+  ],
+  "reusedFrom460": [
+    "dx-inmemory-t200-p96-vu1000-obs1-imp0-r1",
+    "dx-inmemory-t200-p96-vu1000-obs1-imp0-r2",
+    "dx-kafka-t200-p96-vu1000-obs1-imp0-r1",
+    "dx-kafka-t200-p96-vu1000-obs1-imp0-r2"
+  ],
+  "reusedFrom416": [
+    "dx-inmemory-t200-p12-vu1000-obs1-imp0-r1",
+    "dx-kafka-t200-p12-vu1000-obs1-imp0-r1"
+  ],
+  "plannedNewRounds": [
+    "dx-blocking-tvirt-vu1000-obs1-imp0-r1",
+    "dx-blocking-t400-vu1000-obs1-imp0-r2",
+    "dx-blocking-t200-vu1000-obs1-imp0-r4",
+    "조건부: dx-blocking-tvirt-vu1000-obs1-imp0-r2 (D 결과가 흔들릴 때만)",
+    "조건부: 회차 밖 프로파일 1회 (D에 핀닝·지연 이상 징후가 있을 때만, 최대 10분)"
+  ],
+  "fixedKnobs": {
+    "inmemoryCapacity": 10,
+    "waitTimeout": "PT5S",
+    "aiRequestTimeout": "PT4S",
+    "hikariMaximumPoolSize": 10,
+    "llmProvider": "stub",
+    "llmStubLatencyMs": 1100,
+    "embeddingBackend": "stub",
+    "embeddingMaxConcurrency": 2,
+    "cacheLookupEnabled": false,
+    "cacheWriteEnabled": false,
+    "retrievalMaxDistance": 2.0,
+    "vusers": 1000,
+    "durationSec": 870,
+    "windowOffsetSec": [390, 870]
+  },
+  "caps": {
+    "issueRoundCap": 6,
+    "plannedMaxNewRounds": 5,
+    "roundDurationSec": 870,
+    "roundRequestCap": 500000,
+    "globalStackHoursCap": 20.0,
+    "globalStackHoursCapNote": "기존 16h 상한을 사용자 승인으로 20h로 올렸다. 누적 실가동은 #460 보고서 기준 13.05h(보수 계산 15.36h).",
+    "maxStackHoursThisIssue": 4.0,
+    "singleActionKrwCap": 5000,
+    "novemberGrossKrwCap": 40000
+  },
+  "costEstimate": {
+    "fxKrwPerUsd": 1600,
+    "contingencyMultiplier": 1.2,
+    "stackRateUsdPerHourOnDemandWithoutBroker": 0.46147,
+    "ancillaryUsd": 0.25,
+    "novemberGrossBeforeUsd": 7.5640,
+    "novemberGrossBeforeKrw": 12103,
+    "otherNovemberReservedKrw": 19500,
+    "maxThisRunOnDemandUsd": 2.0959,
+    "maxThisRunWithContingencyKrw": 4024,
+    "projectedNovemberUpperBoundKrw": 35627
+  }
+}

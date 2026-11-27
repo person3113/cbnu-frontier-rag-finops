@@ -1,0 +1,145 @@
+{
+  "selectedRate": null,
+  "results": [
+    {
+      "epoch": 1795522365.5744884,
+      "completed": 24000,
+      "counts": {
+        "DEGRADED_QUEUE_SATURATED": 1465,
+        "ANSWERED": 22464,
+        "DEGRADED_AI_PATH_FAILED": 41,
+        "DEGRADED_WAIT_TIMEOUT": 30
+      },
+      "decodeErrors": 0,
+      "sourceErrors": {},
+      "sourceValid": true,
+      "actualRate": 400.0,
+      "maxScheduleLagMs": 24.756439,
+      "sequenceComplete": true,
+      "admissionOriginNs": 1795522304430841858,
+      "windowStartNs": 1795522304430841858,
+      "windowEndNs": 1795522364430841858,
+      "allCounts": {
+        "DEGRADED_QUEUE_SATURATED": 1465,
+        "ANSWERED": 22464,
+        "DEGRADED_AI_PATH_FAILED": 41,
+        "DEGRADED_WAIT_TIMEOUT": 30
+      },
+      "allP95Ms": 2816.052421,
+      "allMeanMs": 1283.0420497950415,
+      "allAnsweredRate": 0.936,
+      "windowCounts": {
+        "DEGRADED_QUEUE_SATURATED": 1465,
+        "ANSWERED": 22023,
+        "DEGRADED_AI_PATH_FAILED": 41,
+        "DEGRADED_WAIT_TIMEOUT": 30
+      },
+      "windowMeanMs": 1286.3926328856487,
+      "windowP95Ms": 2834.578971,
+      "windowAnsweredRate": 0.9348019865019738,
+      "windowSeconds": 60.0,
+      "answeredPerSec": 367.05,
+      "completedPerSec": 392.65,
+      "answeredMeanMs": 1338.9318474517095,
+      "answeredP95Ms": 2817.762747,
+      "errors": [],
+      "attackExit": 0,
+      "decoderExit": 0,
+      "stopped": [],
+      "teeErrors": [],
+      "rate": 400,
+      "sourceCpuMaxRatio": 0.2773109243697479,
+      "sourceAvailableRatio": 0.8146080643378062
+    },
+    {
+      "epoch": 1795522445.0322733,
+      "completed": 48000,
+      "counts": {
+        "DEGRADED_QUEUE_SATURATED": 1253,
+        "ANSWERED": 46747
+      },
+      "decodeErrors": 0,
+      "sourceErrors": {},
+      "sourceValid": true,
+      "actualRate": 800.0,
+      "maxScheduleLagMs": 31.559635,
+      "sequenceComplete": true,
+      "admissionOriginNs": 1795522383779382474,
+      "windowStartNs": 1795522383779382474,
+      "windowEndNs": 1795522443779382474,
+      "allCounts": {
+        "DEGRADED_QUEUE_SATURATED": 1253,
+        "ANSWERED": 46747
+      },
+      "allP95Ms": 1431.571157,
+      "allMeanMs": 1144.5826957639792,
+      "allAnsweredRate": 0.9738958333333333,
+      "windowCounts": {
+        "DEGRADED_QUEUE_SATURATED": 1253,
+        "ANSWERED": 45888
+      },
+      "windowMeanMs": 1145.2413984921193,
+      "windowP95Ms": 1435.525383,
+      "windowAnsweredRate": 0.9734201650368045,
+      "windowSeconds": 60.0,
+      "answeredPerSec": 764.8,
+      "completedPerSec": 785.6833333333333,
+      "answeredMeanMs": 1175.162049631167,
+      "answeredP95Ms": 1441.969617,
+      "errors": [],
+      "attackExit": 0,
+      "decoderExit": 0,
+      "stopped": [],
+      "teeErrors": [],
+      "rate": 800,
+      "sourceCpuMaxRatio": 0.32450331125827814,
+      "sourceAvailableRatio": 0.808378819954875
+    },
+    {
+      "epoch": 1795522524.798253,
+      "completed": 95999,
+      "counts": {
+        "DEGRADED_QUEUE_SATURATED": 35876,
+        "ANSWERED": 60123
+      },
+      "decodeErrors": 0,
+      "sourceErrors": {},
+      "sourceValid": true,
+      "actualRate": 1599.9833333333333,
+      "maxScheduleLagMs": 36.36159,
+      "sequenceComplete": true,
+      "admissionOriginNs": 1795522463419701693,
+      "windowStartNs": 1795522463419701693,
+      "windowEndNs": 1795522523419701693,
+      "allCounts": {
+        "DEGRADED_QUEUE_SATURATED": 35876,
+        "ANSWERED": 60123
+      },
+      "allP95Ms": 1864.492636,
+      "allMeanMs": 942.6242253648163,
+      "allAnsweredRate": 0.6262877738309774,
+      "windowCounts": {
+        "DEGRADED_QUEUE_SATURATED": 35876,
+        "ANSWERED": 58602
+      },
+      "windowMeanMs": 936.812095388736,
+      "windowP95Ms": 1868.233119,
+      "windowAnsweredRate": 0.6202713859311162,
+      "windowSeconds": 60.0,
+      "answeredPerSec": 976.7,
+      "completedPerSec": 1574.6333333333334,
+      "answeredMeanMs": 1504.4510847537115,
+      "answeredP95Ms": 2071.178592,
+      "errors": [],
+      "attackExit": 0,
+      "decoderExit": 0,
+      "stopped": [],
+      "teeErrors": [],
+      "rate": 1600,
+      "sourceCpuMaxRatio": 0.325,
+      "sourceAvailableRatio": 0.8005863781729734
+    }
+  ],
+  "selectionRule": "150 이상, 실제 유입99%, 지연250ms, 정상99%, p95<=2s, CPU<85%, 가용 메모리>=10%",
+  "mainRoundsExecuted": 0
+}

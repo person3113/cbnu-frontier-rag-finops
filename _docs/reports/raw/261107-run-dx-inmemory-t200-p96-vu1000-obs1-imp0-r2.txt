@@ -1,0 +1,53 @@
+﻿create -> 200 {
+  "id" : 7,
+  "createdAt" : 1794039844721,
+  "createdBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    "email" : "ngrinder-admin@naver.com"
+  },
+  "lastModifiedAt" : 1794039844721,
+  "lastModifiedBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    
+test id=7
+[   22s] status=TESTING
+[   46s] status=TESTING
+[   71s] status=TESTING
+[   98s] status=TESTING
+[  123s] status=TESTING
+[  149s] status=TESTING
+[  174s] status=TESTING
+[  199s] status=TESTING
+[  224s] status=TESTING
+[  249s] status=TESTING
+[  275s] status=TESTING
+[  300s] status=TESTING
+[  325s] status=TESTING
+[  350s] status=TESTING
+[  376s] status=TESTING
+[  401s] status=TESTING
+[  426s] status=TESTING
+[  451s] status=TESTING
+[  476s] status=TESTING
+[  501s] status=TESTING
+[  526s] status=TESTING
+[  551s] status=TESTING
+[  576s] status=TESTING
+[  600s] status=TESTING
+[  625s] status=TESTING
+[  650s] status=TESTING
+[  676s] status=TESTING
+[  701s] status=TESTING
+[  725s] status=TESTING
+[  751s] status=TESTING
+[  776s] status=TESTING
+[  801s] status=TESTING
+[  826s] status=TESTING
+[  851s] status=TESTING
+[  875s] status=FINISHED
+요약 -> C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261107-ngrinder-dx-inmemory-t200-p96-vu1000-obs1-imp0-r2.json
+최종 status=FINISHED · The test is successfully finished.

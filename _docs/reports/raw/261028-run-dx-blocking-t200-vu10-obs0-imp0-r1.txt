@@ -1,0 +1,26 @@
+﻿create -> 200 {
+  "id" : 1,
+  "createdAt" : 1793186850849,
+  "createdBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    "email" : "ngrinder-admin@naver.com"
+  },
+  "lastModifiedAt" : 1793186850849,
+  "lastModifiedBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    
+test id=1
+[   22s] status=TESTING
+[   47s] status=TESTING
+[   72s] status=TESTING
+[중단] forced: 스모크 중단 API 실측 (60초)
+stop -> 200 {
+  "success" : true
+}
+[   97s] status=CANCELED
+요약 -> C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261028-ngrinder-dx-blocking-t200-vu10-obs0-imp0-r1.json
+최종 status=CANCELED · Stop requested by user

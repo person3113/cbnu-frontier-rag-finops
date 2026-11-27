@@ -1,0 +1,172 @@
+{
+  "issue": 360,
+  "generatedAt": "2026-09-25T16:05:21+09:00",
+  "steps": 150,
+  "shuffledOrder": [],
+  "byDeleteSize": [],
+  "pauseAfterDelete": [
+    {
+      "pauseSeconds": 60,
+      "firstBreak": {
+        "step": 76,
+        "count": 100,
+        "broken": [
+          {
+            "variant": "청주 관광지 추천",
+            "original": "청주 가볼 만한 곳"
+          },
+          {
+            "variant": "청주에서 가볼만한곳",
+            "original": "청주 가볼 만한 곳"
+          }
+        ]
+      }
+    },
+    {
+      "pauseSeconds": 300,
+      "firstBreak": {
+        "step": 76,
+        "count": 100,
+        "broken": [
+          {
+            "variant": "청주 관광지 추천",
+            "original": "청주 가볼 만한 곳"
+          },
+          {
+            "variant": "청주에서 가볼만한곳",
+            "original": "청주 가볼 만한 곳"
+          }
+        ]
+      }
+    }
+  ],
+  "originalsNotDeletedBefore": [
+    {
+      "deletedBefore": 5234,
+      "originalsDeletedBefore": false,
+      "firstBreak": {
+        "step": 76,
+        "count": 100,
+        "broken": [
+          {
+            "variant": "청주 관광지 추천",
+            "original": "청주 가볼 만한 곳"
+          },
+          {
+            "variant": "청주에서 가볼만한곳",
+            "original": "청주 가볼 만한 곳"
+          },
+          {
+            "variant": "충주 관광지 추천",
+            "original": "충주 가볼 만한 곳"
+          },
+          {
+            "variant": "충주 놀러 갈 만한 데",
+            "original": "충주 가볼 만한 곳"
+          },
+          {
+            "variant": "충청북도 캠핑장 알려줘",
+            "original": "충북 캠핑장 추천"
+          },
+          {
+            "variant": "충북에서 캠핑하기 좋은 곳",
+            "original": "충북 캠핑장 추천"
+          },
+          {
+            "variant": "강원도 캠핑장 알려줘",
+            "original": "강원 캠핑장 추천"
+          },
+          {
+            "variant": "겨울 축제 뭐가 있어?",
+            "original": "겨울에 열리는 축제 알려줘"
+          },
+          {
+            "variant": "겨울철 축제 추천",
+            "original": "겨울에 열리는 축제 알려줘"
+          },
+          {
+            "variant": "여름 축제 뭐가 있어?",
+            "original": "여름에 열리는 축제 알려줘"
+          },
+          {
+            "variant": "충청북도에서 하는 축제",
+            "original": "충북 축제 일정"
+          },
+          {
+            "variant": "충청북도 박물관 어디 있어?",
+            "original": "충북 박물관 추천"
+          },
+          {
+            "variant": "어린이랑 갈 만한 실내 장소",
+            "original": "아이와 함께 가기 좋은 실내 시설"
+          },
+          {
+            "variant": "제주 가볼 만한 관광지",
+            "original": "제주도 여행지 추천"
+          },
+          {
+            "variant": "대전에서 가볼 만한 곳",
+            "original": "대전 관광지"
+          }
+        ],
+        "lost": [
+          {
+            "original": "대전 관광지",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "제주도 여행지 추천",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "충주 가볼 만한 곳",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "충북 박물관 추천",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "청주 가볼 만한 곳",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "충북 축제 일정",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "강원 캠핑장 추천",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "겨울에 열리는 축제 알려줘",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "여름에 열리는 축제 알려줘",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "충북 캠핑장 추천",
+            "storedByGet": true,
+            "selfQuery": null
+          },
+          {
+            "original": "아이와 함께 가기 좋은 실내 시설",
+            "storedByGet": true,
+            "selfQuery": null
+          }
+        ]
+      }
+    }
+  ]
+}

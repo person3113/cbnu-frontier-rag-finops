@@ -1,0 +1,24 @@
+{
+  "purpose": "isolated-management-port saturation proof (#474, ADR-048); no main rounds",
+  "manifest": "_docs/reports/raw/261113-zero-manifest-m9-mgmt8081.json",
+  "manifestSha256": "0c8c3ffcbf1098ac524ef0757dd837676742a0f53bf763e66ac5a7739edcf659",
+  "purchase": "OnDemand",
+  "maxMinutes": 25,
+  "maxKrw": 600,
+  "estimatedKrw": 505,
+  "assumption": {
+    "hourlyUsdAllSevenHosts": 0.5598431506849315,
+    "fx": 1600,
+    "contingency": 1.2,
+    "ancillaryUsd": 0.03
+  },
+  "projectedMonthUpperKrw": 45853,
+  "monthCeilingKrw": 50000,
+  "requests": {
+    "serviceRequests": 900,
+    "ledgerBoundary": 1000
+  },
+  "createdAt": "2026-11-13",
+  "issue": 474,
+  "specVersion": "v0.31-isolated-management-observation"
+}

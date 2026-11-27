@@ -1,0 +1,18 @@
+{
+  "phase": "before",
+  "label": "costack",
+  "capturedAt": "2026-09-21T14:25:52Z",
+  "instanceId": "i-0a6bc00a7d44a2b45",
+  "instanceType": "m7i-flex.large",
+  "nproc": 2,
+  "memTotalKb": 7966700,
+  "memAvailableKb": 5799876,
+  "loadAverage": "0.14 0.15 0.22",
+  "containers": [
+    "compose-ai-1",
+    "compose-api-1",
+    "compose-postgres-1",
+    "compose-chroma-1",
+    "compose-redis-1"
+  ]
+}

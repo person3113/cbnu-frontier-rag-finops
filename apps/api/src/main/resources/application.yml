@@ -1,0 +1,340 @@
+# 메인 서버의 기본 설정. 측정 회차마다 무엇으로 돌았는지가 리포트의 입력이라
+# (ARCHITECTURE.md 8절), 기본값에 기대지 않고 여기에 적어 둔다.
+
+spring:
+  application:
+    name: frontier-api
+  autoconfigure:
+    # BUSINESS: 인증 수단은 우리가 만든 것 하나다(#107). 이걸 빼지 않으면 Spring Boot가
+    #           기동할 때 인메모리 사용자 하나와 임시 비밀번호를 만들어 로그에 찍는다 —
+    #           우리 필터체인은 JWT만 받으므로 쓰이지 않는 계정인데, 결과보고서·시연에서
+    #           "이 서버에는 기본 계정이 있다"로 읽힌다.
+    #
+    # BUSINESS: Redis 자동 설정도 뺀다(#143). 캐시 Redis는 노드가 여럿이고 노드 선택은 해시 링이
+    #           한다(config/CacheConfig · recommendation.cache.redis). 자동 설정이 만드는 노드
+    #           하나짜리 연결이 남아 있으면, 누군가 그걸 주입받아 링을 건너뛰는 순간 키가 조용히
+    #           다른 노드로 간다 — 오류 없이 히트만 사라지는 종류의 버그다.
+    exclude:
+      - org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisReactiveAutoConfiguration
+  datasource:
+    # 비밀값에는 기본값을 두지 않는다. 없으면 기동이 실패하는 편이, 빈 비밀번호로 뜨는 것보다 낫다.
+    # 값은 compose가 주입하고, 사람이 .env에 채운다(.env.example 참고).
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/frontier}
+    username: ${SPRING_DATASOURCE_USERNAME:frontier}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    # NOTE: HikariCP 풀 크기를 여기서 정하지 않는다. 기본값(10)으로 두고, 전후 비교를 하는
+    #       #39가 이 자리에 값을 적는다 — 지금 임의로 적으면 그 비교의 "전"이 없어진다.
+  jpa:
+    hibernate:
+      # BUSINESS: 스키마를 만드는 건 Flyway 하나다. `update`로 두면 온디맨드 재기동마다
+      #           Hibernate가 본 엔티티 모양이 스키마가 되고, 마이그레이션 이력과 실제
+      #           스키마가 갈린다(ADR-003 · ADR-018). `validate`는 둘이 어긋나면 기동을 막는다.
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  threads:
+    virtual:
+      # BUSINESS: **#35 arm D의 유일한 노브다**(ADR-031). arm A·B·C는 이 값을 끈 채로 돌고,
+      #           arm D만 SPRING_THREADS_VIRTUAL_ENABLED=true로 켠다 — arm D는
+      #           `recommendation.dispatch.impl: blocking` **위에** 얹는 구성이라
+      #           (arm C가 아니다) `D vs A`가 "같은 코드, 런타임만 교체"가 된다.
+      #
+      # BUSINESS: 기본값이 false인 이유는 arm A(동기 블로킹 기준선)·arm C(서블릿 비동기)의
+      #           비교 대상이 Thread Pool 고갈 현상 자체이기 때문이다. 켠 채로 두면 평상시
+      #           도는 경로가 arm D가 되고, arm A가 재려던 현상이 사라진다 (ADR-011).
+      #
+      # NOTE: **켜면 Tomcat 스레드 지표가 -1로 뜬다.** 사라지는 게 아니라, 요청 실행기가
+      #       ThreadPoolExecutor에서 VirtualThreadExecutor로 바뀌어 셀 풀이 없다는 뜻의
+      #       센티넬이 들어간다(#316 실측, VirtualThreadArmTest). 아래
+      #       server.tomcat.threads.max도 같이 의미를 잃는다. 회차 스냅샷에는 그 -1도 0도
+      #       아닌 `"absent"`를 적는다 — 음수는 평균에 섞이고 0은 "놀고 있었다"로 읽힌다
+      #       (ARCHITECTURE.md 8절).
+      enabled: ${SPRING_THREADS_VIRTUAL_ENABLED:false}
+
+server:
+  port: 8080
+  tomcat:
+    threads:
+      # BUSINESS: #35 arm A·B·C가 움직이는 유일한 스레드 노브다. **arm D에서는 읽히지 않는다**
+      #           — 가상 스레드를 켜면 요청 실행기가 통째로 바뀐다(위 spring.threads.virtual).
+      #           200은 Tomcat 기본값이고,
+      #           arm A(동기 블로킹 기준선)와 arm C(DeferredResult)가 이 값을 그대로 쓴다.
+      #           **arm B만 환경변수로 올린다** — "A와 C의 maxThreads는 같아야 한다"는 조건이
+      #           설정으로 표현되는 자리가 여기다(ARCHITECTURE.md 8절, ADR-011).
+      #           기본값에 기대지 않고 적어 두는 이유는, 회차 스냅샷의 tomcat.threads.config.max
+      #           와 맞춰 봐야 "무엇으로 쟀는지"가 남기 때문이다.
+      max: ${SERVER_TOMCAT_THREADS_MAX:200}
+    mbeanregistry:
+      # NOTE: 이걸 켜지 않으면 Micrometer의 tomcat.* 지표가 **조용히 하나도 안 나온다.**
+      #       바인더는 붙는데 읽을 MBean이 없어서, 엔드포인트는 200을 주고 값만 비어 있다.
+      #       12월에 리포트를 쓰려다 발견할 종류의 빈칸이라 여기서 켠다(#109).
+      enabled: true
+
+# 인증 설정 — #107 (ADR-008). 추천 경로는 이 설정과 무관하다.
+app:
+  auth:
+    jwt:
+      # 비밀값에는 기본값을 두지 않는다. 없으면 기동이 실패하는 편이, 아무 키로나 서명한 토큰이
+      # 도는 것보다 낫다. 값은 compose가 주입하고 사람이 .env에 채운다(.env.example 참고).
+      secret: ${JWT_SECRET}
+      # BUSINESS: 1시간. 리프레시 토큰을 만들지 않으므로(ADR-008) 만료는 곧 재로그인이다.
+      #           더 짧으면 #41 시연 중에 만료되고, 더 길면 유출된 토큰의 유효 창이 그만큼 길어진다.
+      #           인증은 측정 대상이 아니라 이 값이 K-1~K-3·K-7 어디에도 영향을 주지 않는다.
+      expiry: PT1H
+
+# 큐 노브와 대기 예산 — #128 (contracts/queue.md 6절). 두 구현(#27 자체 큐 · #29 Kafka)이
+# **같은 키를 읽는다.** 키가 갈리면 회차마다 설정을 손으로 맞추게 되고, 그때 K-7의 입력
+# 동일성이 조용히 깨진다.
+#
+# NOTE: 아래 값은 전부 **잠정치다.** 실측 확정은 #119(예비) -> #35(본 측정)이고, 회차마다
+#       적용된 값을 산출물로 남긴다(_docs/reports/raw/). 그러지 않으면 회차 간 수치 차이를
+#       나중에 설명할 수 없다.
+recommendation:
+  dispatch:
+    # 전환은 이 한 줄이고 셋 중 하나만 빈으로 올라간다(contracts/queue.md 9절).
+    #
+    # BUSINESS: 계약 9절이 정한 기본값이다. #130이 잠정으로 두었던 `blocking`을 #131에서
+    #           되돌렸다 — `blocking`은 #35 arm A·B의 "Thread Pool 최적화 전"이라 기본값이
+    #           되면 평상시 도는 경로가 곧 측정 대상의 "전"이 된다.
+    #           측정 회차에서는 SPRING_APPLICATION_JSON이나 --recommendation.dispatch.impl로
+    #           바꿔 켠다.
+    impl: inmemory
+    # BUSINESS: K-7의 대응축이다. 3 -> 6 -> 12로 올리며 두 구현의 TPS 곡선을 겹쳐 그리므로
+    #           (contracts/queue.md 6절) 초기값은 그 첫 점인 3이다.
+    #           **자체 큐에서 이 값은 워커 스레드 수다**(#131) — 스레드 이름이
+    #           `recommendation-queue-worker-N`이라 회차 스냅샷에서 이름으로 골라낼 수 있다.
+    parallelism: 3
+    # BUSINESS: **만료될 작업을 큐에 쌓지 않는다.** 처리 시간을 1.5초로 추정하면 parallelism 3의
+    #           처리율은 약 2건/초이고, 아래 wait-timeout 5초에서 처리 몫을 뺀 3.5초 안에
+    #           소화되는 대기는 약 7건이다. 처리 시간이 더 짧으면 그만큼 늘어나므로 10으로 둔다.
+    #           이 값이 곧 백프레셔가 걸리는 지점이라 #119가 제일 먼저 확인할 숫자다.
+    # NOTE: #212 실측 — parallelism 3 · capacity 10에서 수락 처리율 2.6건/초(= parallelism / R),
+    #       큐 대기 3.69초(= capacity × R / parallelism)로 두 식이 그대로 맞았고, VUser 1,000에서
+    #       응답의 99.2%가 QUEUE_SATURATED였다. **K-7 1차 기준선의 조건이라 값은 잠정 그대로 두고**
+    #       튜닝은 #39가 한다(_docs/reports/260924-load-test-1st-inmemory.md 7절).
+    capacity: 10
+    # BUSINESS: 응답 대기 제한 시간이다. **#212가 1차 본 측정으로 5초를 확정했다.** 정상 경로
+    #           (arm A·B·D)에서 5초를 넘긴 요청이 한 건도 없었고(가장 느린 arm A도 최대 4초 칸),
+    #           3초 이하로 내리면 스레드가 모자란 arm부터 정상 요청이 저하로 끊긴다. arm C의
+    #           무릎은 4.8초(= capacity × R / parallelism + R)라 그보다 짧으면 수락 요청이 전부
+    #           잘린다. 1차 회차가 이 값으로 돌았으므로 #36도 같은 값이어야 한다(K-7 입력 동일성).
+    #           DeferredResult 타임아웃과 Command의 expiresAt 계산이 이 값을 같이 쓴다
+    #           (contracts/queue.md 6절, _docs/reports/260924-load-test-1st-inmemory.md 4절).
+    wait-timeout: PT5S
+    # BUSINESS: 위 예산의 하위 예산이다(contracts/recommend-api.md 11절). **#212가 4초로 확정했다** —
+    #           부하 중 AI 처리 평균이 최대 1.34초라 한 번도 발동하지 않았다. **이 값이
+    #           wait-timeout보다 짧아야** AI 실패가 WAIT_TIMEOUT(근거 항목이 비는 저하)보다 먼저
+    #           AI_PATH_FAILED(근거를 내보내는 저하)로 잡힌다. 관계가 뒤집히면 기동을 막는다
+    #           (DispatchProperties).
+    # NOTE: 재시도까지 합친 4초 × 2 = 8초는 wait-timeout을 넘는다. 그래서 타임아웃은 재시도하지
+    #       않는다(#241) — 넘기면 느린 장애에서 사유가 WAIT_TIMEOUT으로 뒤집힌다(#205,
+    #       contracts/queue.md 5절 "재시도는 마감 안에서만").
+    ai-request-timeout: PT4S
+    # 재시도는 최대 1회다. 같은 correlationId로 하고, 재시도까지 실패한 작업은 DLQ로 간다
+    # (contracts/queue.md 5절, ADR-010). **타임아웃은 재시도하지 않고 바로 DLQ로 간다**(#241). **재시도 대상은 호출 자체가 성립하지 않은 경우뿐이다**
+    # — 200으로 온 DEGRADED는 정상 결과라 재시도하지 않는다. 넓게 잡으면 장애 중에 유료 호출이
+    # 두 배가 된다(K-5).
+    retry: 1
+    # BUSINESS: DLQ 상한이다. **잠정치이고 실측 근거가 없다**(#132) — 실제로 얼마나 쌓이는지는
+    #           #119에서 본다. capacity 10 + 처리 중 3 = 최대 13건이 동시에 손에 있으므로 한
+    #           라운드가 통째로 실패해도 13건이다. 그런 라운드가 연달아 나도 최근 것을 보존하려면
+    #           그 몇 배가 필요하고, 항목 하나가 질문 150자 상한(contracts/recommend-api.md 4절)
+    #           + 사유 문자열이라 100건이어도 수백 KB를 넘지 않는다. 넘치면 가장 오래된 것부터
+    #           버린다 — 상한 없는 리스트는 인메모리에서 OOM의 다른 이름이다.
+    dlq-capacity: 100
+
+    # Kafka 구현체에만 있는 값 — #192 (contracts/queue.md 6절). **공통 노브는 위에 있다.**
+    # parallelism · wait-timeout · retry를 여기로 복사하면 두 구현이 다른 키를 읽게 되고,
+    # 그 순간 회차 스크립트가 둘로 갈린다.
+    #
+    # NOTE: `impl: kafka`일 때만 읽힌다(config/DispatchConfig의 중첩 설정). 다른 arm으로 뜬
+    #       회차에는 프로듀서도 컨슈머도 올라오지 않는다 — 컨슈머가 남으면 그 회차가 요청 토픽을
+    #       계속 폴한다.
+    #
+    # NOTE: **컨슈머 동시성은 여기 없다.** 위 parallelism 하나가 자체 큐의 워커 수이자 Kafka의
+    #       컨슈머 동시성이자 토픽 파티션 수다(계약 6·10절). 여기로 복사하면 그 셋이 갈린다.
+    kafka:
+      # 컨테이너 안에서는 서비스 이름으로 붙는다. 기본값(localhost:29092)은 호스트 실행용이고,
+      # compose의 `kafka` 서비스가 EXTERNAL 리스너로 그 포트를 연다.
+      bootstrap-servers: ${RECOMMENDATION_DISPATCH_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+      # 계약 10절 "Kafka 브로커 값"이 정한 이름이다. **compose의 kafka-init이 만드는 이름과
+      # 같아야 한다** — 토픽 자동 생성을 꺼 뒀으므로 한 글자 틀리면 발행이 실패한다.
+      # 이름에 마침표를 쓰지 않는 이유도 그 절에 있다(JMX 메트릭 이름 충돌).
+      command-topic: recommendation-command
+      # 결과가 나가는 토픽이다. 같은 절이 정한 이름이고 kafka-init이 만드는 셋 중 하나다.
+      # 대기 객체를 찾는 키(correlationId)는 본문과 레코드 헤더에 같이 실린다(계약 2절).
+      reply-topic: recommendation-result
+      # BUSINESS: 2회 실패한 작업이 격리되는 토픽이다(#194). **자체 큐의 dlq-capacity에 대응하는
+      #           상한이 여기 없다** — DLQ가 별도 토픽이라 상한이 디스크다(계약 6절). 대응하지
+      #           않는다는 사실을 숨기지 않고 적어 두는 자리가 이 주석이다.
+      #           재처리·조회 도구는 없다(ADR-010이 "단순 형태만"으로 잘랐다).
+      dlq-topic: recommendation-dlq
+      # BUSINESS: 컨슈머 그룹이다. **파티션 배분의 단위라 회차 중에 갈리면 안 된다** — 갈리면
+      #           같은 토픽을 두 그룹이 각자 처음부터 읽어 유료 호출이 두 배가 되고(K-5),
+      #           파티션 배분이 어긋나 K-7도 같이 흐려진다. 앱 인스턴스가 1대라는 전제
+      #           (ARCHITECTURE.md 4절)에서 그룹도 하나다.
+      #
+      # NOTE: **reply 토픽을 읽는 그룹은 이 값에 `-reply`를 붙인 파생값이다**(#194,
+      #       RecommendationReplyConsumer.REPLY_GROUP_SUFFIX). 키를 하나 더 열지 않은 이유는
+      #       K-7의 입력을 늘리지 않으려는 것이고, 같은 그룹을 쓰지 않는 이유는 요청 쪽
+      #       리밸런스와 reply 쪽 리밸런스가 서로를 멈추기 때문이다(계약 6절).
+      consumer-group: recommendation-api
+      # BUSINESS: **여기가 Kafka에서 백프레셔가 걸리는 자리다.** 자체 큐의 capacity(대기 슬롯 수)에
+      #           대응하지 않는다 — Kafka는 로그가 디스크라 그 자리에서 막히지 않는다(계약 6절).
+      #           32MB는 프로듀서 기본값이고, 기본값에 기대지 않고 적어 두는 이유는 회차 스냅샷에서
+      #           "무슨 값으로 돌았나"를 되짚어야 하기 때문이다. **포화를 재현하는 회차에서는 이
+      #           값을 극단적으로 낮춘다** — 기본값으로는 로컬 부하로 버퍼가 차지 않는다.
+      buffer-memory: 32MB
+      # BUSINESS: **wait-timeout(5초)보다 짧아야 한다.** 길면 발행이 대기 예산을 먹고, 큐 포화가
+      #           근거 항목이 비는 WAIT_TIMEOUT으로 잡혀 계약 4절이 나눠 둔 두 사유가 섞인다.
+      #           관계가 뒤집히면 기동을 막는다(config/DispatchConfig).
+      #           500ms인 이유: wait-timeout 5초에서 ai-request-timeout 4초를 뺀 1초가 큐 대기와
+      #           응답 조립의 몫이고, 발행이 그 몫의 절반을 넘으면 컨슈머가 받기도 전에 예산이
+      #           끝난다. **잠정치이고 확정은 #212다.**
+      max-block: 500ms
+
+  # AI 서버 호출 — #129 (contracts/recommend-api.md 2절). 워커가 POST /internal/recommend 를
+  # 때리는 주소다. 컨테이너 안에서는 서비스 이름으로 붙고, 기본값(localhost)은 호스트 실행용이다.
+  #
+  # NOTE: 타임아웃 키를 여기 두지 않는다. AI 호출에 거는 상한은 위 dispatch.ai-request-timeout
+  #       (Q-8의 하위 예산)이고, 같은 값을 두 곳에 두면 회차마다 어느 쪽이 실제로 걸렸는지를
+  #       다시 확인해야 한다(contracts/recommend-api.md 11절).
+  ai:
+    base-url: ${RECOMMENDATION_AI_BASE_URL:http://localhost:8000}
+
+    # AI 호출 서킷 브레이커 — #203 (contracts/queue.md 11절). 워커가 AI 서버를 때리는 자리의
+    # 격리 경계다. 없으면 장애 구간에서 **모든 요청이 ai-request-timeout(4초)을 전부 쓰고**,
+    # 그동안 parallelism 슬롯과 대기 레지스트리가 계속 묶인다.
+    #
+    # NOTE: 아래 값은 전부 **잠정치다.** 계약 10절이 "#203이 근거와 함께 넣고, 실측 조정은
+    #       #205 · #37"이라고 적어 둔 자리다. 적용값은 회차 스냅샷에 지표로 남는다
+    #       (recommendation.ai.circuit.config.info) — 없으면 결과가 이 숫자의 함수인지
+    #       아닌지를 나중에 따질 수 없다.
+    circuit:
+      # BUSINESS: **끄면 서킷 없는 경로가 된다. #37의 대조군이 이 한 줄이다** — 없으면
+      #           "서킷이 있어서 살아남았다"를 보일 비교 대상이 없다. 끄면 워커가
+      #           AiRecommendationClient를 그대로 받고, 첫 실패에서 곧바로 접는 기존 동작이 된다.
+      enabled: ${RECOMMENDATION_AI_CIRCUIT_ENABLED:true}
+      # BUSINESS: 절반 넘게 실패하면 "AI 경로가 살아 있다"고 보기 어렵다. 더 낮추면 정상 구간의
+      #           간헐 실패에도 열려 근거 항목이 불필요하게 비고, 더 높이면 부분 장애에서
+      #           끝까지 4초를 쓰는 요청이 남는다. 계약 11.6의 예시값과 같다.
+      failure-rate-threshold: 50
+      # BUSINESS: **parallelism이 3이라 호출 수 자체가 적다.** 계약 예시(10)로 두면 장애 중에도
+      #           판정까지 10건이 필요해 서킷이 한참 안 열리고, 그 사이 요청들은 격리 없이
+      #           4초를 전부 쓴다. 처리 1.5초 추정 × 워커 3이면 5건은 두 라운드(약 3초) 안에
+      #           찬다 — Q-8 대기 예산(5초) 안에 판정이 나야 격리가 의미를 갖는다.
+      minimum-number-of-calls: 5
+      # BUSINESS: 위 판정 최소치의 2배다. 계약 예시(20)로 두면 장애 이전 성공이 윈도에 오래
+      #           남아 실패율이 늦게 올라가고, 최소치와 같게 두면 성공 한 건이 윈도에서 밀려나는
+      #           것만으로 판정이 흔들린다.
+      sliding-window-size: 10
+      # BUSINESS: **잠정치이고 계약 10절에서 비어 있던 값이다**(11.8). AI 서버 안쪽 프로바이더
+      #           서킷의 복구가 30초라(llm_circuit_reset_seconds, #87), 두 시계 중 하나를
+      #           확실히 짧게 잡아 **뒤에 닫히는 쪽을 AI 서버로 고정한다** — 그래야 #205 시나리오
+      #           ⑤에서 복구 시간을 볼 때 움직이는 축이 하나다. 10초는 Q-8 대기 예산(5초) 두
+      #           번이라, 오픈 구간에 들어온 요청이 두 번의 예산을 온전히 저하로 받고 끝난다.
+      #           **실측 확정은 #205다.**
+      wait-duration-in-open-state: PT10S
+      # BUSINESS: parallelism과 같은 3이다. 워커 셋이 한 번씩 프로브하면 판정이 끝나므로,
+      #           half-open이 워커 한 라운드보다 길게 이어지지 않는다. 계약 11.6의 예시값과 같다.
+      permitted-calls-in-half-open: 3
+
+  # 캐시 수명 — #139 (contracts/embedding.md 5·6절). **응답 본문과 L0 엔트리가 같은 정책을 쓴다.**
+  # 둘이 갈리면 한쪽만 먼저 끊겨 "responseKey는 있는데 본문이 없다"가 정상 상태가 되고, 그 경우가
+  # 미스로 흡수되므로 증상은 "히트율이 좀 낮다"로만 보인다(contracts/cache-lookup.md 5절).
+  cache:
+    # NOTE: 이 값을 실제로 거는 주체는 miss 경로의 AI 워커(#141)이고, **#144가 24시간으로
+    #       확정했다.** 캐시를 실제로 비우는 건 매일 00:05의 적재 완료 시 무효화이고, TTL은
+    #       파이프라인이 하루 빠졌을 때의 상한이다(contracts/embedding.md 6절). AI 서버
+    #       `CACHE_TTL_SECONDS`와 같이 바꾼다. 회차마다 적용값을 산출물에 같이 남긴다.
+    ttl: PT24H
+
+    # 캐시 Redis 노드 — #143 (contracts/embedding.md 8절). 응답 본문과 L0 엔트리가 여기 흩어져
+    # 있고, 어느 노드인지는 responseKey를 일관된 해싱 링에 태워 정한다.
+    redis:
+      # BUSINESS: **AI 서버의 CACHE_REDIS_NODES와 같은 값이어야 한다.** 한쪽만 노드가 하나 더
+      #           있으면 두 서버가 서로 다른 링을 보고, 그 노드 몫의 키가 전부 엇갈린다.
+      #           compose가 한 값을 두 서버에 준다. 형식은 `이름=호스트:포트`이고, 링 위치는
+      #           주소가 아니라 이름으로 정한다. 기본값은 호스트 실행용 단일 노드다.
+      nodes: ${RECOMMENDATION_CACHE_REDIS_NODES:redis-0=localhost:6379}
+      # BUSINESS: **Lettuce 기본값은 60초다.** 그대로 두면 노드가 응답하지 않을 때 fail-open이
+      #           이름만 남고, 미스로 떨어지기까지 60초를 기다린 뒤 큐로 간다 — Q-8 전체 대기
+      #           예산(5초)이 통째로 날아간다. 조회 몫은 1초 미만이고(contracts/cache-lookup.md
+      #           5절) 그중 cache/lookup HTTP가 300ms(잠정)이므로, 본문 조회는 그 뒤에 남는
+      #           구간에서 끝나야 한다. **잠정치이고 확정은 #35다.**
+      timeout: 200ms
+      connect-timeout: 200ms
+
+    # 큐 앞 조회 — #142 (contracts/cache-lookup.md 5절). Spring이 큐 발행 **이전에**
+    # POST /internal/cache/lookup 을 때리는 자리다. 히트면 큐를 아예 타지 않는다.
+    lookup:
+      # BUSINESS: **끄면 캐시 없는 경로가 된다.** 조회가 요청 100%가 지나는 자리라
+      #           (ARCHITECTURE.md 5절) "캐시가 있어서 빨라졌다"(K-3)와 "LLM 호출이 줄었다"(K-5)를
+      #           보이려면 없는 회차가 있어야 하고, 그 전환이 설정 한 줄이어야 같은 코드로 비교된다
+      #           — AI 호출 서킷의 대조군과 같은 구조다(contracts/queue.md 11.6).
+      #
+      # NOTE: AI 서버의 조회 엔드포인트는 #71이다. 그전까지 켜 두면 모든 요청이 fail-open으로
+      #       큐에 가고 recommendation.cache.fallback{reason="transport"} 가 요청 수만큼 오른다 —
+      #       조용히 꺼지는 게 아니라 지표에 그대로 보인다.
+      enabled: ${RECOMMENDATION_CACHE_LOOKUP_ENABLED:true}
+      # BUSINESS: **Q-8의 하위 예산이다.** wait-timeout(5초)에서 ai-request-timeout(4초)을 뺀
+      #           1초가 상한이고(contracts/cache-lookup.md 5절), 미스일 때 이 시간이 큐 발행
+      #           앞에 그대로 더해진다. 상한까지 쓰면 미스 경로에서 WAIT_TIMEOUT(근거 항목이 비는
+      #           저하)이 AI_PATH_FAILED보다 먼저 발동하므로 그 아래로 잡는다. 관계가 뒤집히면
+      #           기동을 막는다(config/CacheConfig).
+      #           **300ms에는 실측 근거가 없다. 잠정치이고 확정은 #35다** — 이 값으로 히트율을
+      #           결론짓지 않고, 회차 스냅샷에 적용값을 같이 남긴다.
+      timeout: 300ms
+      # BUSINESS: 동시에 조회 중일 수 있는 요청 수다. 조회 하나가 스레드를 잡는 시간은 위
+      #           300ms + 본문 조회 200ms = 최대 0.5초이므로, 16이면 최악에도 초당 32건을
+      #           받친다. 넘치면 **대기시키지 않고 조회를 건너뛰어 큐로 보낸다** — 대기시키면
+      #           백프레셔가 스레드 점유로 되돌아와 ADR-011이 푼 상한이 다시 걸린다.
+      #           **잠정치다.** K-1 구간(125~333 TPS)에서 이 값이 맞는지는 #35에서 본다 —
+      #           모자라면 recommendation.cache.fallback{reason="rejected"} 가 오른다.
+      parallelism: 16
+
+# 대외 API 문서 — #108. 사람이 쓰는 계약은 _docs/updatable/contracts/ 에 있고, 여기서 나오는
+# 것은 코드가 실제로 무엇을 노출하는지의 자동 기록이다. 최상단 메타데이터는 config/OpenApiConfig.
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui
+    # 태그 · 엔드포인트를 문서에 적힌 순서가 아니라 이름순으로 세운다. 컨트롤러 파일 순서가
+    # 바뀌었다는 이유로 화면 목차가 흔들리면 시연 때 매번 다른 화면을 설명하게 된다.
+    tags-sorter: alpha
+    operations-sorter: alpha
+  # BUSINESS: 아래 둘이 스냅샷 파일(_docs/updatable/generated/openapi.json)을 diff 가능하게
+  #           만든다. 키 순서가 고정돼야 "코드가 바뀌어서 난 diff"와 "직렬화 순서가 흔들려서 난
+  #           diff"를 구분할 수 있다. 산출물이 매번 통째로 바뀌면 아무도 그 파일을 안 본다.
+  writer-with-order-by-keys: true
+  writer-with-default-pretty-printer: true
+
+# 측정 지점 노출 — #109 (ARCHITECTURE.md 8절). 이름 목록은 observability/PoolMetricNames 다.
+management:
+  endpoints:
+    web:
+      exposure:
+        # BUSINESS: 이 셋만 연다. env · configprops · beans · heapdump 는 설정값과 비밀을 그대로
+        #           뱉으므로 닫아 둔다. Actuator에는 인증을 걸지 않는데(SecurityConfig의 필터체인은
+        #           /api/auth/** 하나다), 막는 수단은 인증이 아니라 망 구성이다 — 앱 인스턴스는
+        #           Public IP가 없고 Nginx가 /actuator/** 를 프록시하지 않는다(#22의 구성 조건).
+        #
+        # NOTE: prod 프로파일에서도 켜 둔다. Swagger와 달리 이건 측정 회차(#119 · #35)의 입력이라,
+        #       배포에서 끄면 정작 잴 때 값을 못 뜬다.
+        include: health,metrics,prometheus
+  health:
+    redis:
+      # BUSINESS: **Redis가 죽어도 앱은 UP이어야 한다.** 캐시는 비용 절감 수단이지 가용성
+      #           경로가 아니고(ADR-012 5절), 조회 실패는 미스로 흡수된다. 이 지표를 health에
+      #           남겨 두면 캐시가 없는 동안 /actuator/health 가 503이 되고, 그걸 보는
+      #           compose·배포 healthcheck가 정상 동작 중인 컨테이너를 재기동 루프에 넣는다 —
+      #           fail-open으로 살려 둔 경로를 헬스체크가 도로 죽이는 구성이 된다.
+      enabled: false
+  endpoint:
+    health:
+      show-details: never

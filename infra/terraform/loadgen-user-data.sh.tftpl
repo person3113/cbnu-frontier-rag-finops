@@ -1,0 +1,380 @@
+#!/bin/bash
+#
+# 부하 발생기 부팅 스크립트(#208). loadgen.tf가 templatefile()로 읽어 user_data에 넣는다.
+# **두 인스턴스가 같은 스크립트를 받고 `loadgen_profile` 하나로 갈린다.**
+#
+# 상위(호출자): infra/terraform/loadgen.tf (aws_instance.loadgen)
+# 하위(협력 모듈): AL2023의 AWS CLI v2 · 인스턴스 프로파일(iam.tf),
+#                  infra/compose/docker-compose.loadgen.yml(S3로 실려 온다)
+# 워크플로우 단계: Spot 기동 -> [Docker 설치 · nGrinder 기동 · 접속 확인] -> 부팅 기록을 S3에 남김
+#
+# **배포가 부팅 경로에 있는 이유는 부를 방법이 없어서다**(앱·브로커와 같다). 이 인스턴스에는
+# SSH가 없다. SSM 세션은 있지만(iam.tf) 그건 **사람이 콘솔을 볼 때 쓰는 수단**이지 배포
+# 트리거가 아니다 — 기동이 사람 손을 타면 "기동·정지가 스크립트 한 줄"이 깨진다.
+#
+# **브로커 부팅 스크립트와 다른 점 하나 — 마지막에 되물어 확인하는 대상이 다르다.**
+# 브로커는 토픽 파티션 수를 브로커에게 되물었다. 여기서는 **Controller에게 "agent가 몇 대
+# 붙었냐"를 되묻는다**(#208 완료 조건 "콘솔에서 agent가 보인다"). 셸 없이 그걸 확인할 수 있는
+# 경로는 nGrinder의 `/agent/api`뿐이고, 로그인 쿠키가 필요해서 두 번 호출한다.
+#
+# NOTE: `set -e`를 쓰지 않는다. 중간에 실패해도 마지막 기록까지는 가야 밖에서 "왜 실패했는지"를
+#       볼 수 있다. 죽으면 기록이 아예 안 남아 원인이 사라진다.
+set -uxo pipefail
+
+BUCKET="${state_bucket}"
+REGION="${region}"
+PROFILE="${loadgen_profile}"
+
+LOADGEN_DIR=/opt/loadgen
+COMPOSE_DIR="$LOADGEN_DIR/compose"
+ENV_FILE="$LOADGEN_DIR/.env"
+
+# 버전을 고정하는 이유는 측정 회차 간 동일성이다(CONVENTIONS.md 1절 "부하 테스트").
+# 최신을 받아 오게 두면 회차마다 다른 compose가 같은 파일을 해석한다 —
+# app-user-data.sh.tftpl · broker-user-data.sh.tftpl과 같은 값이다.
+#
+# NOTE: 2026-09-15에 `invalid port '12000-12009'`를 쫓느라 이 값을 5.3.1로 내려 봤는데
+#       **원인이 compose가 아니라 nGrinder 이미지였다**(docker-compose.loadgen.yml의 이미지
+#       태그 주석). 두 버전 다 같은 오류였으므로 앱·브로커와 같은 값으로 되돌렸다.
+COMPOSE_VERSION=5.5.1
+COMPOSE_PROJECT=loadgen
+
+
+# nGrinder Controller의 기본 계정이다. **비밀값이 아니라 이미지에 박힌 초기값**이라 여기 적는다
+# (`ngrinder/controller` 첫 기동이 admin/admin으로 계정을 만든다). 이 값을 숨겨도 의미가 없는
+# 이유는 콘솔 자체가 인터넷에서 닿지 않기 때문이다 — Public IP도 앞단 경로도 없고, SSM
+# 포트 포워딩을 띄운 사람의 로컬에서만 열린다(loadgen.tf · docker-compose.loadgen.yml).
+NGRINDER_USER=admin
+NGRINDER_PASS=admin
+
+# NOTE: **전부 여기서 초기화한다.** `set -u`로 도는 스크립트라, 배포가 중간에 실패해 뒤 단계를
+#       건너뛰면 마지막 기록이 없는 변수를 읽고 죽는다. 기본값이 곧 "거기까지 못 갔다"다.
+DEPLOY_STATUS="not-started"
+DEPLOY_SECONDS=0
+DOCKER_SECONDS=0
+PULL_SECONDS=0
+UP_SECONDS=0
+HEALTH_WAITED=0
+LINK_STATUS="not-checked"
+ATTACHED_AGENTS=0
+MEM_TOTAL_MB=0
+MEM_AVAILABLE_MB=0
+CPU_COUNT=0
+
+TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+IID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-id)
+
+# #481: CloudWatch 5분 표본과 별개로 호스트를 3초마다 관측한다. 권한/유료 지표는 추가하지 않는다.
+# 서비스가 죽으면 재시작하고, 표본이 끊기면 진단 러너가 회차를 중단한다.
+mkdir -p "$LOADGEN_DIR"
+cat >"$LOADGEN_DIR/host-vitals.sh" <<'HOST_VITALS'
+#!/bin/bash
+# 발생기 호스트 표본 수집 -> 제한된 이력 -> S3. 상위: systemd, 하위: /proc와 AWS CLI.
+set -uo pipefail
+source /opt/loadgen/host-vitals.env
+file=/opt/loadgen/host.csv
+echo 'epoch|cpu_busy_ticks|cpu_total_ticks|mem_available_kb|mem_total_kb' > "$file"
+last_upload=0
+while true; do
+  now=$(date +%s)
+  awk -v now="$now" -v avail="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)" \
+    -v memtotal="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)" \
+    '/^cpu / {total=0; for (i=2; i<=9; i++) total+=$i; print now "|" total-$5-$6 "|" total "|" avail "|" memtotal; exit}' \
+    /proc/stat >> "$file"
+  if [ $((now-last_upload)) -ge 30 ]; then
+    # 최대 약2시간의 표본만 유지한다. 이미 끝난 회차는 로컬 수신 원본으로 보존한다.
+    { head -n 1 "$file"; tail -n 2400 "$file" | sed '/^epoch|/d'; } > "$file.upload"
+    mv "$file.upload" "$file"
+    aws s3 cp "$file" "$URI" --region "$REGION" --only-show-errors --cli-connect-timeout 5 --cli-read-timeout 10
+    last_upload=$now
+  fi
+  sleep 3
+done
+HOST_VITALS
+cat >"$LOADGEN_DIR/host-vitals.env" <<HOST_ENV
+URI=s3://$BUCKET/measure/loadgen/$IID/host.csv
+REGION=$REGION
+HOST_ENV
+cat >/etc/systemd/system/loadgen-host-vitals.service <<'HOST_SERVICE'
+[Unit]
+Description=Load generator host samples for diagnostic abort watch
+After=network-online.target
+[Service]
+ExecStart=/bin/bash /opt/loadgen/host-vitals.sh
+Restart=on-failure
+RestartSec=5
+Environment=AWS_RETRY_MODE=standard AWS_MAX_ATTEMPTS=2
+[Install]
+WantedBy=multi-user.target
+HOST_SERVICE
+systemctl daemon-reload
+systemctl enable --now loadgen-host-vitals.service
+
+# ---- 아웃바운드가 열릴 때까지 ----
+#
+# Docker 설치(dnf) · Compose 플러그인(GitHub) · nGrinder 이미지(Docker Hub)가 **전부 앞단
+# NAT을 탄다.** 앞단이 준비되기 전에 시작하면 조용히 실패하므로 한 번 기다리고, 얼마나
+# 기다렸는지를 기록에 남긴다(앱·브로커와 같은 규약).
+NAT_WAITED=0
+until curl -s -o /dev/null --max-time 5 https://checkip.amazonaws.com; do
+  if [ "$NAT_WAITED" -ge 600 ]; then
+    break
+  fi
+  sleep 10
+  NAT_WAITED=$((NAT_WAITED + 10))
+done
+
+fetch_compose_files() {
+  install -d -m 0755 "$COMPOSE_DIR" || return 1
+
+  aws s3 cp "s3://$BUCKET/${deploy_prefix}/docker-compose.loadgen.yml" \
+    "$COMPOSE_DIR/docker-compose.loadgen.yml" --region "$REGION" --only-show-errors
+}
+
+install_docker() {
+  dnf install -y docker || return 1
+  systemctl enable --now docker || return 1
+
+  # 데몬이 소켓을 받기까지 한두 초가 걸린다. 바로 `docker pull`을 때리면 "Cannot connect to
+  # the Docker daemon"으로 떨어지는데, 원인은 설치 실패가 아니다(앱·브로커와 같다).
+  WAITED=0
+  until docker info >/dev/null 2>&1; do
+    if [ "$WAITED" -ge 60 ]; then
+      return 1
+    fi
+    sleep 3
+    WAITED=$((WAITED + 3))
+  done
+}
+
+install_compose_plugin() {
+  install -d -m 0755 /usr/local/lib/docker/cli-plugins || return 1
+  curl -fsSL --retry 3 --max-time 180 \
+    "https://github.com/docker/compose/releases/download/v$COMPOSE_VERSION/docker-compose-linux-x86_64" \
+    -o /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  chmod 0755 /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  docker compose version || return 1
+}
+
+# ---- 인스턴스 위 `.env` ----
+#
+# NOTE: **Controller 인스턴스에도 같은 값을 쓴다.** 자기 주소라 필요 없어 보이지만, compose는
+#       `--profile`로 서비스를 고르기 **전에** 파일 전체를 보간하므로 agent 서비스의 `:?`가
+#       Controller 쪽에서도 평가되어 값이 없으면 파싱 단계에서 거부된다(로컬에서 실제로 그랬다).
+#       broker-user-data가 더미 비밀값을 채운 것과 같은 사정이다.
+write_env_file() {
+  install -d -m 0755 "$LOADGEN_DIR" || return 1
+
+  cat >"$ENV_FILE" <<ENVFILE || return 1
+NGRINDER_CONTROLLER_HOST=${controller_host}
+ENVFILE
+}
+
+compose_cmd() {
+  echo "docker compose --env-file $ENV_FILE --project-name $COMPOSE_PROJECT" \
+    "-f $COMPOSE_DIR/docker-compose.loadgen.yml --profile $PROFILE"
+}
+
+# ---- Controller가 콘솔을 내주는지 ----
+#
+# 컨테이너가 "떴다"와 "받을 준비가 됐다"는 다르다. 배치 파일의 헬스체크가 실제로 `/`를 치고,
+# war 압축 해제 때문에 첫 기동이 수 분 걸린다.
+#
+# NOTE: agent 인스턴스에는 헬스체크가 없다 — nGrinder agent는 포트를 열지 않고 Controller로
+#       **나가서** 붙기만 해서 밖에서 물어볼 대상이 없다. 그래서 역할마다 확인 방법이 다르다.
+container_healthy() {
+  local cid health
+
+  cid=$($(compose_cmd) ps --quiet)
+  if [ -z "$cid" ]; then
+    return 1
+  fi
+
+  if [ "$PROFILE" = "agent" ]; then
+    # 실행 중이기만 하면 된다. 실제 접속 여부는 아래 `check_link`가 로그로 확인한다.
+    [ "$(docker inspect -f '{{.State.Running}}' "$cid")" = "true" ]
+    return $?
+  fi
+
+  health=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$cid")
+  [ "$health" = "healthy" ]
+}
+
+# ---- 두 대가 실제로 이어졌나 ----
+#
+# BUSINESS: **이 Issue의 완료 조건 하나가 "콘솔에서 agent가 보인다"이다.** 콘솔을 사람이 열어
+#           확인하는 것으로 두면 기동 때마다 사람 손이 필요하고, 그건 "기동·정지가 스크립트
+#           한 줄"과 충돌한다. 그래서 Controller에게 기계로 되묻는다 — nGrinder의 `/agent/api`가
+#           붙어 있는 agent 목록을 JSON으로 준다(로그인 쿠키가 필요해 두 번 호출한다).
+#
+#           agent 쪽에서는 물어볼 API가 없어 자기 로그에서 접속 줄을 찾는다.
+check_link() {
+  local cid cookie body
+
+  if [ "$PROFILE" = "agent" ]; then
+    cid=$($(compose_cmd) ps --quiet)
+    if docker logs "$cid" 2>&1 | grep -q "Connected to agent controller server"; then
+      LINK_STATUS="connected"
+      ATTACHED_AGENTS=1
+    else
+      LINK_STATUS="not-connected"
+    fi
+    return
+  fi
+
+  cookie=$(mktemp)
+  curl -s -c "$cookie" -o /dev/null "http://localhost/login"
+  curl -s -b "$cookie" -c "$cookie" -o /dev/null \
+    -X POST "http://localhost/form_login" \
+    -d "j_username=$NGRINDER_USER&j_password=$NGRINDER_PASS"
+
+  body=$(curl -s -b "$cookie" "http://localhost/agent/api")
+  rm -f "$cookie"
+
+  # `"state"` 안의 `"ready" : true` 개수를 센다. jq를 깔지 않는 이유는 그 설치가 또 하나의
+  # NAT 의존 단계라서다 — 여기서 필요한 것은 "몇 개냐" 하나뿐이다.
+  ATTACHED_AGENTS=$(echo "$body" | grep -c '"ready" : true')
+
+  if [ "$ATTACHED_AGENTS" -ge 1 ]; then
+    LINK_STATUS="agents-attached"
+  else
+    LINK_STATUS="no-agent"
+  fi
+}
+
+# ---- 발생기 자신의 사양·여유 (#208 완료 조건) ----
+#
+# BUSINESS: **발생기가 포화하면 그 회차 수치는 대상이 아니라 발생기를 잰 값이다.** 여기서
+#           남기는 것은 회차 시작 시점의 기준선이고, 회차 **중**의 CPU는 CloudWatch에서
+#           따로 뽑는다(scripts/ops/loadgen-vitals.ps1). 두 값이 한 쌍이어야 "발생기가
+#           멀쩡한 상태에서 잰 수치"라고 말할 수 있다.
+measure_baseline() {
+  MEM_TOTAL_MB=$(( $(sed -n 's/^MemTotal: *\([0-9]*\).*/\1/p' /proc/meminfo) / 1024 ))
+  MEM_AVAILABLE_MB=$(( $(sed -n 's/^MemAvailable: *\([0-9]*\).*/\1/p' /proc/meminfo) / 1024 ))
+  CPU_COUNT=$(nproc)
+}
+
+deploy_stack() {
+  local step_started
+
+  step_started=$(date +%s)
+  install_docker || { DEPLOY_STATUS="failed-docker-install"; return 1; }
+  install_compose_plugin || { DEPLOY_STATUS="failed-compose-plugin"; return 1; }
+  DOCKER_SECONDS=$(( $(date +%s) - step_started ))
+
+  fetch_compose_files || { DEPLOY_STATUS="failed-compose-files"; return 1; }
+  write_env_file || { DEPLOY_STATUS="failed-env-file"; return 1; }
+
+  # `--profile`이 없으면 두 서비스 다 선택되지 않아 **아무것도 뜨지 않고 성공한다**
+  # (배치 파일의 `profiles` 주석). compose_cmd가 항상 같이 붙인다.
+  step_started=$(date +%s)
+  $(compose_cmd) pull || { DEPLOY_STATUS="failed-pull"; return 1; }
+  PULL_SECONDS=$(( $(date +%s) - step_started ))
+
+  step_started=$(date +%s)
+  $(compose_cmd) up -d || { DEPLOY_STATUS="failed-up"; measure_baseline; return 1; }
+  UP_SECONDS=$(( $(date +%s) - step_started ))
+
+  # BUSINESS: **기다리는 대상이 "컨테이너가 떴나"가 아니라 "두 대가 이어졌나"다.** agent
+  #           컨테이너는 Controller가 없어도 곧바로 `Running`이 되고 그 상태로 자기 바이너리를
+  #           받으려 재시도만 한다 — 거기서 멈추면 **"떴는데 안 붙은" 발생기를 정상으로 기록한다.**
+  #
+  # 두 인스턴스가 **동시에** 부팅한다. agent는 Controller에서 자기 바이너리를 받아야 하는데
+  # (배치 파일의 `command` 주석) 그때 Controller는 아직 war를 푸는 중이다. 이미지의 `run.sh`가
+  # 30회(약 300초) 재시도하고 그래도 안 되면 컨테이너가 죽는데 `restart: unless-stopped`가
+  # 다시 띄운다. 그래서 여기 대기는 **Controller 기동 시간까지 덮을 만큼** 길어야 한다.
+  while [ "$HEALTH_WAITED" -lt 900 ]; do
+    if container_healthy; then
+      check_link
+      if [ "$LINK_STATUS" = "agents-attached" ] || [ "$LINK_STATUS" = "connected" ]; then
+        break
+      fi
+    fi
+    sleep 10
+    HEALTH_WAITED=$((HEALTH_WAITED + 10))
+  done
+
+  measure_baseline
+
+  if ! container_healthy; then
+    DEPLOY_STATUS="unhealthy"
+    return 1
+  fi
+
+  # **접속 실패를 `ok`로 덮지 않는다.** 두 대가 안 이어진 발생기는 요금만 나가는 인스턴스다.
+  if [ "$LINK_STATUS" != "agents-attached" ] && [ "$LINK_STATUS" != "connected" ]; then
+    DEPLOY_STATUS="link-$LINK_STATUS"
+    return 1
+  fi
+
+  DEPLOY_STATUS="ok"
+}
+
+DEPLOY_STARTED=$(date +%s)
+deploy_stack
+DEPLOY_SECONDS=$(( $(date +%s) - DEPLOY_STARTED ))
+
+# ---- 부팅 기록 ----
+#
+# 키에 인스턴스 ID를 넣는다. Spot 회수마다 새 인스턴스가 생기므로 덮어쓰기가 아니라 쌓이는
+# 편이 맞다 — 앱·브로커와 같은 규약이고, 같은 접두사를 쓰므로 `role`로 구분한다.
+cat >/tmp/boot-record.json <<JSON
+{
+  "instanceId": "$IID",
+  "role": "loadgen-$PROFILE",
+  "natWaitSeconds": $NAT_WAITED,
+  "composeRevision": "${compose_revision}",
+  "deployStatus": "$DEPLOY_STATUS",
+  "deploySeconds": $DEPLOY_SECONDS,
+  "dockerSeconds": $DOCKER_SECONDS,
+  "pullSeconds": $PULL_SECONDS,
+  "upSeconds": $UP_SECONDS,
+  "healthWaitSeconds": $HEALTH_WAITED,
+  "linkStatus": "$LINK_STATUS",
+  "attachedAgents": $ATTACHED_AGENTS,
+  "controllerHost": "${controller_host}",
+  "cpuCount": $CPU_COUNT,
+  "memTotalMb": $MEM_TOTAL_MB,
+  "memAvailableMb": $MEM_AVAILABLE_MB,
+  "bootedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+}
+JSON
+
+aws s3 cp /tmp/boot-record.json "s3://$BUCKET/boot/$IID.json" \
+  --region "$REGION" --only-show-errors
+
+# ---- 부팅 로그 원본 ----
+#
+# BUSINESS: **`deployStatus` 문자열만으로는 원인이 안 나온다.** `failed-up`은 "`up -d`가 0이 아닌
+#           코드로 끝났다"까지만 말하고 **무엇이 거부됐는지는 안 말한다** — 첫 기동에서 실제로
+#           그 문자열 하나를 들고 아무것도 못 했다(2026-09-15). 이 인스턴스에는 셸이 없어
+#           `docker compose logs`를 칠 수 없으므로 `set -x`가 남긴 원본을 통째로 올린다.
+#
+# 항상 올린다. 성공한 회차의 로그도 **다음 회차와 대조할 기준선**이 된다.
+aws s3 cp /var/log/cloud-init-output.log "s3://$BUCKET/boot/$IID.log" \
+  --region "$REGION" --only-show-errors
+
+# #485의 고정 유입률 서비스는 명시적으로 켠 Agent에서만 실행한다.
+# arrival revision=${arrival_revision}
+if [ "${arrival_runner_enabled}" = true ] && [ "$PROFILE" = agent ]; then
+  mkdir -p /opt/loadgen/arrival
+  aws s3 sync "s3://$BUCKET/${deploy_prefix}/arrival/" /opt/loadgen/arrival/ --region "$REGION" --only-show-errors
+  cat >/etc/systemd/system/arrival-runner.service <<ARRIVAL_UNIT
+[Unit]
+Description=Finite fixed-arrival measurement jobs
+After=network-online.target
+[Service]
+ExecStart=/usr/bin/python3 /opt/loadgen/arrival/arrival_worker.py --bucket $BUCKET --region $REGION --instance-id $IID
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+LimitNOFILE=65536
+Environment=AWS_RETRY_MODE=standard AWS_MAX_ATTEMPTS=2 PYTHONUNBUFFERED=1
+[Install]
+WantedBy=multi-user.target
+ARRIVAL_UNIT
+  systemctl daemon-reload
+  systemctl enable --now arrival-runner.service
+fi

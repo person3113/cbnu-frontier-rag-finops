@@ -1,0 +1,41 @@
+# 측정 digest 보존 계층. manifest 생성 전 실행하며 기존 CI의 ECR push 역할만 쓴다(#472).
+# 입력: 앱 커밋 SHA. 출력: 보존 태그와 실제 pip freeze를 담은 measurement-images.json artifact.
+name: Preserve measurement images
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 측정할 앱 커밋 SHA (latest 금지)
+        required: true
+        type: string
+
+concurrency:
+  group: preserve-measurement-images
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-northeast-2
+      - uses: aws-actions/amazon-ecr-login@v2
+      - name: 비용 확인 · 보존 태그 · 실제 패키지 수집
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: python scripts/measure/preserve_images.py --image-tag "$IMAGE_TAG"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: measurement-images-${{ inputs.image_tag }}
+          path: measurement-images.json
+          retention-days: 90

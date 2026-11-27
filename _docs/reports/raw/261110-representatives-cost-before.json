@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-11-10T00:41:00Z",
+  "issue": 406,
+  "region": "ap-northeast-2",
+  "source": "aws ce get-cost-and-usage --granularity DAILY --metrics UnblendedCost, RECORD_TYPE=Usage (gross, 크레딧 차감 전, 잠정)",
+  "novemberGrossBeforeUsd": 7.5640,
+  "dailyGrossUsd": {
+    "2026-11-01": 1.4009530202,
+    "2026-11-02": 0.1364121255,
+    "2026-11-03": 0.1364130255,
+    "2026-11-04": 0.1364171255,
+    "2026-11-05": 2.2626754123,
+    "2026-11-06": 0.882539145,
+    "2026-11-07": 2.4218493433,
+    "2026-11-08": 0.1362156463,
+    "2026-11-09": 0.0505855262,
+    "2026-11-10": 0.0
+  },
+  "runningMeasurementInstancesBefore": 0,
+  "untouchedStoppedInstances": [
+    "i-02a8177034c179304",
+    "i-0d34281eea3f9b9cd",
+    "i-09bf2afe744c9eaed"
+  ],
+  "prices": "단가는 _docs/reports/raw/261107-worker-sweep-prices.json(2026-11-07 조회, AWS 서울 리전 공개 단가표)을 그대로 쓴다. 3일 전 값이며 이번에 새로 조회하지 않았다."
+}

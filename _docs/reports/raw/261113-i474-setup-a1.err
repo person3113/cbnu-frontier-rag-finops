@@ -1,0 +1,32 @@
+terraform.exe : [31m╷[0m[0m
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\start-stack.ps1:178 char:9
++         & terraform @Arguments 2>&1 | Tee-Object -Variable applyLog
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m╷[0m[0m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[31m│[0m [0m[1m[31mError: [0m[0m[1mcreating EC2 Instance: operation error EC2: RunInstances, exceeded maximum n
+umber of attempts, 5, https response error StatusCode: 500, RequestID: 040a9b5b-f16d-4e6e-a276-1bab7f7d3772, api error
+InsufficientInstanceCapacity: We currently do not have sufficient t4g.small capacity in the Availability Zone you reque
+sted (ap-northeast-2b). Our system will be working on provisioning additional capacity. You can currently get t4g.small
+ capacity by not specifying an Availability Zone in your request or choosing ap-northeast-2a, ap-northeast-2c, ap-north
+east-2d.[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with aws_instance.edge[0],
+[31m│[0m [0m  on edge.tf line 48, in resource "aws_instance" "edge":
+[31m│[0m [0m  48: resource "aws_instance" "edge" [4m{[0m[0m
+[31m│[0m [0m
+[31m╵[0m[0m
+Spot 용량 부족으로 apply가 실패했다. 위 명령으로 다시 띄운다.
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\start-stack.ps1:194 char:9
++         throw "Spot 용량 부족으로 apply가 실패했다. 위 명령으로 다시 띄운다."
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Spot 용량 부족으로 apply가 실패했다. 위 명령으로 다시 띄운다.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Spot 용량 부족으로 apply가 실패했다. 위 명령으로 다시 띄운다.
+
+powershell 실패:1
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\run-arrival-round.ps1:34 char:106
++ ... guments;if ($LASTEXITCODE -ne 0) {throw "$Command 실패:$LASTEXITCODE"}}
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (powershell 실패:1:String) [], RuntimeException
+    + FullyQualifiedErrorId : powershell 실패:1

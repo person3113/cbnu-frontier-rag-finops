@@ -1,0 +1,12 @@
+{
+  "epoch": 1794668716.1875372,
+  "instanceId": "i-0686c87d70a10534c",
+  "version": "12.13.0",
+  "binarySha256": "c54d905541485153542dfcb850f9ab8ef801e7ab1a652d2cfc69cafdd4a5363f",
+  "python": "3.9.25 (main, Oct 19 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]",
+  "codeSha256": {
+    "arrival_worker.py": "87d097cb4db68bec59addd7790f71dde5972459d8b5f8b57be1102593bfcfc44",
+    "arrival_collect.py": "d49434380e1a74bd496169c3719f1afaf5cd8df0bbf781e9579a02d03b311f52",
+    "arrival_assets.py": "862b7e9d0a74aaac9634c93747e00812c4a5a76994a90a84c1bc78a08c3bb1f9"
+  }
+}

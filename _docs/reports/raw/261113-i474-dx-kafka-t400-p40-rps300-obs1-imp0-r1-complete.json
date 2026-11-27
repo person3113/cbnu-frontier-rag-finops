@@ -1,0 +1,10 @@
+﻿{
+    "manifestSha256":  "0c8c3ffcbf1098ac524ef0757dd837676742a0f53bf763e66ac5a7739edcf659",
+    "summarySha256":  "a4b9e55c1bbd700597769bbe57d37566d8cbb51c770b5ddb080c305a1e707887",
+    "utc":  "2026-11-14T14:03:37.0984559Z",
+    "stamp":  "261114",
+    "doneSha256":  "7b54864d9fbf36e884ac522b9dfd655afdfbfaac9f4025aa4b5253fbbeed7749",
+    "folder":  "_docs/reports/raw/261114-arrival-dx-kafka-t400-p40-rps300-obs1-imp0-r1",
+    "key":  "dx-kafka-t400-p40-rps300-obs1-imp0-r1",
+    "promSha256":  "8f97e844bf469242b5df491925e4bc210c1f56eabe58ee3c67053b06c4fcdc82"
+}

@@ -1,0 +1,90 @@
+{
+  "issue": 367,
+  "command": "arm",
+  "generatedAt": "2026-09-25T23:05:24+09:00",
+  "sourceCollection": "eval_default",
+  "sourceSize": 16985,
+  "parameters": {
+    "batch": 1,
+    "reupsertRounds": 1,
+    "seed": 1,
+    "hnswRequested": {
+      "space": "cosine",
+      "max_neighbors": 16,
+      "ef_construction": 100
+    },
+    "hnswStored": {
+      "space": "cosine",
+      "ef_construction": 100,
+      "ef_search": 100,
+      "max_neighbors": 16,
+      "resize_factor": 1.2,
+      "sync_threshold": 1000
+    }
+  },
+  "segmentKiB": {
+    "/data/6339ede3-7f41-428c-8678-e1cb348afd5f": 28660
+  },
+  "chromaMemory": {
+    "before": "102.4MiB / 512MiB",
+    "after": "150MiB / 512MiB"
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "seconds": 1000.4,
+      "checked": 16985,
+      "missing": 0,
+      "notTop1": 0,
+      "unreachable": 0,
+      "unreachableIds": [],
+      "missingDeep": []
+    },
+    {
+      "round": 1,
+      "seconds": 940.9,
+      "checked": 16985,
+      "missing": 4,
+      "notTop1": 4,
+      "unreachable": 2,
+      "unreachableIds": [
+        {
+          "id": "2744480#0",
+          "nearestDistance": 0.3352
+        },
+        {
+          "id": "2519149#0",
+          "nearestDistance": 0.4211
+        }
+      ],
+      "missingDeep": [
+        {
+          "id": "799358#1",
+          "storedByGet": true,
+          "deepQuery": {
+            "nResults": 1000,
+            "position": 1
+          }
+        },
+        {
+          "id": "1954341#0",
+          "storedByGet": true,
+          "deepQuery": {
+            "nResults": 1000,
+            "position": 1
+          }
+        },
+        {
+          "id": "2744480#0",
+          "storedByGet": true,
+          "deepQuery": null
+        },
+        {
+          "id": "2519149#0",
+          "storedByGet": true,
+          "deepQuery": null
+        }
+      ]
+    }
+  ]
+}

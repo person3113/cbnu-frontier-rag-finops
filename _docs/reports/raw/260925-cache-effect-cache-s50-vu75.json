@@ -1,0 +1,101 @@
+{
+  "roundKey": "cache-s50-vu75",
+  "similarPct": 50,
+  "vusers": 75,
+  "embeddingArm": "local",
+  "durationSeconds": 480.0,
+  "arrivalTps": 20.54,
+  "requests": 9860.0,
+  "verdicts": {
+    "l0-hit": 4806.0,
+    "l1-hit": 96.0,
+    "miss": 4939.0
+  },
+  "hitRate": {
+    "l0-hit": 0.4874,
+    "l1-hit": 0.0097,
+    "miss": 0.5009
+  },
+  "fallback": {
+    "body-missing": 3.0,
+    "contract": 0.0,
+    "rejected": 8.0,
+    "server-error": 0.0,
+    "timeout": 11.0,
+    "transport": 0.0
+  },
+  "lookupTimedOut": {
+    "aiInternal": 406.0,
+    "caller": 11.0,
+    "ratio": 0.0423
+  },
+  "avoided": {
+    "queuePublishes": 4899.0,
+    "llmCalls": 4899.0,
+    "costKrw": {
+      "measured": 3086.4,
+      "adr004Estimate": 9773.5
+    },
+    "llmCallsObserved": 4950.0
+  },
+  "sent": {
+    "l0": 3005,
+    "l1": 1917,
+    "miss": 4927
+  },
+  "poolExhausted": 0,
+  "misHitLowerBound": 0.0,
+  "l1Distance": {
+    "0.05": 10.0,
+    "0.1": 8.0,
+    "0.125": 0.0,
+    "0.15": 78.0,
+    "0.175": 0.0,
+    "0.2": 0.0,
+    "0.25": 0.0,
+    "0.3": 0.0,
+    "0.4": 0.0,
+    "0.6": 0.0,
+    "1.0": 0.0,
+    "2.0": 0.0,
+    "+Inf": 0.0
+  },
+  "latencyMs": {
+    "l0": {
+      "p50": "10",
+      "p95": "300",
+      "count": 3005.0
+    },
+    "l1": {
+      "p50": "10",
+      "p95": "300",
+      "count": 1917.0
+    },
+    "miss": {
+      "p50": "1500",
+      "p95": "2000",
+      "count": 4927.0
+    }
+  },
+  "lookupLatencySeconds": {
+    "l0-hit": {
+      "p50": "0.001",
+      "p95": "0.005"
+    },
+    "l1-hit": {
+      "p50": "0.025",
+      "p95": "0.2"
+    },
+    "miss": {
+      "p50": "0.05",
+      "p95": "0.3"
+    }
+  },
+  "adr013": {
+    "h0": 0.4874,
+    "requiredH0": 0.0,
+    "capacityQps": 48.2,
+    "holds": true
+  },
+  "evictedByCapacity": 0
+}

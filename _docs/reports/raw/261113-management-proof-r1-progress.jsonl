@@ -1,0 +1,7 @@
+﻿{"phase":"begin","utc":"2026-11-13T12:20:08.9336972Z","detail":"900 finite requests; max25minutes/600KRW; main0"}
+{"phase":"begin","utc":"2026-11-13T12:26:57.2494562Z","detail":"resume on live stack"}
+{"phase":"before","utc":"2026-11-13T12:27:01.8807440Z","detail":"private8081 targets up; confirm fixed inputs"}
+{"phase":"saturate","utc":"2026-11-13T12:27:50.3702787Z","detail":"single900-request trigger; no retry"}
+{"phase":"verified","utc":"2026-11-13T12:30:43.0332546Z","detail":"saturation observation passed; main0"}
+{"phase":"cleanup","utc":"2026-11-13T12:30:43.2153649Z","detail":"IaC stop; preserve results"}
+{"phase":"cleanup-complete","utc":"2026-11-13T12:31:58.0973167Z","detail":"managed stack stopped"}

@@ -1,0 +1,55 @@
+﻿{
+    "issue":  459,
+    "preparedAtUTC":  "2026-11-06T10:02:53.3635414+00:00",
+    "manifest":  "261101-diag-manifest-m1.json",
+    "remainingRounds":  [
+                            {
+                                "rep":  1,
+                                "phase":  "refine",
+                                "threads":  300
+                            },
+                            {
+                                "rep":  2,
+                                "phase":  "confirm_competitor_or_candidate",
+                                "threads":  300
+                            },
+                            {
+                                "rep":  3,
+                                "phase":  "confirm_baseline_reverse_order",
+                                "threads":  200
+                            }
+                        ],
+    "priorIssueRounds":  5,
+    "maxRoundsIncludingFailed":  8,
+    "maxNewRequests":  1044000,
+    "maxStackHours":  3,
+    "priorStackHoursUpperBound":  9.75,
+    "priorHoursMethod":  "original 4.621945h bound + first #459 batch \u003c=5h + cleanup margin; CE November t4g sum 12.2775 instance-hours cross-check",
+    "globalStackHoursUpperBoundAfter":  12.75,
+    "globalStackHoursCap":  16,
+    "grossBeforeUSD":  3.6028222921,
+    "costExplorerThrough":  "2026-11-05; 11-06 pending, estimated",
+    "planningKrwPerUSD":  1600,
+    "hourlyOnDemandAllSixUSD":  0.46147,
+    "extraStorageRequestsUSD":  0.25,
+    "costContingencyFactor":  1.2,
+    "maxCostKRW":  3139,
+    "otherNovemberReservationKRW":  20300,
+    "novemberWithOtherReservationKRW":  29204,
+    "novemberGrossCapKRW":  40000,
+    "spendingStopThresholdKRW":  32000,
+    "apiCostKRW":  0,
+    "executionAZ":  "ap-northeast-2b",
+    "executionLifecycle":  "on-demand, same as prior valid rounds",
+    "prices":  "261106-thread-sweep-resume-prices.json",
+    "cleanupDeadlineUTC":  "2026-11-06T13:02:53.3700473+00:00",
+    "stop":  "watchdog same contract; do not start with \u003c40min left; stop-stack -OnDemand at deadline-3min",
+    "measurementChunkDir":  "data/raw/measurement-459-m1-261106",
+    "temporaryAmiPins":  {
+                             "ai":  "ami-05becc39a92b78fa5",
+                             "app":  "ami-05f435a546d578522",
+                             "obs":  "ami-00c2a9fd859315723",
+                             "edge":  "ami-00c2a9fd859315723",
+                             "loadgen":  "ami-05f435a546d578522"
+                         }
+}

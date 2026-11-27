@@ -1,0 +1,217 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 4.005657e+06
+python_gc_objects_collected_total{generation="1"} 422232.0
+python_gc_objects_collected_total{generation="2"} 19256.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 8992.0
+python_gc_collections_total{generation="1"} 817.0
+python_gc_collections_total{generation="2"} 27.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="14",version="3.12.14"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 3.18121984e+09
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.191084032e+09
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79025883839e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 3252.81
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 51.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 32768.0
+# HELP recommendation_embedding_duration_seconds 임베딩 호출 1건의 소요 시간 (초)
+# TYPE recommendation_embedding_duration_seconds histogram
+recommendation_embedding_duration_seconds_bucket{kind="query",le="0.01"} 0.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="0.025"} 7043.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="0.05"} 33448.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="0.1"} 78641.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="0.25"} 81954.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="0.5"} 81986.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="1.0"} 81990.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="2.5"} 81990.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="5.0"} 81990.0
+recommendation_embedding_duration_seconds_bucket{kind="query",le="+Inf"} 81990.0
+recommendation_embedding_duration_seconds_count{kind="query"} 81990.0
+recommendation_embedding_duration_seconds_sum{kind="query"} 4554.5261654280375
+# HELP recommendation_embedding_duration_seconds_created 임베딩 호출 1건의 소요 시간 (초)
+# TYPE recommendation_embedding_duration_seconds_created gauge
+recommendation_embedding_duration_seconds_created{kind="query"} 1.7902590827900167e+09
+# HELP recommendation_embedding_config_info 이 프로세스가 적용한 임베딩 arm 설정 (회차 스냅샷의 입력)
+# TYPE recommendation_embedding_config_info gauge
+recommendation_embedding_config_info{backend="local",max_concurrency="2"} 1.0
+# HELP recommendation_llm_call_total LLM 프로바이더 호출 수 (프로바이더 · 결과별)
+# TYPE recommendation_llm_call_total counter
+recommendation_llm_call_total{outcome="success",provider="stub"} 30036.0
+# HELP recommendation_llm_call_created LLM 프로바이더 호출 수 (프로바이더 · 결과별)
+# TYPE recommendation_llm_call_created gauge
+recommendation_llm_call_created{outcome="success",provider="stub"} 1.790259084009067e+09
+# HELP recommendation_llm_tokens_total LLM 토큰 사용량 (프로바이더 · 입출력별)
+# TYPE recommendation_llm_tokens_total counter
+# HELP recommendation_llm_fallback_total 기본 프로바이더가 아닌 쪽이 답변을 만든 횟수 (폴백 발생 수)
+# TYPE recommendation_llm_fallback_total counter
+# HELP recommendation_llm_config_info 이 프로세스가 적용한 LLM arm 설정 (회차 스냅샷의 입력)
+# TYPE recommendation_llm_config_info gauge
+recommendation_llm_config_info{provider="stub",stub_latency_ms="1100"} 1.0
+# HELP recommendation_llm_circuit_transition_total 프로바이더 서킷 상태 전이 수 (프로바이더 · 전이한 상태별)
+# TYPE recommendation_llm_circuit_transition_total counter
+# HELP recommendation_retrieval_config_info 이 프로세스가 적용한 검색 설정 (회차 스냅샷의 입력)
+# TYPE recommendation_retrieval_config_info gauge
+recommendation_retrieval_config_info{max_distance="2.0"} 1.0
+# HELP recommendation_outcome_total 추천 응답 수 (결과별)
+# TYPE recommendation_outcome_total counter
+recommendation_outcome_total{outcome="ANSWERED"} 30036.0
+# HELP recommendation_outcome_created 추천 응답 수 (결과별)
+# TYPE recommendation_outcome_created gauge
+recommendation_outcome_created{outcome="ANSWERED"} 1.790259084009557e+09
+# HELP recommendation_duration_seconds 추천 1건의 처리 시간 (초)
+# TYPE recommendation_duration_seconds histogram
+recommendation_duration_seconds_bucket{le="0.1"} 0.0
+recommendation_duration_seconds_bucket{le="0.25"} 0.0
+recommendation_duration_seconds_bucket{le="0.5"} 0.0
+recommendation_duration_seconds_bucket{le="1.0"} 0.0
+recommendation_duration_seconds_bucket{le="1.5"} 22776.0
+recommendation_duration_seconds_bucket{le="2.0"} 26328.0
+recommendation_duration_seconds_bucket{le="3.0"} 28150.0
+recommendation_duration_seconds_bucket{le="5.0"} 29132.0
+recommendation_duration_seconds_bucket{le="10.0"} 29762.0
+recommendation_duration_seconds_bucket{le="+Inf"} 30036.0
+recommendation_duration_seconds_count 30036.0
+recommendation_duration_seconds_sum 50542.9979039902
+# HELP recommendation_duration_seconds_created 추천 1건의 처리 시간 (초)
+# TYPE recommendation_duration_seconds_created gauge
+recommendation_duration_seconds_created 1.7902588410758843e+09
+# HELP recommendation_degraded_total 저하 응답 수 (사유별)
+# TYPE recommendation_degraded_total counter
+# HELP recommendation_cache_lookup_total 큐 앞 캐시 조회 판정 수 (l0-hit · l1-hit · miss)
+# TYPE recommendation_cache_lookup_total counter
+recommendation_cache_lookup_total{result="miss"} 30063.0
+recommendation_cache_lookup_total{result="l0-hit"} 23670.0
+recommendation_cache_lookup_total{result="l1-hit"} 717.0
+# HELP recommendation_cache_lookup_created 큐 앞 캐시 조회 판정 수 (l0-hit · l1-hit · miss)
+# TYPE recommendation_cache_lookup_created gauge
+recommendation_cache_lookup_created{result="miss"} 1.790259266777822e+09
+recommendation_cache_lookup_created{result="l0-hit"} 1.7902593469433415e+09
+recommendation_cache_lookup_created{result="l1-hit"} 1.7902593471282237e+09
+# HELP recommendation_cache_lookup_duration_seconds 캐시 조회 1건의 소요 시간 (초)
+# TYPE recommendation_cache_lookup_duration_seconds histogram
+recommendation_cache_lookup_duration_seconds_bucket{le="0.001",result="miss"} 0.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.005",result="miss"} 0.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.01",result="miss"} 0.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.025",result="miss"} 7.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.05",result="miss"} 4521.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.1",result="miss"} 9040.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.2",result="miss"} 16151.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.3",result="miss"} 30031.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.5",result="miss"} 30060.0
+recommendation_cache_lookup_duration_seconds_bucket{le="1.0",result="miss"} 30063.0
+recommendation_cache_lookup_duration_seconds_bucket{le="+Inf",result="miss"} 30063.0
+recommendation_cache_lookup_duration_seconds_count{result="miss"} 30063.0
+recommendation_cache_lookup_duration_seconds_sum{result="miss"} 4467.664982241987
+recommendation_cache_lookup_duration_seconds_bucket{le="0.001",result="l0-hit"} 16980.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.005",result="l0-hit"} 21887.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.01",result="l0-hit"} 23035.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.025",result="l0-hit"} 23588.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.05",result="l0-hit"} 23662.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.1",result="l0-hit"} 23670.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.2",result="l0-hit"} 23670.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.3",result="l0-hit"} 23670.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.5",result="l0-hit"} 23670.0
+recommendation_cache_lookup_duration_seconds_bucket{le="1.0",result="l0-hit"} 23670.0
+recommendation_cache_lookup_duration_seconds_bucket{le="+Inf",result="l0-hit"} 23670.0
+recommendation_cache_lookup_duration_seconds_count{result="l0-hit"} 23670.0
+recommendation_cache_lookup_duration_seconds_sum{result="l0-hit"} 39.30027760001428
+recommendation_cache_lookup_duration_seconds_bucket{le="0.001",result="l1-hit"} 0.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.005",result="l1-hit"} 0.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.01",result="l1-hit"} 0.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.025",result="l1-hit"} 5.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.05",result="l1-hit"} 479.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.1",result="l1-hit"} 664.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.2",result="l1-hit"} 717.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.3",result="l1-hit"} 717.0
+recommendation_cache_lookup_duration_seconds_bucket{le="0.5",result="l1-hit"} 717.0
+recommendation_cache_lookup_duration_seconds_bucket{le="1.0",result="l1-hit"} 717.0
+recommendation_cache_lookup_duration_seconds_bucket{le="+Inf",result="l1-hit"} 717.0
+recommendation_cache_lookup_duration_seconds_count{result="l1-hit"} 717.0
+recommendation_cache_lookup_duration_seconds_sum{result="l1-hit"} 35.8469758910021
+# HELP recommendation_cache_lookup_duration_seconds_created 캐시 조회 1건의 소요 시간 (초)
+# TYPE recommendation_cache_lookup_duration_seconds_created gauge
+recommendation_cache_lookup_duration_seconds_created{result="miss"} 1.7902592667778466e+09
+recommendation_cache_lookup_duration_seconds_created{result="l0-hit"} 1.790259346943367e+09
+recommendation_cache_lookup_duration_seconds_created{result="l1-hit"} 1.790259347128246e+09
+# HELP recommendation_cache_lookup_timeout_total 내부 데드라인이 끊겨 miss로 떨어진 조회 수
+# TYPE recommendation_cache_lookup_timeout_total counter
+recommendation_cache_lookup_timeout_total 15594.0
+# HELP recommendation_cache_lookup_timeout_created 내부 데드라인이 끊겨 miss로 떨어진 조회 수
+# TYPE recommendation_cache_lookup_timeout_created gauge
+recommendation_cache_lookup_timeout_created 1.790258841521412e+09
+# HELP recommendation_cache_lookup_distance L1 조회 top-1의 코사인 거리 (미스 포함)
+# TYPE recommendation_cache_lookup_distance histogram
+recommendation_cache_lookup_distance_bucket{le="0.05",result="miss"} 0.0
+recommendation_cache_lookup_distance_bucket{le="0.1",result="miss"} 0.0
+recommendation_cache_lookup_distance_bucket{le="0.125",result="miss"} 0.0
+recommendation_cache_lookup_distance_bucket{le="0.15",result="miss"} 0.0
+recommendation_cache_lookup_distance_bucket{le="0.175",result="miss"} 0.0
+recommendation_cache_lookup_distance_bucket{le="0.2",result="miss"} 20.0
+recommendation_cache_lookup_distance_bucket{le="0.25",result="miss"} 3799.0
+recommendation_cache_lookup_distance_bucket{le="0.3",result="miss"} 8377.0
+recommendation_cache_lookup_distance_bucket{le="0.4",result="miss"} 13542.0
+recommendation_cache_lookup_distance_bucket{le="0.6",result="miss"} 14242.0
+recommendation_cache_lookup_distance_bucket{le="1.0",result="miss"} 14247.0
+recommendation_cache_lookup_distance_bucket{le="2.0",result="miss"} 14247.0
+recommendation_cache_lookup_distance_bucket{le="+Inf",result="miss"} 14247.0
+recommendation_cache_lookup_distance_count{result="miss"} 14247.0
+recommendation_cache_lookup_distance_sum{result="miss"} 4174.120396629977
+recommendation_cache_lookup_distance_bucket{le="0.05",result="l1-hit"} 33.0
+recommendation_cache_lookup_distance_bucket{le="0.1",result="l1-hit"} 281.0
+recommendation_cache_lookup_distance_bucket{le="0.125",result="l1-hit"} 406.0
+recommendation_cache_lookup_distance_bucket{le="0.15",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="0.175",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="0.2",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="0.25",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="0.3",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="0.4",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="0.6",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="1.0",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="2.0",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_bucket{le="+Inf",result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_count{result="l1-hit"} 717.0
+recommendation_cache_lookup_distance_sum{result="l1-hit"} 77.86994460799991
+# HELP recommendation_cache_lookup_distance_created L1 조회 top-1의 코사인 거리 (미스 포함)
+# TYPE recommendation_cache_lookup_distance_created gauge
+recommendation_cache_lookup_distance_created{result="miss"} 1.7902592680539775e+09
+recommendation_cache_lookup_distance_created{result="l1-hit"} 1.7902593471282787e+09
+# HELP recommendation_cache_write_total miss 경로 캐시 저장 결과 (target: redis · semantic, result: stored · failed · skipped)
+# TYPE recommendation_cache_write_total counter
+recommendation_cache_write_total{result="stored",target="redis"} 30036.0
+recommendation_cache_write_total{result="stored",target="semantic"} 30016.0
+recommendation_cache_write_total{result="failed",target="semantic"} 20.0
+# HELP recommendation_cache_write_created miss 경로 캐시 저장 결과 (target: redis · semantic, result: stored · failed · skipped)
+# TYPE recommendation_cache_write_created gauge
+recommendation_cache_write_created{result="stored",target="redis"} 1.7902590840126464e+09
+recommendation_cache_write_created{result="stored",target="semantic"} 1.7902590840675282e+09
+recommendation_cache_write_created{result="failed",target="semantic"} 1.7902639069399102e+09
+# HELP recommendation_cache_write_skipped_total 저장 대상이 아니어서 넣지 않은 응답 수 (outcome 라벨)
+# TYPE recommendation_cache_write_skipped_total counter
+# HELP recommendation_cache_write_config_info 이 프로세스가 적용한 miss 경로 캐시 저장 스위치 (회차 스냅샷의 입력)
+# TYPE recommendation_cache_write_config_info gauge
+recommendation_cache_write_config_info{enabled="true"} 1.0
+# HELP recommendation_cache_eviction_total semantic_cache 상한 초과로 지운 엔트리 수 (reason: expired · capacity)
+# TYPE recommendation_cache_eviction_total counter
+# HELP recommendation_fault_injection_config_info 이 프로세스가 적용한 장애 주입 설정 (회차 스냅샷의 입력)
+# TYPE recommendation_fault_injection_config_info gauge
+recommendation_fault_injection_config_info{delay_ms="2000",mode="none",rate="1.0",timeout_delay_ms="6000"} 1.0

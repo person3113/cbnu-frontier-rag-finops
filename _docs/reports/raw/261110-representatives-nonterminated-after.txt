@@ -1,0 +1,3 @@
+i-02a8177034c179304	t3.small	stopped	aws-cloud-main
+i-0d34281eea3f9b9cd	t3.small	stopped	aws-cloud-work
+i-09bf2afe744c9eaed	t3.small	stopped	None

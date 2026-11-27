@@ -1,0 +1,27 @@
+{
+  "checkedAtUTC": "2026-11-06T11:45:10.5516041+00:00",
+  "remainingMeasuredCount": 0,
+  "remainingNonTerminated": [
+    {
+      "id": "i-02a8177034c179304",
+      "name": "aws-cloud-main",
+      "type": "t3.small",
+      "state": "stopped",
+      "launch": "2026-10-27T12:28:41+09:00"
+    },
+    {
+      "id": "i-0d34281eea3f9b9cd",
+      "name": "aws-cloud-work",
+      "type": "t3.small",
+      "state": "stopped",
+      "launch": "2026-10-23T23:03:53+09:00"
+    },
+    {
+      "id": "i-09bf2afe744c9eaed",
+      "name": null,
+      "type": "t3.small",
+      "state": "stopped",
+      "launch": "2026-10-23T23:03:53+09:00"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "requests": 40,
+  "answers": 40,
+  "sourceValid": true,
+  "actualRate": 20.0,
+  "maxScheduleLagMs": 13.5231,
+  "replayedRawResults": 40,
+  "allP95Ms": 201.9793,
+  "note": "Local finite delayed server; no AWS/LLM requests"
+}

@@ -1,0 +1,1403 @@
+{
+  "preset": {
+    "label": "default",
+    "model": "dragonkue/multilingual-e5-small-ko-v2",
+    "revision": "fcfc26bf355882620c48df58be112275bd756f50",
+    "dimension": 384,
+    "backend": "local"
+  },
+  "collection": "eval_default",
+  "collectionCount": 26043,
+  "querySetVersion": "v1",
+  "maxDistance": 0.38,
+  "regionFilter": true,
+  "ingest": null,
+  "knownItem": {
+    "total": 32,
+    "top1": 29,
+    "top3": 30,
+    "top5": 31,
+    "found": 32,
+    "top1WithinThreshold": 29,
+    "mrr": 0.9349,
+    "rows": [
+      {
+        "id": "ki-01",
+        "query": "치악산 남대봉 기슭에 있고 은혜 갚은 꿩 전설이 전해지는 절",
+        "expected": "125760",
+        "rank": 1,
+        "distance": 0.22282109,
+        "withinThreshold": true,
+        "top1Title": "상원사(원주)"
+      },
+      {
+        "id": "ki-02",
+        "query": "인제 미시령 계곡 근처에서 송어 양식장을 같이 운영하는 캠핑장",
+        "expected": "2908762",
+        "rank": 1,
+        "distance": 0.19578117,
+        "withinThreshold": true,
+        "top1Title": "선바위별이내린캠핑장"
+      },
+      {
+        "id": "ki-03",
+        "query": "전통 한옥을 테마로 한 국내 최대 규모의 야외 옥 수영장",
+        "expected": "4013381",
+        "rank": 1,
+        "distance": 0.25865942,
+        "withinThreshold": true,
+        "top1Title": "장흥한옥수영장"
+      },
+      {
+        "id": "ki-04",
+        "query": "연천에 있고 정상에서 백마고지와 북녘 산들이 보이는 산",
+        "expected": "127163",
+        "rank": 2,
+        "distance": 0.32978374,
+        "withinThreshold": true,
+        "top1Title": "백암산(울진)"
+      },
+      {
+        "id": "ki-05",
+        "query": "함안의 뱀처럼 길게 뻗은 저수지를 끼고 벚꽃과 인공폭포가 있는 공원",
+        "expected": "127970",
+        "rank": 1,
+        "distance": 0.19407213,
+        "withinThreshold": true,
+        "top1Title": "입곡군립공원"
+      },
+      {
+        "id": "ki-06",
+        "query": "하동 지리산 자락 계곡에서 다슬기 잡기를 할 수 있는 작은 캠핑장",
+        "expected": "2764883",
+        "rank": 1,
+        "distance": 0.17200881,
+        "withinThreshold": true,
+        "top1Title": "별곰 캠핑힐"
+      },
+      {
+        "id": "ki-07",
+        "query": "울진에 있는 석회암 동굴로 종유석과 물웅덩이가 여럿 있는 곳",
+        "expected": "126113",
+        "rank": 1,
+        "distance": 0.257284,
+        "withinThreshold": true,
+        "top1Title": "성류굴 (경북 동해안 국가지질공원)"
+      },
+      {
+        "id": "ki-08",
+        "query": "문경에 있는 조선시대 향교로 대지를 3단으로 나눠 명륜당과 대성전을 배치한 곳",
+        "expected": "1955024",
+        "rank": 1,
+        "distance": 0.2067799,
+        "withinThreshold": true,
+        "top1Title": "문경향교"
+      },
+      {
+        "id": "ki-09",
+        "query": "군위 IC와 가까운 18홀 규모의 골프장",
+        "expected": "2770827",
+        "rank": 1,
+        "distance": 0.26919308,
+        "withinThreshold": true,
+        "top1Title": "구니CC"
+      },
+      {
+        "id": "ki-10",
+        "query": "대구 동구에서 팔공산 산신제 부활과 전통문화 계승 사업을 하는 문화원",
+        "expected": "130388",
+        "rank": 1,
+        "distance": 0.16489422,
+        "withinThreshold": true,
+        "top1Title": "팔공문화원"
+      },
+      {
+        "id": "ki-11",
+        "query": "대전 학하동에 탄허 대종사가 인재 양성을 목표로 세운 조계종 사찰",
+        "expected": "128878",
+        "rank": 1,
+        "distance": 0.21809712,
+        "withinThreshold": true,
+        "top1Title": "자광사(대전)"
+      },
+      {
+        "id": "ki-12",
+        "query": "대전 유성구에 있는 오토캠핑 사이트 14면짜리 가족 캠핑장",
+        "expected": "2792581",
+        "rank": 1,
+        "distance": 0.2188791,
+        "withinThreshold": true,
+        "top1Title": "하기숲캠핑장"
+      },
+      {
+        "id": "ki-13",
+        "query": "금정산에서 발원해 낙동강으로 흘러드는 부산의 하천으로 애기소 폭포가 있는 곳",
+        "expected": "127891",
+        "rank": 1,
+        "distance": 0.22599131,
+        "withinThreshold": true,
+        "top1Title": "대천천"
+      },
+      {
+        "id": "ki-14",
+        "query": "영도 태종대 옆에서 식염 온천수를 쓰는 찜질방",
+        "expected": "127752",
+        "rank": 1,
+        "distance": 0.18463323,
+        "withinThreshold": true,
+        "top1Title": "태종대온천찜질방"
+      },
+      {
+        "id": "ki-15",
+        "query": "강감찬 장군이 꽂아 놓은 지팡이가 자랐다는 전설이 있는 천연기념물 나무",
+        "expected": "126919",
+        "rank": 1,
+        "distance": 0.35171142,
+        "withinThreshold": true,
+        "top1Title": "서울 신림동 굴참나무"
+      },
+      {
+        "id": "ki-16",
+        "query": "90년대 초 패션 중심가로 자리 잡았던 강남의 거리",
+        "expected": "126823",
+        "rank": 1,
+        "distance": 0.30618966,
+        "withinThreshold": true,
+        "top1Title": "압구정 로데오거리"
+      },
+      {
+        "id": "ki-17",
+        "query": "세종 전의면에 있는 27홀 규모 대중제 골프장",
+        "expected": "2770237",
+        "rank": 1,
+        "distance": 0.27363995,
+        "withinThreshold": true,
+        "top1Title": "레이캐슬CC"
+      },
+      {
+        "id": "ki-18",
+        "query": "전 국가대표 선수가 운영하는 세종시의 승마장",
+        "expected": "3009194",
+        "rank": 1,
+        "distance": 0.17151517,
+        "withinThreshold": true,
+        "top1Title": "세종스테이블"
+      },
+      {
+        "id": "ki-19",
+        "query": "천체투영관과 발명교육센터를 갖춘 울산의 과학 체험 교육기관",
+        "expected": "2778182",
+        "rank": 1,
+        "distance": 0.19457018,
+        "withinThreshold": true,
+        "top1Title": "울산과학관"
+      },
+      {
+        "id": "ki-20",
+        "query": "울산 도심과 가까운 곳에 카라반과 야영장이 함께 있는 신설 캠핑장",
+        "expected": "2731170",
+        "rank": 1,
+        "distance": 0.19363642,
+        "withinThreshold": true,
+        "top1Title": "황방산생태야영장"
+      },
+      {
+        "id": "ki-21",
+        "query": "인천 용유도에서 기암과 낙조를 보기 좋은 조용한 해변",
+        "expected": "129255",
+        "rank": 4,
+        "distance": 0.29650682,
+        "withinThreshold": true,
+        "top1Title": "용유도해변"
+      },
+      {
+        "id": "ki-22",
+        "query": "인천에서 가스건으로 두더지 잡기 방식 사격을 즐기는 카페",
+        "expected": "3080088",
+        "rank": 1,
+        "distance": 0.23684186,
+        "withinThreshold": true,
+        "top1Title": "비비스타디움"
+      },
+      {
+        "id": "ki-23",
+        "query": "섬진강 붉은 현수교를 건너면 나오는 청소년 수련 야영장",
+        "expected": "131888",
+        "rank": 1,
+        "distance": 0.19823855,
+        "withinThreshold": true,
+        "top1Title": "곡성군청소년야영장"
+      },
+      {
+        "id": "ki-24",
+        "query": "진도에서 갯벌 조개잡이 체험과 겨울 굴구이를 할 수 있는 어촌 마을",
+        "expected": "128566",
+        "rank": 6,
+        "distance": 0.32183158,
+        "withinThreshold": true,
+        "top1Title": "둔촌갯벌체험장"
+      },
+      {
+        "id": "ki-25",
+        "query": "장수군 의암공원에 있는 수영장과 공연장을 갖춘 문화체육시설",
+        "expected": "1750151",
+        "rank": 1,
+        "distance": 0.2572006,
+        "withinThreshold": true,
+        "top1Title": "장수 한누리전당"
+      },
+      {
+        "id": "ki-26",
+        "query": "오성한옥마을 소양고택 바로 옆에 있는 한옥 책방",
+        "expected": "2790518",
+        "rank": 1,
+        "distance": 0.18459338,
+        "withinThreshold": true,
+        "top1Title": "플리커책방"
+      },
+      {
+        "id": "ki-27",
+        "query": "괴산 달천강에서 올갱이 잡기 체험을 할 수 있는 마을",
+        "expected": "1432032",
+        "rank": 1,
+        "distance": 0.17573488,
+        "withinThreshold": true,
+        "top1Title": "괴산 둔율 올갱이마을"
+      },
+      {
+        "id": "ki-28",
+        "query": "괴산 보광산 모랫재 정상에 있는 산촌 휴양형 관광농원",
+        "expected": "128512",
+        "rank": 1,
+        "distance": 0.14404303,
+        "withinThreshold": true,
+        "top1Title": "보광산관광농원"
+      },
+      {
+        "id": "ki-29",
+        "query": "서천 춘장대해변 옆 솔밭에 자동차 야영장 200면을 갖춘 캠핑장",
+        "expected": "2729186",
+        "rank": 1,
+        "distance": 0.14047706,
+        "withinThreshold": true,
+        "top1Title": "솔내음야영장"
+      },
+      {
+        "id": "ki-30",
+        "query": "천안에 남북통일을 기원하며 세운 청동대불이 있는 사찰",
+        "expected": "125885",
+        "rank": 1,
+        "distance": 0.22471473,
+        "withinThreshold": true,
+        "top1Title": "각원사"
+      },
+      {
+        "id": "ki-31",
+        "query": "제주항과 제주 앞바다가 내려다보이는 화북동의 오름",
+        "expected": "1069292",
+        "rank": 1,
+        "distance": 0.25139982,
+        "withinThreshold": true,
+        "top1Title": "별도봉"
+      },
+      {
+        "id": "ki-32",
+        "query": "섭지코지에 안도 타다오가 설계한 건축물에 들어선 유리공예 미술관",
+        "expected": "2717330",
+        "rank": 1,
+        "distance": 0.2907151,
+        "withinThreshold": true,
+        "top1Title": "유민 아르누보 뮤지엄"
+      }
+    ]
+  },
+  "categorical": {
+    "total": 20,
+    "returned": 100,
+    "matched": 100,
+    "matchRate": 1.0,
+    "sidoMatchRate": 1.0,
+    "contentTypeMatchRate": 1.0,
+    "rows": [
+      {
+        "id": "c01",
+        "query": "대전에서 아이와 함께 가기 좋은 실내 관광지",
+        "expect": {
+          "sido": "대전광역시"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "2758646",
+            "title": "마치광장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.2806
+          },
+          {
+            "contentId": "3346724",
+            "title": "아름드리소공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.2875
+          },
+          {
+            "contentId": "3345873",
+            "title": "논골어린이공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.3026
+          },
+          {
+            "contentId": "1125312",
+            "title": "대전어린이회관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.3069
+          },
+          {
+            "contentId": "2930677",
+            "title": "대전반려동물공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.3373
+          }
+        ]
+      },
+      {
+        "id": "c02",
+        "query": "비 오는 날 대전에서 갈 만한 곳",
+        "expect": {
+          "sido": "대전광역시"
+        },
+        "note": "스모크 회차에서 양주·안산·성북이 섞인 질의",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "1978169",
+            "title": "국립현충원과 대전의 문화유산을 살펴볼 기회",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.3393
+          },
+          {
+            "contentId": "2743325",
+            "title": "대전광역시청 시민잔디광장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.3401
+          },
+          {
+            "contentId": "3383095",
+            "title": "들의공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.3428
+          },
+          {
+            "contentId": "2738037",
+            "title": "대전엑스포시민광장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.348
+          },
+          {
+            "contentId": "3346724",
+            "title": "아름드리소공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대전광역시",
+            "distance": 0.3577
+          }
+        ]
+      },
+      {
+        "id": "c03",
+        "query": "충북에서 가볼 만한 관광지",
+        "expect": {
+          "sido": "충청북도"
+        },
+        "note": "시도 축약 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "1958113",
+            "title": "속리산 관광특구",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.2986
+          },
+          {
+            "contentId": "3495002",
+            "title": "추정리 메밀밭",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3323
+          },
+          {
+            "contentId": "1627240",
+            "title": "삼탄유원지",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3342
+          },
+          {
+            "contentId": "2987654",
+            "title": "건지마을",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3352
+          },
+          {
+            "contentId": "3423663",
+            "title": "충북아쿠아리움",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3384
+          }
+        ]
+      },
+      {
+        "id": "c04",
+        "query": "청주 가볼 만한 곳",
+        "expect": {
+          "sido": "충청북도"
+        },
+        "note": "시군구 표기 — 시도 토큰이 없다",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "3070955",
+            "title": "옛청주역사공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3107
+          },
+          {
+            "contentId": "2708067",
+            "title": "청주 가로수길",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3128
+          },
+          {
+            "contentId": "127969",
+            "title": "명암유원지",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3246
+          },
+          {
+            "contentId": "1939807",
+            "title": "박물관에서 놀고, 자연에서 배우다",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3274
+          },
+          {
+            "contentId": "1938398",
+            "title": "수암골 벽화마을",
+            "contentType": "TOURIST_SPOT",
+            "sido": "충청북도",
+            "distance": 0.3312
+          }
+        ]
+      },
+      {
+        "id": "c05",
+        "query": "강원도에서 바다가 보이는 해수욕장",
+        "expect": {
+          "sido": "강원특별자치도"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "2710829",
+            "title": "잔교리해수욕장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.2878
+          },
+          {
+            "contentId": "2710823",
+            "title": "기사문해수욕장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.3052
+          },
+          {
+            "contentId": "129598",
+            "title": "외옹치항",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.3062
+          },
+          {
+            "contentId": "2714805",
+            "title": "월천해수욕장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.3206
+          },
+          {
+            "contentId": "125702",
+            "title": "낙산해수욕장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.3214
+          }
+        ]
+      },
+      {
+        "id": "c06",
+        "query": "제주도에서 걷기 좋은 오름",
+        "expect": {
+          "sido": "제주특별자치도"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "1957971",
+            "title": "제주도 관광특구",
+            "contentType": "TOURIST_SPOT",
+            "sido": "제주특별자치도",
+            "distance": 0.2724
+          },
+          {
+            "contentId": "2738712",
+            "title": "큰노꼬메오름",
+            "contentType": "TOURIST_SPOT",
+            "sido": "제주특별자치도",
+            "distance": 0.2755
+          },
+          {
+            "contentId": "1841056",
+            "title": "[제주올레 7-1코스] 서귀포 버스터미널 - 제주올레 여행자센터 올레",
+            "contentType": "TOURIST_SPOT",
+            "sido": "제주특별자치도",
+            "distance": 0.2796
+          },
+          {
+            "contentId": "2765234",
+            "title": "궷물오름",
+            "contentType": "TOURIST_SPOT",
+            "sido": "제주특별자치도",
+            "distance": 0.285
+          },
+          {
+            "contentId": "1839866",
+            "title": "[제주올레 17코스] 광령-제주원도심 올레",
+            "contentType": "TOURIST_SPOT",
+            "sido": "제주특별자치도",
+            "distance": 0.287
+          }
+        ]
+      },
+      {
+        "id": "c07",
+        "query": "부산에서 산책하기 좋은 하천",
+        "expect": {
+          "sido": "부산광역시"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "3008212",
+            "title": "이기대해안산책로",
+            "contentType": "TOURIST_SPOT",
+            "sido": "부산광역시",
+            "distance": 0.3398
+          },
+          {
+            "contentId": "126658",
+            "title": "태종대",
+            "contentType": "TOURIST_SPOT",
+            "sido": "부산광역시",
+            "distance": 0.3479
+          },
+          {
+            "contentId": "2755696",
+            "title": "구포무장애숲길",
+            "contentType": "TOURIST_SPOT",
+            "sido": "부산광역시",
+            "distance": 0.3511
+          },
+          {
+            "contentId": "3545436",
+            "title": "금빛노을브릿지",
+            "contentType": "TOURIST_SPOT",
+            "sido": "부산광역시",
+            "distance": 0.3601
+          },
+          {
+            "contentId": "2707195",
+            "title": "[해파랑길] 1코스",
+            "contentType": "TOURIST_SPOT",
+            "sido": "부산광역시",
+            "distance": 0.3608
+          }
+        ]
+      },
+      {
+        "id": "c08",
+        "query": "경주에서 볼 수 있는 유적",
+        "expect": {
+          "sido": "경상북도"
+        },
+        "note": "시군구 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "129778",
+            "title": "국립경주박물관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "경상북도",
+            "distance": 0.2842
+          },
+          {
+            "contentId": "971032",
+            "title": "경주역사유적지구 [유네스코 세계유산]",
+            "contentType": "TOURIST_SPOT",
+            "sido": "경상북도",
+            "distance": 0.2979
+          },
+          {
+            "contentId": "127484",
+            "title": "경주국립공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "경상북도",
+            "distance": 0.3048
+          },
+          {
+            "contentId": "1957348",
+            "title": "경주시 관광특구",
+            "contentType": "TOURIST_SPOT",
+            "sido": "경상북도",
+            "distance": 0.3134
+          },
+          {
+            "contentId": "2992067",
+            "title": "경주 금리단길",
+            "contentType": "TOURIST_SPOT",
+            "sido": "경상북도",
+            "distance": 0.3317
+          }
+        ]
+      },
+      {
+        "id": "c09",
+        "query": "서울에서 젊은 사람들이 많이 찾는 거리",
+        "expect": {
+          "sido": "서울특별시"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "758299",
+            "title": "우이동계곡",
+            "contentType": "TOURIST_SPOT",
+            "sido": "서울특별시",
+            "distance": 0.3432
+          },
+          {
+            "contentId": "1957600",
+            "title": "명동 남대문 북창동 다동무교동 관광특구",
+            "contentType": "TOURIST_SPOT",
+            "sido": "서울특별시",
+            "distance": 0.3823
+          },
+          {
+            "contentId": "1957671",
+            "title": "종로 청계 관광특구",
+            "contentType": "TOURIST_SPOT",
+            "sido": "서울특별시",
+            "distance": 0.3841
+          },
+          {
+            "contentId": "264375",
+            "title": "연세로",
+            "contentType": "TOURIST_SPOT",
+            "sido": "서울특별시",
+            "distance": 0.3846
+          },
+          {
+            "contentId": "264353",
+            "title": "인사동",
+            "contentType": "TOURIST_SPOT",
+            "sido": "서울특별시",
+            "distance": 0.3848
+          }
+        ]
+      },
+      {
+        "id": "c10",
+        "query": "울산에 있는 과학 체험 시설",
+        "expect": {
+          "sido": "울산광역시"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "2778182",
+            "title": "울산과학관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "울산광역시",
+            "distance": 0.2055
+          },
+          {
+            "contentId": "3080928",
+            "title": "울산중구어린이역사과학체험관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "울산광역시",
+            "distance": 0.2912
+          },
+          {
+            "contentId": "3375391",
+            "title": "울산 수학문화관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "울산광역시",
+            "distance": 0.3181
+          },
+          {
+            "contentId": "4087160",
+            "title": "철새홍보관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "울산광역시",
+            "distance": 0.3212
+          },
+          {
+            "contentId": "2755721",
+            "title": "번개맨 체험관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "울산광역시",
+            "distance": 0.3379
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "query": "전주 한옥마을 근처에서 갈 만한 문화 공간",
+        "expect": {
+          "sido": "전북특별자치도"
+        },
+        "note": "시군구 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "264284",
+            "title": "전북 전주 한옥마을 [슬로시티]",
+            "contentType": "TOURIST_SPOT",
+            "sido": "전북특별자치도",
+            "distance": 0.2153
+          },
+          {
+            "contentId": "147656",
+            "title": "전주 경기전",
+            "contentType": "TOURIST_SPOT",
+            "sido": "전북특별자치도",
+            "distance": 0.2168
+          },
+          {
+            "contentId": "3065503",
+            "title": "전주 대사습청",
+            "contentType": "TOURIST_SPOT",
+            "sido": "전북특별자치도",
+            "distance": 0.2377
+          },
+          {
+            "contentId": "130444",
+            "title": "전주 전통술박물관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "전북특별자치도",
+            "distance": 0.256
+          },
+          {
+            "contentId": "3358892",
+            "title": "전주한옥마을 도서관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "전북특별자치도",
+            "distance": 0.2591
+          }
+        ]
+      },
+      {
+        "id": "c12",
+        "query": "세종시에 있는 골프장",
+        "expect": {
+          "sido": "세종특별자치시"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "2758508",
+            "title": "세종필드 골프클럽",
+            "contentType": "TOURIST_SPOT",
+            "sido": "세종특별자치시",
+            "distance": 0.2592
+          },
+          {
+            "contentId": "2770237",
+            "title": "레이캐슬CC",
+            "contentType": "TOURIST_SPOT",
+            "sido": "세종특별자치시",
+            "distance": 0.3096
+          },
+          {
+            "contentId": "3009194",
+            "title": "세종스테이블",
+            "contentType": "TOURIST_SPOT",
+            "sido": "세종특별자치시",
+            "distance": 0.3373
+          },
+          {
+            "contentId": "1946955",
+            "title": "세종호수공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "세종특별자치시",
+            "distance": 0.3518
+          },
+          {
+            "contentId": "2761645",
+            "title": "원수산MTB공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "세종특별자치시",
+            "distance": 0.3636
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "query": "인천공항 근처에 있는 해변",
+        "expect": {
+          "sido": "인천광역시"
+        },
+        "note": "시군구·지명 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "1619630",
+            "title": "거잠포해변",
+            "contentType": "TOURIST_SPOT",
+            "sido": "인천광역시",
+            "distance": 0.2985
+          },
+          {
+            "contentId": "2769505",
+            "title": "용유도해변",
+            "contentType": "TOURIST_SPOT",
+            "sido": "인천광역시",
+            "distance": 0.3171
+          },
+          {
+            "contentId": "2768207",
+            "title": "거잠포선착장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "인천광역시",
+            "distance": 0.3427
+          },
+          {
+            "contentId": "1619731",
+            "title": "아암도해안공원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "인천광역시",
+            "distance": 0.3478
+          },
+          {
+            "contentId": "126798",
+            "title": "용유도",
+            "contentType": "TOURIST_SPOT",
+            "sido": "인천광역시",
+            "distance": 0.3483
+          }
+        ]
+      },
+      {
+        "id": "c14",
+        "query": "대구에 있는 지역 문화원",
+        "expect": {
+          "sido": "대구광역시"
+        },
+        "note": "시도 표기",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "130008",
+            "title": "대구 중구문화원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대구광역시",
+            "distance": 0.2846
+          },
+          {
+            "contentId": "130388",
+            "title": "팔공문화원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대구광역시",
+            "distance": 0.3013
+          },
+          {
+            "contentId": "130387",
+            "title": "대구 서구문화원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대구광역시",
+            "distance": 0.3182
+          },
+          {
+            "contentId": "1613753",
+            "title": "향토역사관",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대구광역시",
+            "distance": 0.3201
+          },
+          {
+            "contentId": "130385",
+            "title": "대구 북구문화원",
+            "contentType": "TOURIST_SPOT",
+            "sido": "대구광역시",
+            "distance": 0.3205
+          }
+        ]
+      },
+      {
+        "id": "c15",
+        "query": "지금 열리고 있는 전시회",
+        "expect": {
+          "contentType": "CULTURAL_EVENT"
+        },
+        "note": "종류 조건",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "culture:399657",
+            "title": "《삶이 머무는 이곳, 여기》 展",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3471
+          },
+          {
+            "contentId": "culture:389676",
+            "title": "《청주 현대미술: 지금, 여기의 감각》",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "충청북도",
+            "distance": 0.3564
+          },
+          {
+            "contentId": "culture:401336",
+            "title": "어디서 왔다가 어디로 가는가",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.37
+          },
+          {
+            "contentId": "culture:385584",
+            "title": "모던시대 선비의 안목이 머문 자리 - 일상과 예술의 균형",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "전남광주통합특별시",
+            "distance": 0.3719
+          },
+          {
+            "contentId": "culture:398537",
+            "title": "GRACE",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3816
+          }
+        ]
+      },
+      {
+        "id": "c16",
+        "query": "이번 달에 볼 만한 연극 공연",
+        "expect": {
+          "contentType": "CULTURAL_EVENT"
+        },
+        "note": "종류 조건",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "culture:392951",
+            "title": "ASAC 연극",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "경기도",
+            "distance": 0.3078
+          },
+          {
+            "contentId": "culture:400463",
+            "title": "연극",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3329
+          },
+          {
+            "contentId": "culture:398573",
+            "title": "연극 식당: 매일이 크리스마스 프리뷰",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3373
+          },
+          {
+            "contentId": "culture:399245",
+            "title": "연극",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3497
+          },
+          {
+            "contentId": "culture:383335",
+            "title": "연극",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3527
+          }
+        ]
+      },
+      {
+        "id": "c17",
+        "query": "피아노 독주회 일정을 알려줘",
+        "expect": {
+          "contentType": "CULTURAL_EVENT"
+        },
+        "note": "종류 조건",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "culture:399181",
+            "title": "염희선 피아노 독주회",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2379
+          },
+          {
+            "contentId": "culture:397812",
+            "title": "한희준 피아노 독주회",
+            "contentType": "CULTURAL_EVENT",
+            "sido": null,
+            "distance": 0.2401
+          },
+          {
+            "contentId": "culture:399102",
+            "title": "정푸름 피아노 독주회",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2407
+          },
+          {
+            "contentId": "culture:397747",
+            "title": "정다슬 피아노 독주회",
+            "contentType": "CULTURAL_EVENT",
+            "sido": null,
+            "distance": 0.2435
+          },
+          {
+            "contentId": "culture:399115",
+            "title": "이진화 피아노 독주회",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2439
+          }
+        ]
+      },
+      {
+        "id": "c18",
+        "query": "뮤지컬 공연 정보",
+        "expect": {
+          "contentType": "CULTURAL_EVENT"
+        },
+        "note": "종류 조건",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "culture:387590",
+            "title": "뮤지컬",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3171
+          },
+          {
+            "contentId": "culture:393489",
+            "title": "[대학로] 뮤지컬 10주년 기념 공연",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3194
+          },
+          {
+            "contentId": "culture:399369",
+            "title": "뮤지컬",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "충청북도",
+            "distance": 0.3205
+          },
+          {
+            "contentId": "culture:396581",
+            "title": "뮤지컬",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3236
+          },
+          {
+            "contentId": "culture:394717",
+            "title": "음악극",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.3273
+          }
+        ]
+      },
+      {
+        "id": "c19",
+        "query": "캠핑하기 좋은 곳 추천해줘",
+        "expect": {
+          "contentType": "TOURIST_SPOT"
+        },
+        "note": "종류 조건",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "2728571",
+            "title": "내소힐링캠프",
+            "contentType": "TOURIST_SPOT",
+            "sido": "전북특별자치도",
+            "distance": 0.2975
+          },
+          {
+            "contentId": "2755550",
+            "title": "서석캠핑장",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.3043
+          },
+          {
+            "contentId": "2907986",
+            "title": "캠핑느루",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.308
+          },
+          {
+            "contentId": "2472542",
+            "title": "캠프통 아일랜드",
+            "contentType": "TOURIST_SPOT",
+            "sido": "경기도",
+            "distance": 0.3119
+          },
+          {
+            "contentId": "2908066",
+            "title": "캠프오슬로",
+            "contentType": "TOURIST_SPOT",
+            "sido": "강원특별자치도",
+            "distance": 0.32
+          }
+        ]
+      },
+      {
+        "id": "c20",
+        "query": "서울에서 열리는 클래식 음악회",
+        "expect": {
+          "sido": "서울특별시",
+          "contentType": "CULTURAL_EVENT"
+        },
+        "note": "지역+종류 복합 조건",
+        "returned": 5,
+        "matched": 5,
+        "observed": [
+          {
+            "contentId": "culture:388203",
+            "title": "[마포문화재단] 제11회 M 클래식 축제",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2808
+          },
+          {
+            "contentId": "culture:401065",
+            "title": "KT와 함께하는 예술의전당 마음을 담은 클래식(11월)",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2831
+          },
+          {
+            "contentId": "culture:388202",
+            "title": "[마포문화재단] 제11회 M 클래식 축제",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2848
+          },
+          {
+            "contentId": "culture:388268",
+            "title": "[마포문화재단] 제11회 M 클래식 축제",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2879
+          },
+          {
+            "contentId": "culture:393157",
+            "title": "KT그룹희망나눔재단과 함께하는 예술의전당 마음을 담은 클래식(10월)",
+            "contentType": "CULTURAL_EVENT",
+            "sido": "서울특별시",
+            "distance": 0.2896
+          }
+        ]
+      }
+    ]
+  },
+  "symmetric": {
+    "same": {
+      "count": 8,
+      "min": 0.0857,
+      "max": 0.2666,
+      "mean": 0.156
+    },
+    "different": {
+      "count": 7,
+      "min": 0.2082,
+      "max": 0.493,
+      "mean": 0.3407
+    },
+    "separated": false,
+    "gap": -0.0584,
+    "rows": [
+      {
+        "id": "s01",
+        "kind": "same",
+        "a": "청주 가볼 만한 곳",
+        "b": "청주 관광지 추천",
+        "note": "표현만 바꿨다",
+        "distance": 0.0996
+      },
+      {
+        "id": "s02",
+        "kind": "same",
+        "a": "아이와 함께 가기 좋은 실내 시설",
+        "b": "어린이랑 갈 만한 실내 장소",
+        "note": "어휘 전체를 바꿨다",
+        "distance": 0.1392
+      },
+      {
+        "id": "s03",
+        "kind": "same",
+        "a": "겨울에 열리는 축제 알려줘",
+        "b": "겨울 축제 뭐가 있어?",
+        "note": "문장 형태를 바꿨다",
+        "distance": 0.0857
+      },
+      {
+        "id": "s04",
+        "kind": "same",
+        "a": "바다가 보이는 해수욕장",
+        "b": "바다 전망이 좋은 해변",
+        "note": "동의어",
+        "distance": 0.2665
+      },
+      {
+        "id": "s05",
+        "kind": "same",
+        "a": "캠핑하기 좋은 곳 추천해줘",
+        "b": "캠핑장 추천 부탁해",
+        "note": "문장 형태를 바꿨다",
+        "distance": 0.1086
+      },
+      {
+        "id": "s06",
+        "kind": "same",
+        "a": "역사 유적을 볼 수 있는 곳",
+        "b": "문화재가 있는 장소",
+        "note": "상위어로 바꿨다",
+        "distance": 0.2666
+      },
+      {
+        "id": "s07",
+        "kind": "same",
+        "a": "온천에서 쉴 수 있는 곳",
+        "b": "온천욕 할 수 있는 데",
+        "note": "구어체",
+        "distance": 0.1631
+      },
+      {
+        "id": "s08",
+        "kind": "same",
+        "a": "제주도 여행지 추천",
+        "b": "제주 가볼 만한 관광지",
+        "note": "지역 표기 축약",
+        "distance": 0.1185
+      },
+      {
+        "id": "s09",
+        "kind": "different",
+        "a": "충북 캠핑장",
+        "b": "강원 캠핑장",
+        "note": "**지역만 다르다.** 가장 위험한 오히트",
+        "distance": 0.2237
+      },
+      {
+        "id": "s10",
+        "kind": "different",
+        "a": "겨울 축제",
+        "b": "여름 축제",
+        "note": "시기만 다르다",
+        "distance": 0.2597
+      },
+      {
+        "id": "s11",
+        "kind": "different",
+        "a": "충북 축제",
+        "b": "충북 박물관",
+        "note": "범주만 다르다",
+        "distance": 0.2082
+      },
+      {
+        "id": "s12",
+        "kind": "different",
+        "a": "아이와 갈 만한 곳",
+        "b": "혼자 조용히 쉴 곳",
+        "note": "의도가 반대다",
+        "distance": 0.4371
+      },
+      {
+        "id": "s13",
+        "kind": "different",
+        "a": "등산하기 좋은 산",
+        "b": "해수욕장 추천",
+        "note": "주제가 다르다",
+        "distance": 0.4563
+      },
+      {
+        "id": "s14",
+        "kind": "different",
+        "a": "대전 관광지",
+        "b": "부산 관광지",
+        "note": "지역만 다르다",
+        "distance": 0.3068
+      },
+      {
+        "id": "s15",
+        "kind": "different",
+        "a": "전시회 일정",
+        "b": "캠핑장 예약",
+        "note": "주제가 다르다",
+        "distance": 0.493
+      }
+    ]
+  }
+}

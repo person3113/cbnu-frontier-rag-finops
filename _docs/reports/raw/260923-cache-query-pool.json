@@ -1,0 +1,129 @@
+{
+  "generatedBy": "scripts/measure/cache_query_pool.py",
+  "model": {
+    "name": "dragonkue/multilingual-e5-small-ko-v2",
+    "revision": "fcfc26bf355882620c48df58be112275bd756f50",
+    "queryNormalizerVersion": "v1"
+  },
+  "threshold": 0.15,
+  "minDistance": 0.2,
+  "similar": {
+    "file": "cache-similar.tsv",
+    "sha256": "cb4673c451dc2231d17882cfd459b10717f09ba24ec382c6fdcc8bf73c6c2f7d",
+    "l0": 24,
+    "l1": 15,
+    "dropped": [
+      {
+        "intent": "i09",
+        "query": "애들 데리고 갈 실내 관광지",
+        "reason": "거리 0.2722 > T"
+      },
+      {
+        "intent": "i10",
+        "query": "혼자 여행하기 좋은 장소",
+        "reason": "거리 0.2425 > T"
+      },
+      {
+        "intent": "i11",
+        "query": "바다 전망이 좋은 해변",
+        "reason": "거리 0.2665 > T"
+      },
+      {
+        "intent": "i11",
+        "query": "해수욕장 추천해줘",
+        "reason": "거리 0.2124 > T"
+      },
+      {
+        "intent": "i12",
+        "query": "문화재가 있는 장소",
+        "reason": "거리 0.2666 > T"
+      },
+      {
+        "intent": "i12",
+        "query": "유적지 관광 추천",
+        "reason": "top-1이 i14"
+      },
+      {
+        "intent": "i13",
+        "query": "온천욕 할 수 있는 데",
+        "reason": "거리 0.1631 > T"
+      },
+      {
+        "intent": "i13",
+        "query": "온천 여행지 추천",
+        "reason": "거리 0.2189 > T"
+      },
+      {
+        "intent": "i15",
+        "query": "산 오르기 좋은 곳 추천",
+        "reason": "거리 0.1951 > T"
+      },
+      {
+        "intent": "i15",
+        "query": "등산 코스 알려줘",
+        "reason": "거리 0.2111 > T"
+      },
+      {
+        "intent": "i16",
+        "query": "산책하기 좋은 둘레길 추천",
+        "reason": "거리 0.2027 > T"
+      },
+      {
+        "intent": "i17",
+        "query": "가을 단풍 명소 추천",
+        "reason": "거리 0.1608 > T"
+      },
+      {
+        "intent": "i18",
+        "query": "봄 벚꽃 명소 추천",
+        "reason": "거리 0.1829 > T"
+      },
+      {
+        "intent": "i19",
+        "query": "밤에 가기 좋은 야경 명소",
+        "reason": "거리 0.1643 > T"
+      },
+      {
+        "intent": "i20",
+        "query": "우천 시 실내 관광지 추천",
+        "reason": "top-1이 i08"
+      },
+      {
+        "intent": "i22",
+        "query": "부산에서 가볼 만한 곳",
+        "reason": "거리 0.1821 > T"
+      },
+      {
+        "intent": "i23",
+        "query": "강아지 데리고 갈 만한 여행지",
+        "reason": "거리 0.2872 > T"
+      },
+      {
+        "intent": "i24",
+        "query": "공짜로 볼 수 있는 곳",
+        "reason": "top-1이 i12"
+      },
+      {
+        "intent": "i24",
+        "query": "무료 관람 가능한 곳",
+        "reason": "거리 0.1835 > T"
+      }
+    ]
+  },
+  "pool": {
+    "file": "cache-unique-pool.txt",
+    "sha256": "af160378395d2a3f5538369f3557c1dfebb24fab6dd4534d70030e0c0740160e",
+    "candidates": 16351,
+    "kept": 11812,
+    "nearestWithinPool": {
+      "count": 11812,
+      "min": 0.2,
+      "mean": 0.2486
+    },
+    "nearestToSimilar": {
+      "count": 11812,
+      "min": 0.2047,
+      "mean": 0.4423
+    }
+  }
+}

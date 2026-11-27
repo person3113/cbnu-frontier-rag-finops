@@ -1,0 +1,54 @@
+﻿create -> 200 {
+  "id" : 2,
+  "createdAt" : 1793533704261,
+  "createdBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    "email" : "ngrinder-admin@naver.com"
+  },
+  "lastModifiedAt" : 1793533704261,
+  "lastModifiedBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    
+test id=2
+[   22s] status=TESTING
+[   46s] status=TESTING
+[   71s] status=TESTING
+[   96s] status=TESTING
+[  120s] status=TESTING
+[  145s] status=TESTING
+[  170s] status=TESTING
+[  195s] status=TESTING
+[  219s] status=TESTING
+[  244s] status=TESTING
+[  269s] status=TESTING
+[  294s] status=TESTING
+[  318s] status=TESTING
+[  343s] status=TESTING
+[  368s] status=TESTING
+[  393s] status=TESTING
+[  418s] status=TESTING
+[  443s] status=TESTING
+[  468s] status=TESTING
+[  494s] status=TESTING
+[  519s] status=TESTING
+[  544s] status=TESTING
+[  568s] status=TESTING
+[  594s] status=TESTING
+[  619s] status=TESTING
+[  644s] status=TESTING
+[  670s] status=TESTING
+[  695s] status=TESTING
+[  720s] status=TESTING
+[  745s] status=TESTING
+[  772s] status=TESTING
+[  797s] status=TESTING
+[  821s] status=TESTING
+[  847s] status=TESTING
+[  872s] status=TESTING
+[  897s] status=FINISHED
+요약 -> C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261101-ngrinder-dx-kafka-t200-p12-vu1000-obs1-imp0-r1.json
+최종 status=FINISHED · The test is successfully finished.

@@ -1,0 +1,5 @@
+RUN_PARAM 줄 없음 — 워커 로그 회전으로 앞부분이 잘렸다
+scriptName=recommendation-load.groovy scriptRevision=3
+param=targetUrl=http://15.165.33.161/api/v1/recommendations,thinkTimeMs=3000,runKey=inmemory-c-vu1000-p6,parallelism=6
+local_sha256 load-queries.txt=8c3361ae1134a34d0fbb4048a352804878684c2c522c47495f01eb0c3563a6a1
+local_sha256 recommendation-load.groovy=a4d8f86f443ae0a767a9ec3c0f06d1a67cf23b9601fb075278ad8942ac73a5e9

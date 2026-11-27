@@ -1,0 +1,87 @@
+[project]
+name = "frontier-ai"
+version = "0.1.0"
+description = "FastAPI AI 서버 — 캐시 조회 · RAG · LLM 프로바이더 · 임베딩"
+# NOTE: 3.13이 아니라 3.12에 고정한다. 이 서버는 결국 torch/onnxruntime 위에서
+#       로컬 임베딩 모델을 상주시키는데(ADR-013), 그 계열 wheel이 3.12에서 가장 넓게
+#       제공된다. 소스 빌드로 떨어지면 슬림 이미지에서 빌드 툴체인까지 끌고 와야 하고
+#       그건 7절의 메모리·기동시간 산정을 흔든다.
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    "fastapi>=0.115,<0.116",
+    "uvicorn[standard]>=0.34,<0.35",
+    "pydantic-settings>=2.7,<3",
+    # 메트릭 노출 경로. Spring은 Actuator로 Prometheus 형식을 내므로,
+    # 같은 형식으로 맞춰야 ARCHITECTURE.md 8절의 지표가 한 표에 들어간다.
+    "prometheus-client>=0.21,<0.22",
+    # LLM 프로바이더 SDK (#86 · ADR-004). 두 개인 이유는 무료 기본 1 + 크레딧 폴백 1이고,
+    # import는 app/llm/ 안에만 있다 — 그 경계를 tests/test_llm_boundary.py가 고정한다.
+    "google-genai>=2.22,<3",
+    "openai>=3.8,<4",
+    # 추천 체인의 프롬프트 템플릿과 LCEL 조립만 쓴다 (#88). `langchain` 메타패키지와
+    # 프로바이더 통합(`langchain-google-genai` 등)은 **의도적으로 넣지 않는다** —
+    # 그걸 쓰는 순간 호출 상한 · 서킷 · 폴백이 app/llm/ 밖으로 새고 ADR-004가 깨진다.
+    "langchain-core>=1.6,<2",
+    # 공공데이터 수집 배치(batch/)의 HTTP 클라이언트 (#53). 테스트가 `MockTransport`로
+    # 실제 호출 없이 재시도·한도 경로를 돌리므로 개발 의존성이 아니라 런타임 의존성이다.
+    "httpx>=0.28,<0.29",
+    # 로컬 임베딩 모델의 로드·추론 (#134 · ADR-013). torch를 딸려 오는 가장 무거운 의존성이고,
+    # 그 대가로 큐 앞 경로에서 외부 API 한도(100 RPM · 1K RPD)가 사라진다.
+    # import는 app/embedding/local.py 안에만 있다 — 그 경계를 tests/test_embedding_boundary.py가
+    # 고정한다. **양자화(ONNX int8)는 #70 실측이 산정치를 벗어났을 때만** 온다.
+    "sentence-transformers>=5.7,<6",
+    # 벡터 저장소 클라이언트 (#133 · ADR-012). **서버 이미지 태그와 같은 버전으로 고정한다** —
+    # `infra/compose/docker-compose.yml`의 `chromadb/chroma:1.5.9`가 짝이고, 갈리면 컬렉션
+    # 설정(`hnsw:space`)의 해석이 달라진다. 풀 패키지(`chromadb`)가 아니라 얇은 HTTP 클라이언트를
+    # 쓰는 이유는 서버 모드이기 때문이고(ARCHITECTURE.md 1절), 풀 패키지는 쓰지도 않을 임베딩
+    # 런타임(onnxruntime)을 딸려 온다. import는 app/store/ 안에만 있다 —
+    # 그 경계를 tests/test_store_boundary.py가 고정한다.
+    "chromadb-client==1.5.9",
+    # L0 정확 일치 캐시 조회 (#71 · ADR-012 · contracts/embedding.md 5절). 얇은 클라이언트이고
+    # 비동기 경로(`redis.asyncio`)만 쓴다 — 큐 앞은 요청 100%가 지나는 자리라 이벤트 루프를
+    # 막는 동기 호출을 둘 수 없다. import는 app/cache/redis_store.py 안에만 있다 —
+    # 그 경계를 tests/test_cache_boundary.py가 고정한다.
+    "redis>=6.4,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.9,<0.10",
+    "pytest>=8.3,<9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+# batch는 FastAPI 프로세스 밖에서 `python -m batch.collect_tour`로 도는 오프라인 적재
+# 진입점이다(ARCHITECTURE.md 2절). app의 형제라 별도로 적어 줘야 설치에 들어간다.
+include = ["app*", "batch*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# live: 실제 프로바이더를 호출하는 테스트. 기본 실행에서는 건너뛴다 —
+#       `ruff check . && pytest`(CONVENTIONS.md 6절)가 무료 티어 한도를 갉아먹으면 안 된다.
+markers = [
+    "live: 실제 LLM 프로바이더를 호출한다 (RUN_LIVE_LLM=1 일 때만)",
+    # 모델 파일 약 470 MB를 내려받고 상주시킨다. 매 PR 검증에 넣으면 네트워크가 없는
+    # 환경에서 `pytest`가 통째로 실패하고, CI(#34) 실행 시간도 같이 문다.
+    "model: 실제 임베딩 모델을 로드한다 (RUN_LOCAL_EMBEDDING=1 일 때만)",
+    # 컬렉션 설정을 되읽는 단언은 실제 서버가 있어야 성립한다. 매 PR 검증이 Docker를
+    # 요구하면 컨테이너 없는 환경에서 `pytest`가 통째로 실패한다.
+    "chroma: 실제 Chroma 서버에 붙는다 (RUN_CHROMA=1 일 때만)",
+]
+# NOTE: FastAPI 0.115가 요청 본문 모델의 필드를 `Annotated[타입, FieldInfo]`로 다시 감싸는데,
+#       pydantic 2.13이 그 위치의 별칭을 "효과 없음"으로 경고한다. **별칭은 정상 동작한다** —
+#       camelCase 입출력은 tests/test_recommend_api.py가 JSON 키로 확인한다. 검증 출력이
+#       이 경고로 덮이면 진짜 경고를 놓치므로 이 한 종류만 좁게 끈다.
+filterwarnings = ["ignore::pydantic.warnings.UnsupportedFieldAttributeWarning"]

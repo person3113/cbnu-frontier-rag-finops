@@ -1,0 +1,2 @@
+key,stamp,impl,threads,sourceValid,replayedRecords,actualRate,maxScheduleLagMs,sequenceComplete,completed,answeredPerSec,completedPerSec,windowMeanMs,answeredMeanMs,windowP95Ms,answeredP95Ms,windowAnsweredRate,windowSeconds,apiCpuMeanPct,apiHeapMaxMiB,apiContainerMaxMiB,aiContainerMaxMiB,tomcatCurrentMax
+dx-blocking-t100-rps300-obs1-imp0-r1,261113,blocking,100,True,261000,300.0,14.566382,True,261000,90.35625,300.0,3406.545460196944,11306.671200319754,11378.847017,11432.513313,0.3011875,480.0,,,455.1,127.6,

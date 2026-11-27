@@ -1,0 +1,65 @@
+{
+  "issue": 367,
+  "command": "live",
+  "generatedAt": "2026-09-25T23:06:07+09:00",
+  "collection": "rag_documents",
+  "count": 21454,
+  "hnswStored": {
+    "space": "cosine",
+    "ef_construction": 100,
+    "ef_search": 100,
+    "max_neighbors": 16,
+    "resize_factor": 1.2,
+    "sync_threshold": 1000
+  },
+  "nearestDistancePercentiles": {
+    "p50": 0.2703,
+    "p90": 0.3326,
+    "p99": 0.3735,
+    "p99.9": 0.4123
+  },
+  "checked": 21454,
+  "missing": 4,
+  "notTop1": 4,
+  "unreachable": 4,
+  "unreachableIds": [
+    {
+      "id": "126425#1",
+      "nearestDistance": 0.4251
+    },
+    {
+      "id": "2519127#0",
+      "nearestDistance": 0.3129
+    },
+    {
+      "id": "2519149#0",
+      "nearestDistance": 0.4211
+    },
+    {
+      "id": "2740087#0",
+      "nearestDistance": 0.3525
+    }
+  ],
+  "missingDeep": [
+    {
+      "id": "126425#1",
+      "storedByGet": true,
+      "deepQuery": null
+    },
+    {
+      "id": "2519127#0",
+      "storedByGet": true,
+      "deepQuery": null
+    },
+    {
+      "id": "2519149#0",
+      "storedByGet": true,
+      "deepQuery": null
+    },
+    {
+      "id": "2740087#0",
+      "storedByGet": true,
+      "deepQuery": null
+    }
+  ]
+}

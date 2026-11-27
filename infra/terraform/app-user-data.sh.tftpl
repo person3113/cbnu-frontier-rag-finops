@@ -1,0 +1,516 @@
+#!/bin/bash
+#
+# 앱 인스턴스 부팅 스크립트(#150). app.tf가 templatefile()로 읽어 user_data에 넣는다.
+#
+# 상위(호출자): infra/terraform/app.tf (aws_instance.app)
+# 하위(협력 모듈): AL2023의 AWS CLI v2 · 인스턴스 프로파일, ssm.tf(설정·비밀값), ecr.tf(이미지),
+#                  S3 `deploy/`로 실려 오는 저장소 파일 — compose 두 개(#186),
+#                  spot-interruption-watch.sh(#151 · #230), round-snapshot-agent.sh(#210),
+#                  AI 인스턴스(ai.tf — Spring이 부르는 FastAPI · 벡터 복원은 그쪽 부팅, #341)
+# 워크플로우 단계: Spot 기동 -> [상태 복원 · 회수 감시 기동 · 컨테이너 배포] -> 부팅 기록을 S3에 남김 -> 앞단이 프록시(#187)
+#
+# **배포가 부팅 경로에 있는 이유는 부를 방법이 없어서다**(#186). 이 인스턴스에는 SSH가 없고
+# SSM 셸(#165)은 부팅이 끝난 뒤에야 열리므로, "나중에 사람이 배포를 호출한다"로 두면 부팅
+# 직후에 호출할 수단이 없다. 셸은 뜬 뒤에 들여다보는 통로이지 배포 통로가 아니다.
+# 이미지를 갱신하는 방법도 같은 이유로 **인스턴스 재생성**이다 — SSM 파라미터의 태그를 바꾸고
+# `terraform apply`를 돌린다. 온디맨드 성격(ADR-003)과 같은 결이다.
+#
+# **이 인스턴스는 회수되면 재부팅이 아니라 재생성된다**(ADR-014). 그래서 복원이 예외 경로가
+# 아니라 정상 부팅 경로에 있다. 기동 스크립트가 나중에 따로 부르는 구조로 두면, 사람이
+# 부르는 것을 잊는 그날 10일치 수집이 없는 상태로 뜬다.
+#
+# 결과를 왜 S3로 돌려주나: 이 인스턴스는 Public IP도 SSH도 없고, SSM 셸(#165)은 **부팅이
+# 끝나고 에이전트가 등록된 뒤에야** 열린다 — 부팅이 중간에 죽으면 그 셸도 안 열린다. 에이전트
+# IAM 정책에 ec2:GetConsoleOutput이 없어 콘솔 출력도 못 읽는다. 그래서 부팅이 어떻게 끝났는지
+# 밖에서 볼 통로가 하나 필요하다.
+#
+# 처음엔 egress-probe(#18)처럼 **자기 자신에 태그를 다는** 방식으로 만들었다가 두 번 깨졌다.
+#   ① `ec2:CreateTags`는 EC2 공개 API라 앞단 NAT을 타는데, 앞단은 자기 user-data에서
+#      `dnf install`을 도는 중이라 그 경로가 아직 없다. 복원은 5초에 끝났는데 태그는
+#      7분이 지나도 안 붙었다.
+#   ② **`terraform apply`가 인스턴스 밖에서 붙인 태그를 되돌린다.** Terraform이 이 인스턴스의
+#      태그 집합을 관리하므로, 스택이 떠 있는 상태에서 apply를 다시 돌리면 부팅 기록이 지워진다.
+# S3는 둘 다 피해 간다 — Gateway 엔드포인트라 앞단을 안 거치고(network.tf), 객체는
+# Terraform의 관리 대상이 아니다.
+#
+# NOTE: `set -e`를 쓰지 않는다. 복원이 실패해도 마지막 기록까지는 가야 밖에서 "왜 실패했는지"를
+#       볼 수 있다. 중간에 죽으면 기록이 아예 안 남아 원인이 사라진다.
+set -uxo pipefail
+
+STATE_DIR="${state_dir}"
+BUCKET="${state_bucket}"
+REGION="${region}"
+
+# ---- 배포 단계가 쓰는 값 ----
+#
+# NOTE: **전부 여기서 초기화한다.** 이 스크립트는 `set -u`로 돌기 때문에, 배포가 중간에
+#       실패해 뒤 단계를 건너뛰면 마지막 부팅 기록이 **없는 변수를 읽고 죽는다** — 그러면
+#       실패한 이유를 밖에서 볼 통로가 사라진다. 기본값이 곧 "거기까지 못 갔다"는 기록이다.
+APP_DIR=/opt/app
+COMPOSE_DIR="$APP_DIR/compose"
+ENV_FILE="$APP_DIR/.env"
+SSM_PATH="${ssm_path}"
+ECR_API_URL="${ecr_api_url}"
+ECR_AI_URL="${ecr_ai_url}"
+
+# BUSINESS: **AL2023에는 Compose 플러그인이 없다.** `dnf install -y docker`는 되지만
+#           `docker compose`는 별도 설치라 GitHub 릴리스에서 받는다(앞단 NAT을 탄다).
+#           버전을 고정하는 이유는 측정 회차 간 동일성이다 — 최신을 받아 오게 두면 회차마다
+#           다른 compose가 같은 파일을 해석한다(CONVENTIONS.md 6절).
+COMPOSE_VERSION=5.5.1
+
+# 프로젝트 이름을 디렉터리에 기대지 않고 명시한다. 볼륨 이름(`compose_postgres-data`)이 여기서
+# 나오고, 로컬과 같은 이름이라 scripts/ops/의 기본값도 그대로 맞는다.
+COMPOSE_PROJECT=compose
+
+DEPLOY_STATUS="not-started"
+DEPLOY_SECONDS=0
+IMAGE_TAG="unknown"
+SECRETS_UNSET=""
+HEALTH_STATUS="0/0"
+HEALTH_WAITED=0
+
+# 배포 안쪽 구간별 소요. #188이 "재기동 몇 초"를 한 덩어리가 아니라 구간으로 나눠 적기
+# 위해 넣었다 — `deploySeconds` 하나만으로는 다음 회차에 무엇을 줄여야 하는지 안 나온다.
+#
+# BUSINESS: **`PULL_RX_BYTES`가 이미지 레이어의 경로를 판정하는 값이다.** 앞단 인스턴스의
+#           CloudWatch `NetworkOut`과 대조해서, 이 인스턴스가 받은 양이 앞단을 지나갔는지를
+#           본다. 앞단이 못 본 양은 S3 Gateway 엔드포인트로 들어온 것이다(network.tf).
+#           앞단 NIC를 탄다면 재기동 시간이 `t4g.small` 사양에 묶이고, 그건 7절의
+#           "상태는 인스턴스 수명 밖에 둔다"가 전제한 구조와 다르다.
+DOCKER_SECONDS=0
+PULL_SECONDS=0
+PULL_RX_BYTES=0
+UP_SECONDS=0
+
+TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+IID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-id)
+
+# BUSINESS: **이 회차가 Spot이었는지 온디맨드였는지를 기록에 남긴다**(#307). `K-6`의 절감률
+#           89.0%는 Spot 할인이 한 축이라(ADR-003), 온디맨드로 띄운 회차의 지출을 Spot 회차와
+#           같은 표에 놓으면 안 된다. 용량 부족으로 `-OnDemand`를 쓴 회차가 실제로 있었고
+#           (#276), 그때는 사람이 리포트에 손으로 적어야 했다.
+#
+# `use_spot` 변수를 실어 나르지 않고 IMDS에서 읽는 이유는, 그 변수는 **무엇을 요청했는지**이고
+# 여기 필요한 것은 **무엇으로 떴는지**여서다. 값은 `spot` 또는 `on-demand`다.
+LIFECYCLE=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-life-cycle)
+LIFECYCLE=$${LIFECYCLE:-unknown}
+
+STARTED=$(date +%s)
+mkdir -p "$STATE_DIR"
+
+# ---- 수집 원본·정제본 ----
+#
+# S3 Gateway 엔드포인트로 나간다(network.tf). 앞단 t4g.small의 NIC를 거치지 않으므로
+# 수백 MB를 받아도 재기동 시간이 앞단 사양에 묶이지 않는다.
+#
+# `--delete`를 붙이지 않는다. 로컬이 빈 상태로 한 번 잘못 돌면 버킷의 10일치가 같이
+# 지워진다 — scripts/ops/snapshot-state.ps1과 같은 규약이다.
+
+RESTORE_STATUS="ok"
+
+for PAIR in "tourapi:tour" "culture:culture"; do
+  KEY=$(echo "$PAIR" | cut -d: -f1)
+  DEST=$(echo "$PAIR" | cut -d: -f2)
+  if ! aws s3 sync "s3://$BUCKET/source/$KEY/" "$STATE_DIR/raw/$DEST" \
+    --region "$REGION" --only-show-errors; then
+    RESTORE_STATUS="failed-$KEY"
+  fi
+done
+
+FILES=$(find "$STATE_DIR/raw" -type f 2>/dev/null | wc -l)
+BYTES=$(du -sb "$STATE_DIR/raw" 2>/dev/null | cut -f1)
+ELAPSED=$(( $(date +%s) - STARTED ))
+
+# ---- Spot 회수 감시 (#151) ----
+#
+# 감시 루프는 인스턴스 안에 있다. 밖(EventBridge·Lambda)에 두면 AWS 리소스가 늘고, 통지 후
+# 2분 안에 해야 할 일이 "내 디스크를 올리고 죽기"라 경로도 길어진다.
+#
+# NOTE: 원본은 저장소의 scripts/ops/spot-interruption-watch.sh 하나다. compose 파일과 같은 S3
+#       경로로 받는다(#230) — 여기에 heredoc으로 다시 적으면 저장소 쪽과 조용히 어긋난다.
+#       base64 탑재를 걷어낸 이유는 user_data 16 KB 상한이다(app.tf).
+#
+# **NAT 대기 앞에 그대로 둔다** — S3는 Gateway 엔드포인트라 앞단을 안 거친다(network.tf).
+# 뒤로 미루면 감시 공백이 NAT 대기(최대 10분)만큼 생기는데, 회수는 그 구간에도 온다.
+# 리비전: ${watch_script_revision}
+WATCH_SCRIPT=/usr/local/bin/spot-interruption-watch.sh
+WATCH_STATUS="fetch-failed"
+DRILL_STATUS="not-started"
+DRILL_SECONDS=0
+
+if aws s3 cp "s3://$BUCKET/${deploy_prefix}/spot-interruption-watch.sh" "$WATCH_SCRIPT" \
+  --region "$REGION" --only-show-errors; then
+  chmod 0755 "$WATCH_SCRIPT"
+
+  cat >/etc/default/spot-interruption-watch <<ENVFILE
+STATE_BUCKET=$BUCKET
+AWS_REGION=$REGION
+STATE_DIR=$STATE_DIR
+ENVFILE
+
+  # **부팅마다 드릴을 한 번 돌린다.** 이 인스턴스는 SSH도 SSM도 없어 나중에 손으로 확인할
+  # 방법이 없고, 실제 회수를 기다려서 검증할 수도 없다. 드릴이 통지를 흉내 내 스냅샷·기록까지
+  # 돌려 보고 전원만 안 내린다 — 실제 회수 때 처음 도는 코드가 남지 않게 하는 것이 목적이다.
+  DRILL_OUT=$(STATE_BUCKET="$BUCKET" AWS_REGION="$REGION" STATE_DIR="$STATE_DIR" \
+    "$WATCH_SCRIPT" --drill 2>&1)
+  DRILL_RC=$?
+  DRILL_SECONDS=$(echo "$DRILL_OUT" | sed -n 's/.*drill-elapsed=\([0-9]*\).*/\1/p' | tail -1)
+  DRILL_STATUS=$(echo "$DRILL_OUT" | sed -n 's/.*drill-status=\([a-z-]*\).*/\1/p' | tail -1)
+  if [ "$DRILL_RC" -ne 0 ]; then
+    DRILL_STATUS="drill-exit-$DRILL_RC"
+  fi
+  DRILL_SECONDS=$${DRILL_SECONDS:-0}
+  DRILL_STATUS=$${DRILL_STATUS:-unknown}
+
+  cat >/etc/systemd/system/spot-interruption-watch.service <<UNIT
+[Unit]
+Description=Spot interruption watcher (#151)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/default/spot-interruption-watch
+ExecStart=$WATCH_SCRIPT
+# 루프가 죽으면 감시가 없는 채로 떠 있게 된다. 그건 통지를 놓치는 것과 같다.
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+  systemctl daemon-reload
+  systemctl enable --now spot-interruption-watch.service
+  WATCH_STATUS=$(systemctl is-active spot-interruption-watch.service)
+fi
+
+# ---- 아웃바운드가 열릴 때까지 ----
+#
+# 위의 복원과 달리 S3 밖으로 나가는 것들(10월의 dnf · docker pull · LLM 프로바이더)은
+# 전부 앞단 NAT을 타야 한다. 앞단이 준비되기 전에 시작하면 조용히 실패하므로, 여기서
+# 한 번 기다리고 **얼마나 기다렸는지를 기록에 남긴다.** 이 값이 재기동 시간의 일부다.
+NAT_WAITED=0
+until curl -s -o /dev/null --max-time 5 https://checkip.amazonaws.com; do
+  if [ "$NAT_WAITED" -ge 600 ]; then
+    break
+  fi
+  sleep 10
+  NAT_WAITED=$((NAT_WAITED + 10))
+done
+
+# ---- 컨테이너 배포 (#186) ----
+#
+# 순서가 중요하다. Docker 설치(dnf) · Compose 플러그인(GitHub) · SSM 조회 · ECR 로그인 ·
+# 이미지 pull이 **전부 앞단 NAT을 타므로** 위의 NAT 대기 뒤에 있어야 한다. 앞에 두면
+# 조용히 실패하고, 그 실패는 "컨테이너가 안 떴다"로만 보인다.
+#
+# NOTE: 단계마다 DEPLOY_STATUS에 실패 지점을 남기고 즉시 반환한다. `set -e`를 쓰지 않는
+#       이유(마지막 기록까지는 가야 원인을 본다)를 그대로 유지하면서, **어느 단계에서
+#       멈췄는지**를 부팅 기록에 남기기 위한 구조다 — 부팅이 죽으면 SSM 셸(#165)도 안 열려서
+#       기록이 유일한 관측 경로가 된다.
+# 벡터 복원은 AI 인스턴스 몫이다(#341). 부팅 기록의 `vectors`는 그쪽 기록에 있다.
+
+# 전달 경로가 S3인 이유: 저장소가 인스턴스에 없고, user-data에 파일을 실으면
+# **16 KB 상한을 넘는다**(app.tf의 base64gzip 주석 참고 — 감시 스크립트 하나만으로 넘었다).
+# 객체는 app.tf가 저장소 파일에서 그대로 올리므로 두 벌이 되지 않고, S3 Gateway
+# 엔드포인트라 이 다운로드만은 앞단을 거치지 않는다(network.tf).
+fetch_compose_files() {
+  install -d -m 0755 "$COMPOSE_DIR" || return 1
+
+  for NAME in docker-compose.yml docker-compose.app.yml; do
+    if ! aws s3 cp "s3://$BUCKET/${deploy_prefix}/$NAME" "$COMPOSE_DIR/$NAME" \
+      --region "$REGION" --only-show-errors; then
+      return 1
+    fi
+  done
+}
+
+install_docker() {
+  dnf install -y docker || return 1
+  systemctl enable --now docker || return 1
+
+  # 데몬이 소켓을 받기까지 한두 초가 걸린다. 바로 `docker pull`을 때리면
+  # "Cannot connect to the Docker daemon"으로 떨어지는데, 원인은 설치 실패가 아니다.
+  WAITED=0
+  until docker info >/dev/null 2>&1; do
+    if [ "$WAITED" -ge 60 ]; then
+      return 1
+    fi
+    sleep 3
+    WAITED=$((WAITED + 3))
+  done
+}
+
+install_compose_plugin() {
+  install -d -m 0755 /usr/local/lib/docker/cli-plugins || return 1
+  curl -fsSL --retry 3 --max-time 180 \
+    "https://github.com/docker/compose/releases/download/v$COMPOSE_VERSION/docker-compose-linux-x86_64" \
+    -o /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  chmod 0755 /usr/local/lib/docker/cli-plugins/docker-compose || return 1
+  docker compose version || return 1
+}
+
+# ---- SSM -> 인스턴스 위 `.env` ----
+#
+# BUSINESS: **파라미터 이름의 마지막 마디가 환경변수 이름이다**(ssm.tf). 그래서 매핑 표 없이
+#           `이름=값` 줄로 그대로 옮겨 적으면 `.env`가 된다. 표를 두면 한쪽만 바뀌어도
+#           조용히 빈 값이 주입된다.
+#
+# NOTE: 이 함수 안에서만 `set +x`다. 스크립트 전체가 `set -x`로 돌기 때문에, 감싸지 않으면
+#       비밀번호와 JWT 서명 키가 /var/log/cloud-init-output.log에 평문으로 찍힌다.
+write_env_file() {
+  set +x
+
+  install -d -m 0700 "$APP_DIR" || { set -x; return 1; }
+  : >"$ENV_FILE" || { set -x; return 1; }
+  chmod 0600 "$ENV_FILE" || { set -x; return 1; }
+
+  if ! aws ssm get-parameters-by-path --path "$SSM_PATH" --recursive --with-decryption \
+    --region "$REGION" --query 'Parameters[].[Name,Value]' --output text >/tmp/ssm-params.tsv; then
+    rm -f /tmp/ssm-params.tsv
+    set -x
+    return 1
+  fi
+
+  while IFS=$'\t' read -r NAME VALUE; do
+    [ -n "$NAME" ] || continue
+    KEY="$${NAME##*/}"
+    # 사람이 값을 아직 안 넣은 파라미터다(ssm.tf의 placeholder). 빈 값으로 조용히 뜨는
+    # 것보다 **어느 비밀값이 비었는지가 부팅 기록에 남는 쪽**이 낫다.
+    if [ "$VALUE" = "${unset_placeholder}" ]; then
+      SECRETS_UNSET="$SECRETS_UNSET $KEY"
+    fi
+    printf '%s=%s\n' "$KEY" "$VALUE" >>"$ENV_FILE"
+  done </tmp/ssm-params.tsv
+  rm -f /tmp/ssm-params.tsv
+
+  SECRETS_UNSET="$${SECRETS_UNSET# }"
+  IMAGE_TAG=$(sed -n 's/^IMAGE_TAG=//p' "$ENV_FILE" | tail -1)
+  IMAGE_TAG="$${IMAGE_TAG:-latest}"
+
+  # 레지스트리 URL은 SSM이 아니라 Terraform이 넘겨준다 — 계정 ID가 들어 있어 저장소나
+  # 부팅 기록에 남기지 않는다(outputs.tf). compose가 참조하는 이름은 API_IMAGE · AI_IMAGE다.
+  API_IMAGE="$ECR_API_URL:$IMAGE_TAG"
+  AI_IMAGE="$ECR_AI_URL:$IMAGE_TAG"
+  printf 'API_IMAGE=%s\nAI_IMAGE=%s\n' "$API_IMAGE" "$AI_IMAGE" >>"$ENV_FILE"
+
+  # Spring이 부를 AI 인스턴스의 고정 사설 IP다(#341). docker-compose.app.yml의
+  # `RECOMMENDATION_AI_BASE_URL`이 이 값을 읽는다. 주소가 상수라 AI 인스턴스를 기다리지 않는다.
+  printf 'AI_HOST=%s\n' "${ai_host}" >>"$ENV_FILE"
+
+  set -x
+}
+# ---- Chroma 벡터 인덱스 ----
+#
+# **이 인스턴스에서 하지 않는다**(#341). Chroma가 AI 인스턴스로 옮겨 가면서 복원도 그쪽 부팅
+# (ai-user-data.sh.tftpl)으로 갔다. 버전 가드 규칙은 그대로다.
+
+# ---- 헬스체크가 전부 healthy가 되는지 ----
+#
+# 컨테이너가 "떴다"와 "받을 준비가 됐다"는 다르다. JVM 기동에 start_period 40초가 걸리므로
+# (docker-compose.yml) `up -d` 직후의 상태는 아직 starting이다. **몇 개가 healthy인지를
+# 기록에 남기는 것이 이 인스턴스에서 가능한 유일한 확인 방법이다.**
+count_healthy() {
+  local cid state
+
+  HEALTHY=0
+  TOTAL=0
+  for cid in $($COMPOSE ps --quiet); do
+    TOTAL=$((TOTAL + 1))
+    state=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$cid")
+    if [ "$state" = "healthy" ]; then
+      HEALTHY=$((HEALTHY + 1))
+    fi
+  done
+}
+
+# eth0이 지금까지 받은 누적 바이트. 이름을 고정하지 않는 이유는 ENA 드라이버가 붙인
+# 인터페이스 이름이 커널 버전에 따라 `eth0`이 아닐 수 있어서다. 루프백만 뺀 합이면
+# 이 인스턴스에는 NIC가 하나라 결과가 같다.
+rx_bytes_now() {
+  local total=0 f
+  for f in /sys/class/net/*/statistics/rx_bytes; do
+    case "$f" in */lo/*) continue ;; esac
+    total=$((total + $(cat "$f" 2>/dev/null || echo 0)))
+  done
+  echo "$total"
+}
+
+deploy_stack() {
+  local step_started rx_before
+
+  step_started=$(date +%s)
+  install_docker || { DEPLOY_STATUS="failed-docker-install"; return 1; }
+  install_compose_plugin || { DEPLOY_STATUS="failed-compose-plugin"; return 1; }
+  DOCKER_SECONDS=$(( $(date +%s) - step_started ))
+
+  fetch_compose_files || { DEPLOY_STATUS="failed-compose-files"; return 1; }
+  write_env_file || { DEPLOY_STATUS="failed-ssm-env"; return 1; }
+
+  # 여기부터 compose 호출이 같은 인자를 쓴다. 파일 두 개를 항상 함께 주는 것이 배치의
+  # 전제다 — app.yml 단독으로는 서비스 정의가 없다(infra/compose/docker-compose.app.yml).
+  COMPOSE="docker compose --env-file $ENV_FILE --project-name $COMPOSE_PROJECT"
+  COMPOSE="$COMPOSE -f $COMPOSE_DIR/docker-compose.yml -f $COMPOSE_DIR/docker-compose.app.yml"
+
+  aws ecr get-login-password --region "$REGION" |
+    docker login --username AWS --password-stdin "$${ECR_API_URL%%/*}" ||
+    { DEPLOY_STATUS="failed-ecr-login"; return 1; }
+
+  # 실측 수신량 987 MiB다(#188. 디스크에 풀리면 약 2.8 GB지만 회선으로 오는 양은 이쪽이다).
+  # **ECR 레이어는 S3 Gateway로 들어오고 앞단 NIC를 지나지 않는다** — Private 라우팅 테이블의
+  # S3 prefix list 경로가 `0.0.0.0/0`보다 먼저 잡힌다(network.tf). 반면 chroma·postgres·redis는
+  # 공개 레지스트리에서 오므로 **앞단 NAT을 탄다**(약 358 MiB). 그 몫이 커지면 앞단이 병목이다.
+  step_started=$(date +%s)
+  rx_before=$(rx_bytes_now)
+  # NOTE: 측정 시작 전 pull 실패는 EC2 콘솔 권한 없이도 원문을 회수할 수 있어야 한다(#289).
+  if ! $COMPOSE pull 2>&1 | tee "$APP_DIR/image-pull.log"; then
+    aws s3 cp "$APP_DIR/image-pull.log" "s3://$BUCKET/boot/$IID-pull.log" \
+      --region "$REGION" --only-show-errors
+    DEPLOY_STATUS="failed-pull"
+    return 1
+  fi
+  PULL_SECONDS=$(( $(date +%s) - step_started ))
+  PULL_RX_BYTES=$(( $(rx_bytes_now) - rx_before ))
+
+  step_started=$(date +%s)
+  $COMPOSE up -d || { DEPLOY_STATUS="failed-up"; return 1; }
+  UP_SECONDS=$(( $(date +%s) - step_started ))
+
+  while [ "$HEALTH_WAITED" -lt 300 ]; do
+    count_healthy
+    if [ "$TOTAL" -gt 0 ] && [ "$HEALTHY" -eq "$TOTAL" ]; then
+      break
+    fi
+    sleep 10
+    HEALTH_WAITED=$((HEALTH_WAITED + 10))
+  done
+
+  count_healthy
+  HEALTH_STATUS="$HEALTHY/$TOTAL"
+
+  if [ "$TOTAL" -eq 0 ] || [ "$HEALTHY" -ne "$TOTAL" ]; then
+    DEPLOY_STATUS="unhealthy"
+    return 1
+  fi
+
+  DEPLOY_STATUS="ok"
+}
+
+DEPLOY_STARTED=$(date +%s)
+deploy_stack
+DEPLOY_SECONDS=$(( $(date +%s) - DEPLOY_STARTED ))
+
+# ---- 회차 스냅샷 에이전트 (#210) ----
+#
+# 밖에서 두 지표에 닿는 경로가 없어 수집을 인스턴스 안에 둔다(ADR-028). 컨테이너가 떠 있어야
+# AI 지표를 긁으므로 배포 다음이다. 스크립트 본문의 주석이 이유를 더 적고 있다.
+# 리비전: ${snapshot_agent_revision}
+SNAPSHOT_AGENT=/usr/local/bin/round-snapshot-agent.sh
+if aws s3 cp "s3://$BUCKET/${deploy_prefix}/round-snapshot-agent.sh" "$SNAPSHOT_AGENT" \
+  --region "$REGION" --only-show-errors; then
+  chmod 0755 "$SNAPSHOT_AGENT"
+
+  # AI_BASE_URL: AI 서버가 이 호스트의 컨테이너가 아니라 AI 인스턴스에 있다(#341). 에이전트는
+  # 이 주소로 AI 지표를 긁는다.
+  cat >/etc/default/round-snapshot-agent <<ENVFILE
+STATE_BUCKET=$BUCKET
+AWS_REGION=$REGION
+AI_BASE_URL=http://${ai_host}:8000
+API_MANAGEMENT_PORT=${app_management_port}
+API_METRICS_URL=http://localhost:${app_management_port}/actuator/prometheus
+ENVFILE
+
+  cat >/etc/systemd/system/round-snapshot-agent.service <<UNIT
+[Unit]
+Description=Round snapshot agent (#210)
+After=docker.service
+Wants=docker.service
+
+[Service]
+EnvironmentFile=/etc/default/round-snapshot-agent
+ExecStart=$SNAPSHOT_AGENT
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+  systemctl daemon-reload
+  systemctl enable --now round-snapshot-agent.service
+  SNAPSHOT_AGENT_STATUS=$(systemctl is-active round-snapshot-agent.service)
+else
+  SNAPSHOT_AGENT_STATUS="fetch-failed"
+fi
+
+# ---- 측정 작업 (#339) ----
+#
+# `ssm:SendCommand` 없이 측정 에이전트를 돌리는 길이다(ADR-033). 무엇을 돌릴지는
+# `terraform apply -var app_measure_job=<job>`이 정하고, 부팅 기록에 남는다.
+# **배포가 ok일 때만 띄운다** — 컨테이너가 없으면 에이전트가 잴 대상이 없다.
+# `systemd-run`으로 띄워 cloud-init이 끝나도 같이 죽지 않게 하고, 부팅 기록을 막지 않는다.
+MEASURE_JOB="${measure_job}"
+MEASURE_STATUS="none"
+if [ -n "$MEASURE_JOB" ]; then
+  if [ "$DEPLOY_STATUS" != "ok" ]; then
+    MEASURE_STATUS="skipped-deploy-$DEPLOY_STATUS"
+  elif aws s3 cp "s3://$BUCKET/measure/$MEASURE_JOB/assets/$MEASURE_JOB-agent.sh" \
+    "/usr/local/bin/$MEASURE_JOB-agent.sh" --region "$REGION" --only-show-errors; then
+    chmod 0755 "/usr/local/bin/$MEASURE_JOB-agent.sh"
+    if systemd-run --unit "measure-$MEASURE_JOB" --collect /bin/bash -c \
+      "/usr/local/bin/$MEASURE_JOB-agent.sh ${measure_job_args} >/var/log/$MEASURE_JOB.log 2>&1"; then
+      MEASURE_STATUS="started"
+    else
+      MEASURE_STATUS="start-failed"
+    fi
+  else
+    MEASURE_STATUS="fetch-failed"
+  fi
+fi
+
+# ---- 부팅 기록 ----
+#
+# 키에 인스턴스 ID를 넣는다. Spot 회수마다 새 인스턴스가 생기므로 덮어쓰기가 아니라
+# 쌓이는 편이 맞다 — 재기동이 몇 번 있었고 각각 얼마나 걸렸는지가 K-6 증빙의 재료다.
+# 인스턴스 역할에는 DeleteObject가 없어(iam.tf) 이 기록을 스스로 지우지도 못한다.
+#
+# **`imageTag`와 `composeRevision`이 "무엇으로 떴는지"의 기록이다.** 회차 스냅샷과 대조하는
+# 근거이고(ARCHITECTURE.md 8절), 컨테이너가 실제로 어떤 설정값으로 떴는지는 여기가 아니라
+# `/internal/metrics`와 Actuator가 말해 준다 — 그쪽이 회차 스냅샷의 정본이다.
+# 비밀값은 이름만 남긴다(`secretsUnset`). 값은 어디에도 적지 않는다.
+cat >/tmp/boot-record.json <<JSON
+{
+  "instanceId": "$IID",
+  "lifecycle": "$LIFECYCLE",
+  "restoreStatus": "$RESTORE_STATUS",
+  "restoreFiles": $FILES,
+  "restoreBytes": $BYTES,
+  "restoreSeconds": $ELAPSED,
+  "natWaitSeconds": $NAT_WAITED,
+  "imageTag": "$IMAGE_TAG",
+  "composeRevision": "${compose_revision}",
+  "deployStatus": "$DEPLOY_STATUS",
+  "deploySeconds": $DEPLOY_SECONDS,
+  "dockerSeconds": $DOCKER_SECONDS,
+  "pullSeconds": $PULL_SECONDS,
+  "pullRxBytes": $PULL_RX_BYTES,
+  "upSeconds": $UP_SECONDS,
+  "containersHealthy": "$HEALTH_STATUS",
+  "healthWaitSeconds": $HEALTH_WAITED,
+  "secretsUnset": "$SECRETS_UNSET",
+  "spotWatch": "$WATCH_STATUS",
+  "snapshotAgent": "$SNAPSHOT_AGENT_STATUS",
+  "spotDrill": "$DRILL_STATUS",
+  "spotDrillSeconds": $DRILL_SECONDS,
+  "measureJob": "$MEASURE_JOB",
+  "measureStatus": "$MEASURE_STATUS",
+  "bootedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+}
+JSON
+
+aws s3 cp /tmp/boot-record.json "s3://$BUCKET/boot/$IID.json" \
+  --region "$REGION" --only-show-errors

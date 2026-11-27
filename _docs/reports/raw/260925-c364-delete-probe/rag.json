@@ -1,0 +1,797 @@
+{
+  "issue": 364,
+  "command": "rag",
+  "generatedAt": "2026-09-25T17:46:20+09:00",
+  "sourceCollection": "eval_default",
+  "sourceSize": 16985,
+  "parameters": {
+    "initialSize": 13985,
+    "days": 3,
+    "addedPerDay": 1000,
+    "reupsert": true,
+    "ingestBatch": 32,
+    "candidates": 25
+  },
+  "runs": [
+    {
+      "prunePerDay": 0,
+      "seconds": 285.5,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 2,
+          "notTop1": 2,
+          "unreachable": 1,
+          "missingBy": {
+            "initial": 2
+          },
+          "missingDetail": [
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2744480#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "pruned": 0,
+          "count": 14985,
+          "checked": 14985,
+          "missing": 6,
+          "notTop1": 6,
+          "unreachable": 5,
+          "missingBy": {
+            "initial": 6,
+            "addedDay1": 0
+          },
+          "missingDetail": [
+            {
+              "id": "125926#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "617992#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2744480#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 0,
+          "count": 15985,
+          "checked": 15985,
+          "missing": 5,
+          "notTop1": 5,
+          "unreachable": 5,
+          "missingBy": {
+            "initial": 5,
+            "addedDay1": 0,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "125926#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2744480#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 0,
+          "count": 16985,
+          "checked": 16985,
+          "missing": 7,
+          "notTop1": 7,
+          "unreachable": 5,
+          "missingBy": {
+            "initial": 7,
+            "addedDay1": 0,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": [
+            {
+              "id": "125926#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "128064#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2744480#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "127516#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 16985,
+                "position": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prunePerDay": 140,
+      "seconds": 288.5,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 0,
+          "notTop1": 0,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 0
+          },
+          "missingDetail": []
+        },
+        {
+          "day": 1,
+          "pruned": 140,
+          "count": 14845,
+          "checked": 14845,
+          "missing": 6,
+          "notTop1": 6,
+          "unreachable": 5,
+          "missingBy": {
+            "initial": 5,
+            "addedDay1": 1
+          },
+          "missingDetail": [
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "3428325#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1955405#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1954341#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 140,
+          "count": 15705,
+          "checked": 15705,
+          "missing": 10,
+          "notTop1": 10,
+          "unreachable": 5,
+          "missingBy": {
+            "initial": 9,
+            "addedDay1": 1,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2717148#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1955405#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717126#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 2
+              }
+            },
+            {
+              "id": "2716737#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 3
+              }
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717306#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 4
+              }
+            },
+            {
+              "id": "2707460#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "1954341#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 140,
+          "count": 16565,
+          "checked": 16565,
+          "missing": 9,
+          "notTop1": 9,
+          "unreachable": 5,
+          "missingBy": {
+            "initial": 8,
+            "addedDay1": 1,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2717148#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1955405#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717126#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 2
+              }
+            },
+            {
+              "id": "2716737#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 3
+              }
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2717306#1",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 4
+              }
+            },
+            {
+              "id": "1954341#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prunePerDay": 500,
+      "seconds": 290.0,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 0,
+          "notTop1": 0,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 0
+          },
+          "missingDetail": []
+        },
+        {
+          "day": 1,
+          "pruned": 500,
+          "count": 14485,
+          "checked": 14485,
+          "missing": 7,
+          "notTop1": 7,
+          "unreachable": 6,
+          "missingBy": {
+            "initial": 7,
+            "addedDay1": 0
+          },
+          "missingDetail": [
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2908949#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1619527#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2707460#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 500,
+          "count": 14985,
+          "checked": 14985,
+          "missing": 8,
+          "notTop1": 8,
+          "unreachable": 7,
+          "missingBy": {
+            "initial": 8,
+            "addedDay1": 0,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2744480#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2633905#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2908949#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1619527#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 500,
+          "count": 15485,
+          "checked": 15485,
+          "missing": 7,
+          "notTop1": 7,
+          "unreachable": 6,
+          "missingBy": {
+            "initial": 7,
+            "addedDay1": 0,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": [
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1956010#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2744480#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2908949#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            },
+            {
+              "id": "1619527#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prunePerDay": 2000,
+      "seconds": 254.3,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 1,
+          "notTop1": 1,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 1
+          },
+          "missingDetail": [
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": {
+                "nResults": 1000,
+                "position": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "pruned": 2000,
+          "count": 12985,
+          "checked": 12985,
+          "missing": 4,
+          "notTop1": 4,
+          "unreachable": 4,
+          "missingBy": {
+            "initial": 3,
+            "addedDay1": 1
+          },
+          "missingDetail": [
+            {
+              "id": "2514424#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "1954341#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 2000,
+          "count": 11985,
+          "checked": 11985,
+          "missing": 2,
+          "notTop1": 2,
+          "unreachable": 2,
+          "missingBy": {
+            "initial": 2,
+            "addedDay1": 0,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2740087#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 2000,
+          "count": 10985,
+          "checked": 10985,
+          "missing": 1,
+          "notTop1": 1,
+          "unreachable": 1,
+          "missingBy": {
+            "initial": 1,
+            "addedDay1": 0,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": [
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prunePerDay": 5000,
+      "seconds": 212.4,
+      "days": [
+        {
+          "day": 0,
+          "count": 13985,
+          "checked": 13985,
+          "missing": 0,
+          "notTop1": 0,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 0
+          },
+          "missingDetail": []
+        },
+        {
+          "day": 1,
+          "pruned": 5000,
+          "count": 9985,
+          "checked": 9985,
+          "missing": 2,
+          "notTop1": 2,
+          "unreachable": 2,
+          "missingBy": {
+            "initial": 2,
+            "addedDay1": 0
+          },
+          "missingDetail": [
+            {
+              "id": "126425#1",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "pruned": 5000,
+          "count": 5985,
+          "checked": 5985,
+          "missing": 2,
+          "notTop1": 2,
+          "unreachable": 2,
+          "missingBy": {
+            "initial": 2,
+            "addedDay1": 0,
+            "addedDay2": 0
+          },
+          "missingDetail": [
+            {
+              "id": "2908949#0",
+              "storedByGet": true,
+              "deepQuery": null
+            },
+            {
+              "id": "2519149#0",
+              "storedByGet": true,
+              "deepQuery": null
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "pruned": 5000,
+          "count": 1985,
+          "checked": 1985,
+          "missing": 0,
+          "notTop1": 0,
+          "unreachable": 0,
+          "missingBy": {
+            "initial": 0,
+            "addedDay1": 0,
+            "addedDay2": 0,
+            "addedDay3": 0
+          },
+          "missingDetail": []
+        }
+      ]
+    }
+  ]
+}

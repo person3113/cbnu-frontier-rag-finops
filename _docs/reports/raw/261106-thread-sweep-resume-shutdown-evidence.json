@@ -1,0 +1,106 @@
+﻿{
+    "issue":  459,
+    "initialLaunchUTC":  "2026-11-06T10:03:44.0000000+00:00",
+    "cleanupStartedUTC":  "2026-11-06T11:43:08.8777057Z",
+    "cleanupReturnedUTC":  "2026-11-06T11:44:34.6234037Z",
+    "cleanupVerifiedAtUTC":  "2026-11-06T11:45:10.5516041+00:00",
+    "batchWallUpperBoundMinutes":  101.443,
+    "batchWallCapMinutes":  180,
+    "priorGlobalWallUpperBoundHours":  9.75,
+    "globalWallUpperBoundHours":  11.4407,
+    "globalWallCapHours":  16,
+    "instancesCreatedIncludingReplacements":  10,
+    "measuredInstancesDeletedAtFinalCleanup":  6,
+    "remainingMeasuredCount":  0,
+    "temporaryInfrastructureSourceRestored":  true,
+    "actualSubnetsAZ":  "ap-northeast-2b",
+    "sourceDefaultAZ":  "ap-northeast-2d",
+    "teardownEvidence":  "261106-thread-sweep-resume-shutdown-evidence.txt",
+    "remainingQueryEvidence":  "261106-thread-sweep-resume-nonterminated-after.json",
+    "knownInstanceSnapshotsBeforeTeardown":  [
+                                                 {
+                                                     "id":  "i-040c32328dc4ce70b",
+                                                     "name":  "cbnu-frontier-rag-finops-app",
+                                                     "type":  "m7i-flex.large",
+                                                     "state":  "running",
+                                                     "launchUTC":  "2026-11-06T10:44:32.0000000+00:00",
+                                                     "transition":  ""
+                                                 },
+                                                 {
+                                                     "id":  "i-056935aad68c2cb28",
+                                                     "name":  "cbnu-frontier-rag-finops-loadgen-agent",
+                                                     "type":  "c7i-flex.large",
+                                                     "state":  "running",
+                                                     "launchUTC":  "2026-11-06T10:05:33.0000000+00:00",
+                                                     "transition":  ""
+                                                 },
+                                                 {
+                                                     "id":  "i-056c64c2c652bfe8e",
+                                                     "name":  "cbnu-frontier-rag-finops-loadgen-controller",
+                                                     "type":  "c7i-flex.large",
+                                                     "state":  "running",
+                                                     "launchUTC":  "2026-11-06T10:05:33.0000000+00:00",
+                                                     "transition":  ""
+                                                 },
+                                                 {
+                                                     "id":  "i-064d001c2a6319be1",
+                                                     "name":  "cbnu-frontier-rag-finops-ai",
+                                                     "type":  "c7i-flex.large",
+                                                     "state":  "terminated",
+                                                     "launchUTC":  "2026-11-06T10:44:32.0000000+00:00",
+                                                     "transition":  "User initiated (2026-11-06 11:13:57 GMT)"
+                                                 },
+                                                 {
+                                                     "id":  "i-068c5bb4379c5ad7f",
+                                                     "name":  "cbnu-frontier-rag-finops-obs",
+                                                     "type":  "t4g.small",
+                                                     "state":  "running",
+                                                     "launchUTC":  "2026-11-06T10:07:38.0000000+00:00",
+                                                     "transition":  ""
+                                                 },
+                                                 {
+                                                     "id":  "i-07c9353f4024fe1d0",
+                                                     "name":  "cbnu-frontier-rag-finops-app",
+                                                     "type":  "m7i-flex.large",
+                                                     "state":  "terminated",
+                                                     "launchUTC":  "2026-11-06T10:10:50.0000000+00:00",
+                                                     "transition":  "User initiated (2026-11-06 10:44:02 GMT)"
+                                                 },
+                                                 {
+                                                     "id":  "i-089acad53bed22f7d",
+                                                     "name":  "cbnu-frontier-rag-finops-ai",
+                                                     "type":  "c7i-flex.large",
+                                                     "state":  "terminated",
+                                                     "launchUTC":  "2026-11-06T10:10:50.0000000+00:00",
+                                                     "transition":  "User initiated (2026-11-06 10:44:02 GMT)"
+                                                 },
+                                                 {
+                                                     "id":  "i-0cfd039caa37e7322",
+                                                     "name":  "cbnu-frontier-rag-finops-ai",
+                                                     "type":  "c7i-flex.large",
+                                                     "state":  "running",
+                                                     "launchUTC":  "2026-11-06T11:14:28.0000000+00:00",
+                                                     "transition":  ""
+                                                 },
+                                                 {
+                                                     "id":  "i-0dee22114d82d5157",
+                                                     "name":  "cbnu-frontier-rag-finops-edge",
+                                                     "type":  "t4g.small",
+                                                     "state":  "running",
+                                                     "launchUTC":  "2026-11-06T10:03:44.0000000+00:00",
+                                                     "transition":  ""
+                                                 },
+                                                 {
+                                                     "id":  "i-0fe7307c746cbeefa",
+                                                     "name":  "cbnu-frontier-rag-finops-app",
+                                                     "type":  "m7i-flex.large",
+                                                     "state":  "running",
+                                                     "launchUTC":  "2026-11-06T11:14:28.0000000+00:00",
+                                                     "transition":  ""
+                                                 }
+                                             ],
+    "instanceSnapshotEvidenceFiles":  [
+                                          "261106-thread-sweep-resume-instances-mid.json",
+                                          "261106-thread-sweep-resume-instances-before-stop.json"
+                                      ]
+}

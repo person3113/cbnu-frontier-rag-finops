@@ -1,0 +1,36 @@
+#!/bin/bash
+#
+# Private Subnet 아웃바운드 확인 프로브의 부팅 스크립트(#18).
+#
+# 상위(호출자): infra/terraform/egress-probe.tf (aws_instance.egress_probe)
+# 하위(협력 모듈): 없음 — AL2023에 들어 있는 AWS CLI v2만 쓴다
+# 워크플로우 단계: 앞단 NAT 개통 -> [Private에서 밖으로 나가 보기] -> 결과를 자기 태그에 남김
+#
+# 결과를 왜 태그로 돌려주나: 이 인스턴스는 Public IP가 없고 SSH도 SSM도 열려 있지 않다
+# (#150의 접속 수단은 아직 미정). 에이전트 IAM 정책에 ec2:GetConsoleOutput이 없어
+# 콘솔 출력도 못 읽는다. 반면 ec2:Describe*는 있으므로 **자기 자신에 태그를 달면**
+# 밖에서 읽을 수 있다. 그리고 태그를 다는 행위 자체가 EC2 공개 API 호출이라,
+# 태그가 보이는 것만으로 아웃바운드가 열렸다는 증거가 된다.
+set -uxo pipefail
+
+TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+IID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/instance-id)
+
+# ① 일반 인터넷(HTTPS). LLM 프로바이더가 실제로 이 경로로 나간다(ADR-004).
+LLM_CODE=$(curl -s -o /dev/null -w '%%{http_code}' --max-time 15 \
+  https://generativelanguage.googleapis.com/ || echo "fail")
+
+# ② 밖에서 보이는 출발지 IP. 이 값이 앞단 인스턴스의 Public IP와 같아야
+#    "앞단을 경유해 나갔다"가 증명된다. 다르면 NAT이 아니라 다른 경로로 샌 것이다.
+SEEN_IP=$(curl -s --max-time 15 https://checkip.amazonaws.com | tr -d '\r\n' || echo "fail")
+
+# ③ S3 Gateway 엔드포인트. 여기는 앞단을 거치지 않는 별도 경로다(network.tf).
+S3_CODE=$(curl -s -o /dev/null -w '%%{http_code}' --max-time 15 \
+  https://s3.${region}.amazonaws.com/ || echo "fail")
+
+aws ec2 create-tags --region ${region} --resources "$IID" \
+  --tags "Key=ProbeLlmHttp,Value=$LLM_CODE" \
+  "Key=ProbeSeenIp,Value=$SEEN_IP" \
+  "Key=ProbeS3Http,Value=$S3_CODE"

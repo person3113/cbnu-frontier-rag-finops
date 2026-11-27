@@ -1,0 +1,2 @@
+﻿1790265133
+ok InvalidationResult(invalidated_at='2026-09-24T15:52:28Z', redis_deleted=2, redis_failed_nodes=(), semantic_deleted=1, semantic_failed=False)

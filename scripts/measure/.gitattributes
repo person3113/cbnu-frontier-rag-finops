@@ -1,0 +1,4 @@
+# #483의 측정 코드 해시 대상이다. S3로 올리는 Python 바이트를 Windows에서도 LF로 고정한다.
+connection_smoke.py text eol=lf
+# #485의 Linux 발생기·수집 코드도 manifest의 바이트 해시 대상이다.
+arrival_*.py text eol=lf

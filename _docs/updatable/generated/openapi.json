@@ -1,0 +1,411 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "description" : "개신프론티어 RAG/FinOps 프로젝트의 메인 서버 API.\n\n**인증 경계** — 추천 API(`POST /api/v1/recommendations`)는 인증이 필요 없다(`permitAll`).\n토큰을 붙여도 읽지 않는다. 추천 응답이 질문만의 함수여야 시맨틱 캐시 키가 성립하기\n때문이고(ADR-008, `S-06`), Spring Security 필터체인은 `/api/auth/**` 에만 걸려 있다.\n그래서 이 문서에서 자물쇠가 붙은 엔드포인트는 `GET /api/auth/me` 하나뿐이다.\n\n**사람이 쓰는 계약은 따로 있다** — `_docs/updatable/contracts/recommend-public-api.md`,\n`_docs/updatable/contracts/auth-api.md`. 이 문서는 코드에서 자동으로 떨어지는\n산출물이고, 둘이 어긋나면 계약을 먼저 고친다.\n",
+    "title" : "개신프론티어 추천 API",
+    "version" : "0.1.0"
+  },
+  "servers" : [
+    {
+      "url" : "/",
+      "description" : "문서를 서빙한 서버와 같은 곳"
+    }
+  ],
+  "tags" : [
+    {
+      "description" : "측정 대상 경로(`K-1`~`K-3`·`K-7`). 인증 필터를 밟지 않는다 — ADR-008",
+      "name" : "추천 (인증 불필요)"
+    },
+    {
+      "description" : "측정 대상 경로 밖. SecurityFilterChain이 걸리는 유일한 경로",
+      "name" : "인증"
+    }
+  ],
+  "paths" : {
+    "/api/auth/login" : {
+      "post" : {
+        "description" : "인증 없이 호출한다. 실패는 원인을 구분하지 않는다",
+        "operationId" : "logIn",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TokenResponse"
+                }
+              }
+            },
+            "description" : "토큰과 만료까지 남은 초"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthErrorResponse"
+                }
+              }
+            },
+            "description" : "`INVALID_REQUEST`"
+          },
+          "401" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthErrorResponse"
+                }
+              }
+            },
+            "description" : "`INVALID_CREDENTIALS`. 어느 쪽이 틀렸는지 적지 않는다 — 적으면 가입 여부 조회 도구가 된다"
+          }
+        },
+        "summary" : "로그인하고 토큰을 받는다",
+        "tags" : [
+          "인증"
+        ]
+      }
+    },
+    "/api/auth/me" : {
+      "get" : {
+        "description" : "**이 문서에서 인증이 필요한 유일한 엔드포인트다.** 마이페이지가 아니라 필터체인이 도는지를 확인할 대상이다",
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description" : "토큰이 가리키는 회원의 이메일"
+          },
+          "401" : {
+            "description" : "토큰이 없거나 검증에 실패했다. 본문 없이 상태 코드만 나간다"
+          }
+        },
+        "security" : [
+          {
+            "bearerAuth" : [ ]
+          }
+        ],
+        "summary" : "토큰이 실제로 검증되는지 확인한다",
+        "tags" : [
+          "인증"
+        ]
+      }
+    },
+    "/api/auth/signup" : {
+      "post" : {
+        "description" : "인증 없이 호출한다. 토큰은 주지 않는다 — 로그인은 별도 호출이다",
+        "operationId" : "signUp",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SignupRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description" : "가입 완료. 본문은 만들어진 회원의 이메일뿐이다"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthErrorResponse"
+                }
+              }
+            },
+            "description" : "`INVALID_REQUEST`"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthErrorResponse"
+                }
+              }
+            },
+            "description" : "`EMAIL_ALREADY_USED`"
+          }
+        },
+        "summary" : "회원을 만든다",
+        "tags" : [
+          "인증"
+        ]
+      }
+    },
+    "/api/v1/recommendations" : {
+      "post" : {
+        "description" : "**인증이 필요 없다** — 이 엔드포인트는 `permitAll`이고, Spring Security 필터체인 자체가\n걸려 있지 않다. `Authorization` 헤더를 붙여도 읽지 않으며, 붙였을 때와 안 붙였을 때의\n응답이 같다 (ADR-008, `S-06`).\n\n정상 · 근거 없음 · 저하가 모두 `200`이다. 저하를 `5xx`로 내보내면 장애 격리가 동작한\n요청이 K-1(에러율 <1%)에 섞인다 (ADR-007).\n",
+        "operationId" : "recommend",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RecommendationRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RecommendationResponse"
+                }
+              }
+            },
+            "description" : "정상 · 근거 없음 · 저하. 셋 다 같은 본문 모양이다"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description" : "`INVALID_REQUEST` (필수 필드 누락 · JSON 파싱 실패 · 공백) 또는 `QUERY_TOO_LONG` (150자 초과)"
+          },
+          "500" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description" : "`INTERNAL_ERROR`. 저하 응답은 여기가 아니라 `200`이다"
+          }
+        },
+        "summary" : "질문 하나로 추천을 받는다",
+        "tags" : [
+          "추천 (인증 불필요)"
+        ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "ApiErrorBody" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "enum" : [
+              "INVALID_REQUEST",
+              "QUERY_TOO_LONG",
+              "INTERNAL_ERROR"
+            ]
+          },
+          "correlationId" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ApiErrorResponse" : {
+        "type" : "object",
+        "properties" : {
+          "error" : {
+            "$ref" : "#/components/schemas/ApiErrorBody"
+          }
+        }
+      },
+      "AuthErrorBody" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AuthErrorResponse" : {
+        "type" : "object",
+        "properties" : {
+          "error" : {
+            "$ref" : "#/components/schemas/AuthErrorBody"
+          }
+        }
+      },
+      "EventPeriod" : {
+        "type" : "object",
+        "properties" : {
+          "endDate" : {
+            "type" : "string"
+          },
+          "startDate" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [
+          "email",
+          "password"
+        ]
+      },
+      "RecommendationItem" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "contentId" : {
+            "type" : "string"
+          },
+          "contentType" : {
+            "type" : "string",
+            "enum" : [
+              "TOURIST_SPOT",
+              "CULTURAL_EVENT"
+            ]
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "eventPeriod" : {
+            "$ref" : "#/components/schemas/EventPeriod"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RecommendationRequest" : {
+        "type" : "object",
+        "properties" : {
+          "query" : {
+            "type" : "string",
+            "maxLength" : 150,
+            "minLength" : 0
+          }
+        },
+        "required" : [
+          "query"
+        ]
+      },
+      "RecommendationResponse" : {
+        "type" : "object",
+        "properties" : {
+          "answer" : {
+            "type" : "string"
+          },
+          "degradedReason" : {
+            "type" : "string",
+            "enum" : [
+              "QUEUE_SATURATED",
+              "WAIT_TIMEOUT",
+              "AI_PATH_FAILED"
+            ]
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RecommendationItem"
+            }
+          },
+          "outcome" : {
+            "type" : "string",
+            "enum" : [
+              "ANSWERED",
+              "NO_EVIDENCE",
+              "DEGRADED"
+            ]
+          }
+        }
+      },
+      "SignupRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 255,
+            "minLength" : 0
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 72,
+            "minLength" : 8
+          }
+        },
+        "required" : [
+          "email",
+          "password"
+        ]
+      },
+      "TokenResponse" : {
+        "type" : "object",
+        "properties" : {
+          "accessToken" : {
+            "type" : "string"
+          },
+          "expiresInSeconds" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "tokenType" : {
+            "type" : "string"
+          }
+        }
+      },
+      "UserResponse" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "bearerFormat" : "JWT",
+        "description" : "`POST /api/auth/login` 이 돌려준 토큰. 인증 경로에서만 쓰인다",
+        "scheme" : "bearer",
+        "type" : "http"
+      }
+    }
+  }
+}

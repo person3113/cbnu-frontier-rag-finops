@@ -1,0 +1,467 @@
+{
+  "measurement_date": "2026-09-24",
+  "report_date": "2026-10-18",
+  "window_seconds": [
+    390,
+    870
+  ],
+  "arms": [
+    {
+      "key": "blocking-a-vu1000",
+      "start_epoch": 1790249412.231,
+      "window_utc": [
+        "2026-09-24T11:36:42.231000+00:00",
+        "2026-09-24T11:44:42.231000+00:00"
+      ],
+      "sample_count": 240,
+      "tests": 84903,
+      "tps": 176.88125,
+      "mean_including_degraded_ms": 2648.5142219945114,
+      "mean_excluding_degraded_ms": 2648.5142219945114,
+      "answered_histogram": {
+        "n": 82381,
+        "mean_lower_ms": 2495.2361588230297,
+        "mean_upper_ms": 2997.506099707457,
+        "mean_midpoint_ms": 2746.3711292652433,
+        "quantile_upper_ms": {
+          "50": 3000.0,
+          "95": 3000.0,
+          "99": 3000.0
+        }
+      },
+      "outcomes": {
+        "ANSWERED": 82381
+      },
+      "outcome_total": 82381,
+      "outcome_percent": {
+        "ANSWERED": 100.0
+      },
+      "selected_bucket_epochs": [
+        1790249820,
+        1790249850,
+        1790249880,
+        1790249910,
+        1790249940,
+        1790249970,
+        1790250000,
+        1790250030,
+        1790250060,
+        1790250090,
+        1790250120,
+        1790250150,
+        1790250180,
+        1790250210,
+        1790250240,
+        1790250270
+      ],
+      "first_sample_elapsed_s": 28.76900005340576,
+      "first_1000_vuser_elapsed_s": 294.76900005340576,
+      "cpu_n": 88,
+      "cpu_mean_percent": 57.830681818181816,
+      "cpu_max_percent": 75.17500000000001,
+      "cpu_sample_gap_mean_s": 5.494252873563219,
+      "ai_mean_ms": 1120.2584373694299,
+      "ai_count": 133629.0,
+      "server_snapshot_utc": [
+        "2026-09-24T11:30:06Z",
+        "2026-09-24T11:52:17Z"
+      ],
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "capacity": "",
+          "dlq_capacity": "",
+          "impl": "blocking",
+          "parallelism": "",
+          "retry": "",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200.0,
+        "tomcatConnectionsConfigMax": 8192.0
+      },
+      "sources": {
+        "_docs/reports/raw/260924-ngrinder-blocking-a-vu1000.json": "8b6e2f4d4502c1e46e6a85966a01ddc1feafaf7a479016af6edea94858be2912",
+        "_docs/reports/raw/260924-queue-blocking-a-vu1000.csv": "62ec27d9a85d9c9431d307696fd329df9b08e7a2ca41aa7e2ddcd248150f1f01",
+        "_docs/reports/raw/260924-outcome-blocking-a-vu1000.csv": "873a959db1f1b5a020346f487f0f84f386c895045146890c2edc88522af9c55e",
+        "_docs/reports/raw/260924-latency-blocking-a-vu1000.csv": "1eaa371e8630bec14e83dd62a07732d7488d1fc30435ee45edee64e4e68bd914",
+        "_docs/reports/raw/260924-ai-capacity-q211-blocking-a-vu1000/ai/q211-blocking-a-vu1000-ai-docker.csv": "cd7d99f6824b1071f2124b8a55cffdaa104ce57e41df4b0a13538ec2ed8fb184",
+        "_docs/reports/raw/260924-ai-capacity-q211-blocking-a-vu1000/ai/q211-blocking-a-vu1000-ai-host-before.txt": "7f84139a6412ce5935f1633212c9b2641c9e7f5c10cef84862f6e21a68c4f13e",
+        "_docs/reports/raw/260924-metrics-ai-blocking-a-vu1000-before.txt": "ca9828d1970e8f32c515fce1afd3ab3626a604bdb7478e27fb271ed66b638847",
+        "_docs/reports/raw/260924-metrics-ai-blocking-a-vu1000-after.txt": "b92f24366e3bb72a16f95055357699c27147eacdd0bff06823f397e050231e9f",
+        "_docs/reports/raw/260924-config-blocking-a-vu1000.json": "4d0be65288386efc184613ea938184ed8289cdb82a5a7d94da45da372b53accd"
+      }
+    },
+    {
+      "key": "blocking-b-vu1000",
+      "start_epoch": 1790244012.917,
+      "window_utc": [
+        "2026-09-24T10:06:42.917000+00:00",
+        "2026-09-24T10:14:42.917000+00:00"
+      ],
+      "sample_count": 240,
+      "tests": 114618,
+      "tps": 238.7875,
+      "mean_including_degraded_ms": 1187.9953620199271,
+      "mean_excluding_degraded_ms": 1187.9953620199271,
+      "answered_histogram": {
+        "n": 110937,
+        "mean_lower_ms": 1154.5787248618585,
+        "mean_upper_ms": 1231.8653830552475,
+        "mean_midpoint_ms": 1193.222053958553,
+        "quantile_upper_ms": {
+          "50": 1200.0,
+          "95": 1500.0,
+          "99": 1750.0
+        }
+      },
+      "outcomes": {
+        "ANSWERED": 110937
+      },
+      "outcome_total": 110937,
+      "outcome_percent": {
+        "ANSWERED": 100.0
+      },
+      "selected_bucket_epochs": [
+        1790244420,
+        1790244450,
+        1790244480,
+        1790244510,
+        1790244540,
+        1790244570,
+        1790244600,
+        1790244630,
+        1790244660,
+        1790244690,
+        1790244720,
+        1790244750,
+        1790244780,
+        1790244810,
+        1790244840,
+        1790244870
+      ],
+      "first_sample_elapsed_s": 29.08299994468689,
+      "first_1000_vuser_elapsed_s": 295.0829999446869,
+      "cpu_n": 87,
+      "cpu_mean_percent": 74.6348275862069,
+      "cpu_max_percent": 97.235,
+      "cpu_sample_gap_mean_s": 5.534883720930233,
+      "ai_mean_ms": 1161.056960611466,
+      "ai_count": 170600.0,
+      "server_snapshot_utc": [
+        "2026-09-24T10:00:07Z",
+        "2026-09-24T10:22:39Z"
+      ],
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "capacity": "",
+          "dlq_capacity": "",
+          "impl": "blocking",
+          "parallelism": "",
+          "retry": "",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 400.0,
+        "tomcatConnectionsConfigMax": 8192.0
+      },
+      "sources": {
+        "_docs/reports/raw/260924-ngrinder-blocking-b-vu1000.json": "b191ea99334adde2343f3170fdd2dc49ca93186e65df0049985367309159238c",
+        "_docs/reports/raw/260924-queue-blocking-b-vu1000.csv": "b2ea04e2baf8bbecb4b7c6d683133a83e606d62b951422b592256c6b858d44b8",
+        "_docs/reports/raw/260924-outcome-blocking-b-vu1000.csv": "3f10a002d780842b5adc323f8f84d917521d9459cd0fb794b7ff3ab681ae13b4",
+        "_docs/reports/raw/260924-latency-blocking-b-vu1000.csv": "67fd5bcb282f008557b433a8fb6c50acaad96ff797d1e1226c5d60d4c5e3f2ef",
+        "_docs/reports/raw/260924-ai-capacity-q211-blocking-b-vu1000/ai/q211-blocking-b-vu1000-ai-docker.csv": "0d46ad9d19ce574c19527afc7e42d89758439c1b7cd4d6f0b17605cd15b3a807",
+        "_docs/reports/raw/260924-ai-capacity-q211-blocking-b-vu1000/ai/q211-blocking-b-vu1000-ai-host-before.txt": "45830d4a9f07e7d777b481844002105c1f1a42585c41ba62a99d5dd12110ef76",
+        "_docs/reports/raw/260924-metrics-ai-blocking-b-vu1000-before.txt": "4207d34e50954fed2a355d4bc6faac5aa3d43308678c83e656ba13191b765f26",
+        "_docs/reports/raw/260924-metrics-ai-blocking-b-vu1000-after.txt": "6e12bf26844f801eb21fd2fe9fedfa3bfac880dadd660a8dc3d4d6197b6d57d7",
+        "_docs/reports/raw/260924-config-blocking-b-vu1000.json": "87a4c268c2c520582c0e7eb8f5fff59694ded43e526e4f9ca51d5a3f8b4c0b50"
+      }
+    },
+    {
+      "key": "inmemory-c-vu1000",
+      "start_epoch": 1790245810.668,
+      "window_utc": [
+        "2026-09-24T10:36:40.668000+00:00",
+        "2026-09-24T10:44:40.668000+00:00"
+      ],
+      "sample_count": 240,
+      "tests": 157737,
+      "tps": 328.61875,
+      "mean_including_degraded_ms": 41.08429172610104,
+      "mean_excluding_degraded_ms": 4770.12987012987,
+      "answered_histogram": {
+        "n": 1155,
+        "mean_lower_ms": 4270.12987012987,
+        "mean_upper_ms": 5270.12987012987,
+        "mean_midpoint_ms": 4770.12987012987,
+        "quantile_upper_ms": {
+          "50": 5000.0,
+          "95": 6000.0,
+          "99": 6000.0
+        }
+      },
+      "outcomes": {
+        "ANSWERED": 1155,
+        "DEGRADED:QUEUE_SATURATED": 150418,
+        "DEGRADED:WAIT_TIMEOUT": 101
+      },
+      "outcome_total": 151674,
+      "outcome_percent": {
+        "ANSWERED": 0.7615016416788639,
+        "DEGRADED:QUEUE_SATURATED": 99.17190817147302,
+        "DEGRADED:WAIT_TIMEOUT": 0.06659018684810844
+      },
+      "selected_bucket_epochs": [
+        1790246220,
+        1790246250,
+        1790246280,
+        1790246310,
+        1790246340,
+        1790246370,
+        1790246400,
+        1790246430,
+        1790246460,
+        1790246490,
+        1790246520,
+        1790246550,
+        1790246580,
+        1790246610,
+        1790246640,
+        1790246670
+      ],
+      "first_sample_elapsed_s": 29.332000017166138,
+      "first_1000_vuser_elapsed_s": 295.33200001716614,
+      "cpu_n": 89,
+      "cpu_mean_percent": 1.8513483146067415,
+      "cpu_max_percent": 13.135,
+      "cpu_sample_gap_mean_s": 5.386363636363637,
+      "ai_mean_ms": 1107.3520377818866,
+      "ai_count": 2297.0,
+      "server_snapshot_utc": [
+        "2026-09-24T10:30:04Z",
+        "2026-09-24T10:52:25Z"
+      ],
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "capacity": "10",
+          "dlq_capacity": "100",
+          "impl": "inmemory",
+          "parallelism": "3",
+          "retry": "1",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": 200.0,
+        "tomcatConnectionsConfigMax": 8192.0
+      },
+      "queue_wait_plus_process_ms": 4798.244126404441,
+      "sources": {
+        "_docs/reports/raw/260924-ngrinder-inmemory-c-vu1000.json": "9d5f16fafb2fa797b033e896bb81989233a78f5af4b427d70520a3ceb75ef97a",
+        "_docs/reports/raw/260924-queue-inmemory-c-vu1000.csv": "eafb955ffef346c45238f671fa1545914b5000660dd2027d998093fa67455746",
+        "_docs/reports/raw/260924-outcome-inmemory-c-vu1000.csv": "e0f75ce63a7f43f2ae8d00955b808b0b9481456d778a29e376d97711b9e0ccee",
+        "_docs/reports/raw/260924-latency-inmemory-c-vu1000.csv": "0a144f4e9c0218172ddda0d341dfdbcbd35b7219e97e2ac5dcab09752fc24e53",
+        "_docs/reports/raw/260924-ai-capacity-q211-inmemory-c-vu1000/ai/q211-inmemory-c-vu1000-ai-docker.csv": "2abea7ef062f7048f73713dc3430ffe787ddfbecdbd966dfcdb3d786d57950fe",
+        "_docs/reports/raw/260924-ai-capacity-q211-inmemory-c-vu1000/ai/q211-inmemory-c-vu1000-ai-host-before.txt": "a13959c724360e53861ab0ffe6054137aef83e9d507d3a8349332b7532f8826e",
+        "_docs/reports/raw/260924-metrics-ai-inmemory-c-vu1000-before.txt": "4097680c6ece11280548a648b8a03322abe3144dbf8d2cd801f4a0a833a29936",
+        "_docs/reports/raw/260924-metrics-ai-inmemory-c-vu1000-after.txt": "5a6ffa885aba148a6e688dab0124888f18c74e7134a82256eef253f29b0ff525",
+        "_docs/reports/raw/260924-config-inmemory-c-vu1000.json": "1929df84bd725c47581d956c03da8ab3925d9f956638752387be7a530241df2c"
+      }
+    },
+    {
+      "key": "blocking-d-vu1000",
+      "start_epoch": 1790247610.971,
+      "window_utc": [
+        "2026-09-24T11:06:40.971000+00:00",
+        "2026-09-24T11:14:40.971000+00:00"
+      ],
+      "sample_count": 240,
+      "tests": 111701,
+      "tps": 232.71041666666667,
+      "mean_including_degraded_ms": 1300.4056505044719,
+      "mean_excluding_degraded_ms": 1300.4056505044719,
+      "answered_histogram": {
+        "n": 107924,
+        "mean_lower_ms": 1238.3751528853638,
+        "mean_upper_ms": 1358.212723768578,
+        "mean_midpoint_ms": 1298.2939383269709,
+        "quantile_upper_ms": {
+          "50": 1300.0,
+          "95": 2000.0,
+          "99": 2500.0
+        }
+      },
+      "outcomes": {
+        "ANSWERED": 107924
+      },
+      "outcome_total": 107924,
+      "outcome_percent": {
+        "ANSWERED": 100.0
+      },
+      "selected_bucket_epochs": [
+        1790248020,
+        1790248050,
+        1790248080,
+        1790248110,
+        1790248140,
+        1790248170,
+        1790248200,
+        1790248230,
+        1790248260,
+        1790248290,
+        1790248320,
+        1790248350,
+        1790248380,
+        1790248410,
+        1790248440,
+        1790248470
+      ],
+      "first_sample_elapsed_s": 28.02900004386902,
+      "first_1000_vuser_elapsed_s": 295.029000043869,
+      "cpu_n": 87,
+      "cpu_mean_percent": 82.0112643678161,
+      "cpu_max_percent": 101.13499999999999,
+      "cpu_sample_gap_mean_s": 5.523255813953488,
+      "ai_mean_ms": 1341.4215346241037,
+      "ai_count": 163246.0,
+      "server_snapshot_utc": [
+        "2026-09-24T11:00:05Z",
+        "2026-09-24T11:22:26Z"
+      ],
+      "applied": {
+        "dispatch": {
+          "ai_request_timeout": "PT4S",
+          "capacity": "",
+          "dlq_capacity": "",
+          "impl": "blocking",
+          "parallelism": "",
+          "retry": "",
+          "wait_timeout": "PT5S"
+        },
+        "aiCircuit": {
+          "enabled": "true",
+          "failure_rate_threshold": "50",
+          "minimum_number_of_calls": "5",
+          "permitted_calls_in_half_open": "3",
+          "sliding_window_size": "10",
+          "wait_duration_in_open_state": "PT10S"
+        },
+        "cache": {
+          "lookup_enabled": "false",
+          "lookup_parallelism": "16",
+          "lookup_timeout": "PT0.3S",
+          "ttl": "PT24H"
+        },
+        "llm": {
+          "provider": "stub",
+          "stub_latency_ms": "1100"
+        },
+        "embedding": {
+          "backend": "stub",
+          "max_concurrency": "2"
+        },
+        "retrieval": {
+          "max_distance": "2.0"
+        },
+        "cacheWrite": {
+          "enabled": "false"
+        },
+        "tomcatThreadsConfigMax": "absent",
+        "tomcatConnectionsConfigMax": 8192.0
+      },
+      "sources": {
+        "_docs/reports/raw/260924-ngrinder-blocking-d-vu1000.json": "d0f4ce0b9517b10c03b842ae5290d29c4075ed24d8b39cbde4eb2940a88ce445",
+        "_docs/reports/raw/260924-queue-blocking-d-vu1000.csv": "5bbd5b1826d55ef5b807d5e683667551e24a2551a9ede1e04c1af16934ea64e2",
+        "_docs/reports/raw/260924-outcome-blocking-d-vu1000.csv": "b6c4fb93f553904c672e93c8af855d78cf04350d121933f67cc7f20935192849",
+        "_docs/reports/raw/260924-latency-blocking-d-vu1000.csv": "4fdc0c5f850798e8c068bd6034231a05933524bb5a2c3948449822877c6cf60b",
+        "_docs/reports/raw/260924-ai-capacity-q211-blocking-d-vu1000/ai/q211-blocking-d-vu1000-ai-docker.csv": "6b5a73129325a9549cc6f5fa42bc317a9708275fc1d5677ed6591126913a755e",
+        "_docs/reports/raw/260924-ai-capacity-q211-blocking-d-vu1000/ai/q211-blocking-d-vu1000-ai-host-before.txt": "85612b902718ccc2e5e72f620eeb9624dbaba18c88db9824eda8745f915726e6",
+        "_docs/reports/raw/260924-metrics-ai-blocking-d-vu1000-before.txt": "b83c85b554911bbdedc5efc4fad970b5527721fa019150f47b018e72699de87d",
+        "_docs/reports/raw/260924-metrics-ai-blocking-d-vu1000-after.txt": "6e9633457566ef094e34c619eaaa6a363a401b879e2ac4f5f12370f2a9d4a29d",
+        "_docs/reports/raw/260924-config-blocking-d-vu1000.json": "b146df119e2fc74d9fbf1bc9942356cedecc5f7b64dd92714d602362fc18e7db"
+      }
+    }
+  ]
+}

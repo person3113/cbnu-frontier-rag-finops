@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-13T11:16:36.810735+00:00",
+  "key": "dx-blocking-t100-rps300-obs1-imp0-r1",
+  "stamp": "261113",
+  "folder": "_docs/reports/raw/261113-arrival-dx-blocking-t100-rps300-obs1-imp0-r1",
+  "manifestSha256": "59f607020a1054ea489c6319196d2ae5011dda6e5abc08b4bf2f9b3dc717bd14",
+  "summarySha256": "2514b7ad9d6afc82c300008e037757a06ccb47612b8904409ac983edbeb443d6",
+  "doneSha256": "de5dfab2fcfd76f1afc04b40576e17cc9d83f42e0194d22a93e5f295e6fe138e",
+  "promSha256": "6e3ff04182eaabc2fc1ba8288883df7338f055fcbc12c77b2563293cd380965c",
+  "recoveredFromDriverExitCodeNull": true,
+  "replayedRecords": 261000,
+  "runnerSuccessLogSha256": "d4e3e44cd10bdae7e1f3c1d41382f9959c80c713910fc2796628f01d25e8c17c"
+}

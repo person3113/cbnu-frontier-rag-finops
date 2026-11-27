@@ -1,0 +1,7 @@
+dx-blocking-t100-rps300-obs1-imp0-r1 failed:exit=1
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261113-i474-batch.ps1:37 char:35
++ ... cess.ExitCode -ne 0) {throw "$Name failed:exit=$($process.ExitCode)"}
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (dx-blocking-t10...1 failed:exit=1:String) [], RuntimeException
+    + FullyQualifiedErrorId : dx-blocking-t100-rps300-obs1-imp0-r1 failed:exit=1
+ 

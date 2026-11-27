@@ -1,0 +1,52 @@
+﻿create -> 200 {
+  "id" : 4,
+  "createdAt" : 1794277451448,
+  "createdBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    "email" : "ngrinder-admin@naver.com"
+  },
+  "lastModifiedAt" : 1794277451448,
+  "lastModifiedBy" : {
+    "id" : 1,
+    "userId" : "admin",
+    "userName" : "admin",
+    
+test id=4
+[   22s] status=TESTING
+[   48s] status=TESTING
+[   75s] status=TESTING
+[  102s] status=TESTING
+[  129s] status=TESTING
+[  155s] status=TESTING
+[  182s] status=TESTING
+[  209s] status=TESTING
+[  236s] status=TESTING
+[  263s] status=TESTING
+[  291s] status=TESTING
+[  318s] status=TESTING
+[  347s] status=TESTING
+[  374s] status=TESTING
+[  400s] status=TESTING
+[  426s] status=TESTING
+[  452s] status=TESTING
+[  479s] status=TESTING
+[  505s] status=TESTING
+[  531s] status=TESTING
+[  557s] status=TESTING
+[  584s] status=TESTING
+[  610s] status=TESTING
+[  634s] status=TESTING
+[  659s] status=TESTING
+[  685s] status=TESTING
+[  710s] status=TESTING
+[  734s] status=TESTING
+[  759s] status=TESTING
+[  784s] status=TESTING
+[  809s] status=TESTING
+[  833s] status=TESTING
+[  858s] status=TESTING
+[  883s] status=FINISHED
+요약 -> C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\reports\raw\261110-ngrinder-dx-blocking-tvirt-vu1000-obs1-imp0-r2.json
+최종 status=FINISHED · The test is successfully finished.

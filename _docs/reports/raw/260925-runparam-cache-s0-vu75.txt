@@ -1,0 +1,8 @@
+RUN_PARAM poolFile=/opt/ngrinder-agent/.ngrinder-agent/file-store/admin/current/./resources/cache-unique-pool.txt count=11812 sha256=af160378395d2a3f5538369f3557c1dfebb24fab6dd4534d70030e0c0740160e
+RUN_PARAM runKey=cache-s0-vu75 targetUrl=http://3.35.67.173/api/v1/recommendations thinkTimeMs=3000 thinkJitterMs=500 similarPct=0 vusersTotal=75 poolOffset=0 recyclePool=false
+RUN_PARAM similarFile=/opt/ngrinder-agent/.ngrinder-agent/file-store/admin/current/./resources/cache-similar.tsv count=39 sha256=cb4673c451dc2231d17882cfd459b10717f09ba24ec382c6fdcc8bf73c6c2f7d
+scriptName=recommendation-cache.groovy scriptRevision=4
+param=targetUrl=http://3.35.67.173/api/v1/recommendations,thinkTimeMs=3000,runKey=cache-s0-vu75,similarPct=0,vusersTotal=75,poolOffset=0,recyclePool=false
+local_sha256 cache-similar.tsv=cb4673c451dc2231d17882cfd459b10717f09ba24ec382c6fdcc8bf73c6c2f7d
+local_sha256 cache-unique-pool.txt=af160378395d2a3f5538369f3557c1dfebb24fab6dd4534d70030e0c0740160e
+local_sha256 recommendation-cache.groovy=d71f2449c0fa657c0be5aa984c20e92823be3026a2e7e7b0d1cbc19da6d13b79

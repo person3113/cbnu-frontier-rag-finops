@@ -1,0 +1,10 @@
+{
+  "job": "rag_documents",
+  "fingerprint": "count=18134|first=1001011#0|last=culture:396765#0|model=dragonkue/multilingual-e5-small-ko-v2|revision=fcfc26bf355882620c48df58be112275bd756f50|dimension=384",
+  "total_chunks": 18134,
+  "next_index": 18134,
+  "upserted": 18134,
+  "elapsed_seconds": 2408.8,
+  "completed": true,
+  "updated_at": "2026-09-22T00:25:47+09:00"
+}

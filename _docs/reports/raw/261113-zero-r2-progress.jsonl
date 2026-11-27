@@ -1,0 +1,7 @@
+﻿{"phase":"begin","utc":"2026-11-13T08:55:42.1649165Z","detail":"0초·고정 유입률 후보50/150/300, 본회차0회"}
+{"phase":"start-stack","utc":"2026-11-13T08:55:49.9462917Z","detail":"기존2b·보존이미지·AI1100ms·서킷끔"}
+{"phase":"snapshot-before","utc":"2026-11-13T09:02:38.8626424Z","detail":"dx-blocking-tvirt-rps300-obs1-imp0-r90"}
+{"phase":"fixed-arrival-pilot","utc":"2026-11-13T09:02:54.9134114Z","detail":"유한4703건 경계, 실제 시작률·스케줄 지연 확인"}
+{"phase":"snapshot-after","utc":"2026-11-13T09:04:47.2920286Z","detail":"dx-blocking-tvirt-rps300-obs1-imp0-r90"}
+{"phase":"verified","utc":"2026-11-13T09:07:44.5662078Z","detail":"새 프로파일 검증·선정 원본 수신, 본회차0회"}
+{"phase":"cleanup","utc":"2026-11-13T09:07:44.5672074Z","detail":"관리 스택·관측·발생기 종료"}

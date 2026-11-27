@@ -1,0 +1,34 @@
+{
+  "issue": 406,
+  "stackStartWatcherUTC": "2026-11-10T00:41:11Z",
+  "stopMarkerUTC": "2026-11-10T02:49:14Z",
+  "stopCommand": "scripts/ops/stop-stack.ps1 -OnDemand (종료 코드 0)",
+  "wallHoursUpperBound": 2.13,
+  "wallHoursNote": "감시 스크립트 시작부터 종료 표식까지. 첫 회차 기동 준비 전 몇 분이 포함돼 상한으로 쓴다.",
+  "cumulativeStackHours": {
+    "actualBasis": 15.18,
+    "conservativeBasis": 17.49,
+    "basisNote": "#460 보고서의 누적 13.05h(실가동)·15.36h(보수)에 이번 2.13h를 더했다. 상한 20h(2026-11-10 사용자 승인) 아래다."
+  },
+  "runningMeasurementInstancesAfterStop": 0,
+  "nonTerminatedAfter": [
+    {"id": "i-02a8177034c179304", "type": "t3.small", "state": "stopped", "name": "aws-cloud-main"},
+    {"id": "i-0d34281eea3f9b9cd", "type": "t3.small", "state": "stopped", "name": "aws-cloud-work"},
+    {"id": "i-09bf2afe744c9eaed", "type": "t3.small", "state": "stopped", "name": null}
+  ],
+  "untouched": "위 stopped 인스턴스 3대는 다른 작업의 것이라 건드리지 않았다.",
+  "terraformPatch": "임시 AMI·AZ 고정 패치(261107-worker-sweep-infra.patch와 같은 내용)를 적용했다가 git apply -R로 원복했다. infra/ 하위 diff 없음.",
+  "costAfter": {
+    "novemberGrossUsdProvisional": 7.5640603698,
+    "note": "종료 직후 Cost Explorer에는 이번 회차분이 아직 반영되지 않았다(11월 10일 일별 0). 최종 청구액으로 쓰지 않는다.",
+    "plannedCapKrw": 4024,
+    "estimateWithActualHoursKrw": 2367,
+    "estimateFormula": "(2.13h × $0.46147/h + $0.25) × 1.2 × 1,600원/USD"
+  },
+  "ledger": {
+    "issue406Rounds": 4,
+    "issue406Cap": 6,
+    "totalRealRounds": 24,
+    "totalCap": 32
+  }
+}

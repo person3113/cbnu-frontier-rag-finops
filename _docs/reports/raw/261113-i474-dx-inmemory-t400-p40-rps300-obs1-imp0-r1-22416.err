@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\measure\arrival_round.py", line 575, in <module>
+    {"pilot": pilot, "run": main_round, "export": export_observability}[options.command](
+  File "C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\measure\arrival_round.py", line 393, in main_round
+    subprocess.run(before, check=True)
+  File "C:\Users\perso\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\perso\\Desktop\\project\\260901-cbnu-frontier-rag-finops\\apps\\ai\\.venv\\Scripts\\python.exe', 'C:\\Users\\perso\\Desktop\\project\\260901-cbnu-frontier-rag-finops\\scripts\\measure\\round_snapshot.py', '--round-key', 'dx-inmemory-t400-p40-rps300-obs1-imp0-r1', '--phase', 'before', '--mode', 'deploy', '--date', '261114']' returned non-zero exit status 1.
+C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\apps\ai\.venv\Scripts\python.exe 실패:1
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\run-arrival-round.ps1:38 char:106
++ ... guments;if ($LASTEXITCODE -ne 0) {throw "$Command 실패:$LASTEXITCODE"}}
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (C:\Users\perso\...python.exe 실패:1:String) [], RuntimeException
+    + FullyQualifiedErrorId : C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\apps\ai\.venv\Scripts\pyt 
+   hon.exe 실패:1
+ 

@@ -1,0 +1,88 @@
+diff --git a/infra/terraform/ai.tf b/infra/terraform/ai.tf
+index 05ce19d..cc0cb71 100644
+--- a/infra/terraform/ai.tf
++++ b/infra/terraform/ai.tf
+@@ -68,8 +68,8 @@ data "aws_ami" "ai_al2023_x86_64" {
+   owners      = ["amazon"]
+ 
+   filter {
+-    name   = "name"
+-    values = ["al2023-ami-2023.*-x86_64"]
++    name   = "image-id"
++    values = ["ami-05becc39a92b78fa5"]
+   }
+ }
+ 
+diff --git a/infra/terraform/app.tf b/infra/terraform/app.tf
+index 2e6ee32..3456dab 100644
+--- a/infra/terraform/app.tf
++++ b/infra/terraform/app.tf
+@@ -130,8 +130,8 @@ data "aws_ami" "app_al2023_x86_64" {
+   owners      = ["amazon"]
+ 
+   filter {
+-    name   = "name"
+-    values = ["al2023-ami-2023.*-x86_64"]
++    name   = "image-id"
++    values = ["ami-05f435a546d578522"]
+   }
+ }
+ 
+diff --git a/infra/terraform/edge.tf b/infra/terraform/edge.tf
+index 8e872de..3c63e5e 100644
+--- a/infra/terraform/edge.tf
++++ b/infra/terraform/edge.tf
+@@ -40,8 +40,8 @@ data "aws_ami" "edge_al2023_arm64" {
+   owners      = ["amazon"]
+ 
+   filter {
+-    name   = "name"
+-    values = ["al2023-ami-2023.*-arm64"]
++    name   = "image-id"
++    values = ["ami-00c2a9fd859315723"]
+   }
+ }
+ 
+diff --git a/infra/terraform/loadgen.tf b/infra/terraform/loadgen.tf
+index 05833f3..0818c9b 100644
+--- a/infra/terraform/loadgen.tf
++++ b/infra/terraform/loadgen.tf
+@@ -98,8 +98,8 @@ data "aws_ami" "loadgen_al2023_x86_64" {
+   owners      = ["amazon"]
+ 
+   filter {
+-    name   = "name"
+-    values = ["al2023-ami-2023.*-x86_64"]
++    name   = "image-id"
++    values = ["ami-05f435a546d578522"]
+   }
+ }
+ 
+diff --git a/infra/terraform/network.tf b/infra/terraform/network.tf
+index 6ec61f7..e39832f 100644
+--- a/infra/terraform/network.tf
++++ b/infra/terraform/network.tf
+@@ -67,7 +67,7 @@ locals {
+   # 것이 없다(ARCHITECTURE.md 1절).
+   #
+   # Spot 용량이 `2d`에서 안 잡히면 이 값 하나만 바꾼다. 서브넷은 무과금이라 재생성 비용이 없다.
+-  az = "ap-northeast-2d"
++  az = "ap-northeast-2b"
+ }
+ 
+ resource "aws_vpc" "main" {
+diff --git a/infra/terraform/obs.tf b/infra/terraform/obs.tf
+index 26c7eb1..4debdf5 100644
+--- a/infra/terraform/obs.tf
++++ b/infra/terraform/obs.tf
+@@ -89,8 +89,8 @@ data "aws_ami" "obs_al2023_arm64" {
+   owners      = ["amazon"]
+ 
+   filter {
+-    name   = "name"
+-    values = ["al2023-ami-2023.*-arm64"]
++    name   = "image-id"
++    values = ["ami-00c2a9fd859315723"]
+   }
+ }
+ 

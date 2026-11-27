@@ -1,0 +1,85 @@
+{
+  "issue": 289,
+  "recordedAtUtc": "2026-10-23T18:14:12.1948923Z",
+  "completedMainRounds": 6,
+  "mainRounds": {
+    "inmemory": [
+      "261023/inmemory-c-vu1000",
+      "261023/inmemory-c-vu1000-p6",
+      "261024/inmemory-c-vu1000-p12"
+    ],
+    "kafka": [
+      "261024/kafka-c-vu1000",
+      "261024/kafka-c-vu1000-p6",
+      "261024/kafka-c-vu1000-p12"
+    ]
+  },
+  "method": "Each point: fresh app/AI; Kafka also fresh empty broker. Previous point after snapshot saved before termination. Generator and edge retained only between points within an attempt.",
+  "attempts": [
+    {
+      "startedUtc": "2026-10-22T15:28:27.7328283Z",
+      "cleanupMarkerWrittenUtc": "2026-10-22T15:42:25.0099921Z",
+      "logDirectory": ".local/289"
+    },
+    {
+      "startedUtc": "2026-10-23T00:25:47.4293308Z",
+      "cleanupMarkerWrittenUtc": "2026-10-23T01:42:55.3633542Z",
+      "logDirectory": ".local/289/resume"
+    },
+    {
+      "startedUtc": "2026-10-23T15:09:56.3756755Z",
+      "cleanupMarkerWrittenUtc": "2026-10-23T15:36:46.6479198Z",
+      "logDirectory": ".local/289/r3"
+    },
+    {
+      "startedUtc": "2026-10-23T15:38:08.3482055Z",
+      "cleanupMarkerWrittenUtc": "2026-10-23T15:45:11.4934858Z",
+      "logDirectory": ".local/289/r4"
+    },
+    {
+      "startedUtc": "2026-10-23T15:47:16.6265992Z",
+      "cleanupMarkerWrittenUtc": "2026-10-23T18:10:07.8897173Z",
+      "logDirectory": ".local/289/r5"
+    }
+  ],
+  "startupFailuresExcluded": [
+    "261024-inmemory-p12-startup-failure.json",
+    "261024-inmemory-p12-retry1-startup-failure.json"
+  ],
+  "pullFailureExactCause": "unknown; old bootstrap did not upload pull stderr and ec2:GetConsoleOutput is not granted",
+  "diagnosticChanges": "App/AI failed pull stderr now uploaded to boot/<instance-id>-pull.log. Queue rounds require healthy deployment and preserve complete Python traceback.",
+  "requestPatternUnchanged": true,
+  "fixedImageTag": "b9bd5ed801394a982dd0f13224737f1f0b47f28d",
+  "recoveredFrozenCorpus": "Prior S3 measurement assets, exact SHA-256 equal to 261023 plan; current daily local corpus left unchanged",
+  "paidLlmCalls": 0,
+  "cost": {
+    "overallAdditionalCeilingKrw": 4000,
+    "resumeAdditionalCeilingKrw": 3000,
+    "costBasis": "Spot-only execution; no OnDemand switch used. Startup/teardown times preserved above. Actual bill not finalized here.",
+    "beforeResumeGrossFile": "261024-sweep-cost-before.json",
+    "beforeResumeGrossScope": "Account-level usage before credit, not project-tag-filtered; includes any unrelated account usage."
+  },
+  "cleanup": {
+    "verifiedAtKst": "2026-10-24T03:11:00+09:00",
+    "pendingRunningStoppingInstances": [],
+    "terraformMeasurementInstanceOutputs": "absent; loadgen_instance_ids={}",
+    "unrelatedStoppedInstances": 3,
+    "unrelatedStoppedInstancesChanged": false
+  },
+  "validation": {
+    "pytestRelevant": 89,
+    "ruff": "passed",
+    "format": "passed",
+    "powershellParse": "passed",
+    "bashSyntax": "passed",
+    "terraformFmt": "passed",
+    "terraformValidate": "passed",
+    "data": "six points; common settings; exact corpus/query/scenario SHA; 10 generator processes; 240 samples each; workers3/6/12; Kafka partitions3/6/12 and full assignments; pending0; Kafka lag0"
+  },
+  "limits": [
+    "No K-1/K-3/K-7 judgement or causal attribution here; interpretation belongs to #290/#38.",
+    "CPU data are five-minute buckets. Kafka p6 contains one non-nominal three-second report gap, retained in summary.",
+    "Histogram percentiles are bin upper bounds. Server counter deltas cover full rounds; generator window counts use bucket boundaries.",
+    "Startup diagnostic collection changes affect pre-load paths only; app image and request script remained fixed."
+  ]
+}

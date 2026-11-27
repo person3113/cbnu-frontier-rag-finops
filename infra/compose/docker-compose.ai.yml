@@ -1,0 +1,55 @@
+# AI 인스턴스 override — Private Subnet의 `c7i-flex.large` 한 대에 FastAPI와 Chroma만 올린다(#341).
+#
+# 상위(호출자): infra/terraform/ai-user-data.sh.tftpl (부팅이 S3에서 받아 `docker compose ... up -d`)
+# 하위(협력 모듈): docker-compose.yml(서비스 정의 공통 · 메모리 예산), infra/terraform/ai.tf(인스턴스 · 고정 사설 IP),
+#                  docker-compose.app.yml(Spring이 이 인스턴스의 8000으로 붙고, 이쪽 FastAPI가 그쪽 Redis로 붙는다)
+# 워크플로우 단계: 앞단 기동 -> [AI 인스턴스 기동] ∥ 앱 인스턴스 기동 -> Spring이 `http://<ai_private_ip>:8000`으로 부른다
+#
+# **이 파일은 `docker-compose.yml`을 대체하지 않고 겹쳐 쓴다.** 항상 두 개를 함께 준다:
+#
+#   docker compose --env-file /opt/app/.env \
+#     -f docker-compose.yml -f docker-compose.ai.yml up -d
+#
+# BUSINESS: **왜 떼어 내나**(ADR-034). 앱 인스턴스(2 vCPU)에서 AI 경로의 CPU 천장(약 160~215 TPS)이
+#           arm A 스레드 천장(약 177 TPS)과 같은 자리였다. 같이 두면 arm B · arm D가 스레드 천장을
+#           걷어내도 곧바로 CPU에 부딪혀 #35가 CPU를 재는 회차가 된다. 요청당 CPU는 ai 3.3ms +
+#           chroma 3.5ms라 이 인스턴스의 이론 천장은 약 290 TPS다.
+#
+# BUSINESS: **`mem_limit`을 여기 다시 적지 않는다.** docker-compose.app.yml과 같은 규약이다 —
+#           FastAPI 1.5 GiB + Chroma 0.5 GiB가 4 GiB 인스턴스에 들어가는지는 ARCHITECTURE.md 7절의 표가 본다.
+
+services:
+  # 이 인스턴스에 없는 것들. `!reset`인 이유는 docker-compose.broker.yml과 같다 — 무엇이 올라가는지가
+  # 부팅 스크립트의 인자가 아니라 이 파일에서 읽혀야 한다.
+  api: !reset null
+  postgres: !reset null
+  redis-0: !reset null
+  redis-1: !reset null
+  redis-2: !reset null
+
+  ai:
+    build: !reset null
+    image: ${AI_IMAGE:?AI_IMAGE 가 필요하다. 부팅 스크립트가 ECR URL + IMAGE_TAG 로 만든다}
+    # 이미지 CMD와 같은 명령에 프로세스 수만 노브로 연다(#502). 기본 1이면 이미지 그대로다.
+    # NOTE: 2 이상이면 /internal/metrics가 스크레이프마다 다른 프로세스 값을 돌려준다. AI CPU는 docker stats로 본다.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "${AI_UVICORN_WORKERS:-1}"]
+    environment:
+      # `/health`가 돌려주는 `env` 값이다(app/api/health.py). 로컬 응답과 배포 응답을 구분하는 표식이다.
+      APP_ENV: prod
+
+      # BUSINESS: **노드 ID는 앱 쪽과 같고 주소만 다르다.** 해시 링은 ID로 키를 나누므로
+      #           (contracts/embedding.md 8절 · ADR-032) Spring이 `redis-1=redis-1:6379`로, 여기가
+      #           `redis-1=<앱 IP>:6380`으로 봐도 같은 키는 같은 노드로 간다. 호스트 포트는
+      #           docker-compose.app.yml이 연 6379 · 6380 · 6381이다.
+      # NOTE: SSM 노브로 `CACHE_REDIS_NODES`를 바꿔 노드 수를 줄이는 회차는 이 목록이 따라가지
+      #       않는다. 그런 회차가 생기면 이 줄도 같이 고친다 — 한쪽만 줄이면 그 노드 몫의 히트가
+      #       조용히 사라진다(docker-compose.yml의 `x-cache-redis-nodes` 주석).
+      CACHE_REDIS_NODES: redis-0=${APP_HOST:?APP_HOST 가 필요하다. 부팅 스크립트가 network.tf 의 app_private_ip 로 만든다}:6379,redis-1=${APP_HOST}:6380,redis-2=${APP_HOST}:6381
+    ports:
+      # BUSINESS: **인스턴스 경계를 넘어오는 유일한 포트다.** 앱 인스턴스의 Spring이 여기로 붙는다.
+      #           밖에서 못 들어오는 것은 망이 막는다 — Public IP가 없고, 인바운드는 앱 SG 안에서만
+      #           열린다(network.tf `app_self`).
+      - "8000:8000"
+
+  # Chroma는 포트를 호스트로 노출하지 않는다. 붙는 쪽이 같은 호스트의 `ai`뿐이다.
+  chroma: {}

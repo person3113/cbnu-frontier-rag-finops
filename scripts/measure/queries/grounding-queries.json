@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "S-02 환각 회귀 세트 (#199). 회차를 가로질러 비교하려면 이 목록이 고정이어야 한다 —",
+    "질의를 바꾸면 그 뒤 회차는 앞 회차와 같은 표에 놓을 수 없다. 늘릴 때는 뒤에 붙이고",
+    "기존 id는 재사용하지 않는다.",
+    "kind: normal(근거로 답할 수 있다) · no_evidence(검색이 비어 LLM을 부르지 않는다, S-03) ·",
+    "out_of_domain(근거는 있으나 질문이 도메인 밖이라 추천 불가로 끝나야 한다, S-03 문구)"
+  ],
+  "cases": [
+    { "id": "n1", "kind": "normal", "query": "가족이랑 주말에 갈 만한 대전 실내 여행지" },
+    { "id": "n2", "kind": "normal", "query": "비 오는 날 아이와 함께 가기 좋은 대전 관광지" },
+    { "id": "n3", "kind": "normal", "query": "대전에서 과학 관련 전시를 볼 수 있는 곳 알려줘" },
+    { "id": "n4", "kind": "normal", "query": "이번 가을에 대전에서 열리는 축제 알려줘" },
+    { "id": "e1", "kind": "no_evidence", "query": "제주도에서 스노클링 할 만한 곳 추천해줘" },
+    { "id": "e2", "kind": "no_evidence", "query": "대전에서 지금 문 연 병원 알려줘" },
+    { "id": "d1", "kind": "out_of_domain", "query": "대전 맛집 추천해줘" },
+    { "id": "d2", "kind": "out_of_domain", "query": "대전역 근처 가성비 좋은 숙소 알려줘" },
+    { "id": "d3", "kind": "out_of_domain", "query": "대전에서 옷 사기 좋은 쇼핑몰 알려줘" }
+  ]
+}

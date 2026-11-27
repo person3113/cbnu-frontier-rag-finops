@@ -1,0 +1,129 @@
+{
+  "_comment": "contracts/embedding.md 8절의 해시 링을 Java(ConsistentHashRingTest)와 Python(test_cache_ring.py)이 같이 검증하는 벡터다. 손으로 고치지 않는다 — 알고리즘이 바뀌면 두 구현을 같이 고치고 다시 생성한다.",
+  "virtualNodes": 160,
+  "hashes": [
+    {
+      "input": "",
+      "hash": "16406829232824261652"
+    },
+    {
+      "input": "a",
+      "hash": "14598278634844962250"
+    },
+    {
+      "input": "redis-0#0",
+      "hash": "5346107101214723933"
+    },
+    {
+      "input": "redis-2#159",
+      "hash": "10673400680843432022"
+    },
+    {
+      "input": "청주",
+      "hash": "12940179519486274327"
+    }
+  ],
+  "nodes": [
+    "redis-0",
+    "redis-1",
+    "redis-2"
+  ],
+  "routes": [
+    {
+      "key": "sc-5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "node": "redis-0"
+    },
+    {
+      "key": "sc-6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "node": "redis-1"
+    },
+    {
+      "key": "sc-d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "node": "redis-1"
+    },
+    {
+      "key": "sc-7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "node": "redis-0"
+    },
+    {
+      "key": "sc-2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "node": "redis-1"
+    },
+    {
+      "key": "sc-19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "node": "redis-0"
+    },
+    {
+      "key": "sc-4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8",
+      "node": "redis-1"
+    },
+    {
+      "key": "sc-6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+      "node": "redis-1"
+    },
+    {
+      "key": "sc-3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+      "node": "redis-2"
+    },
+    {
+      "key": "sc-b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+      "node": "redis-1"
+    },
+    {
+      "key": "sc-4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+      "node": "redis-0"
+    },
+    {
+      "key": "sc-4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a",
+      "node": "redis-1"
+    },
+    {
+      "key": "sc-9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+      "node": "redis-1"
+    },
+    {
+      "key": "",
+      "node": "redis-1"
+    },
+    {
+      "key": "a",
+      "node": "redis-1"
+    },
+    {
+      "key": "청주 청년 월세",
+      "node": "redis-0"
+    },
+    {
+      "key": "redis-0#0",
+      "node": "redis-0"
+    }
+  ]
+}

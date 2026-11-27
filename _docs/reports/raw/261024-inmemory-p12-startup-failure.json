@@ -1,0 +1,23 @@
+﻿{
+    "role":  "ai",
+    "instanceId":  "i-0dedd4e8e53fe7eda",
+    "lifecycle":  "spot",
+    "natWaitSeconds":  0,
+    "imageTag":  "b9bd5ed801394a982dd0f13224737f1f0b47f28d",
+    "composeRevision":  "232a7e7e60403370ec90134750a8006c",
+    "deployStatus":  "failed-pull",
+    "deploySeconds":  56,
+    "pullSeconds":  0,
+    "upSeconds":  0,
+    "containersHealthy":  "0/0",
+    "healthWaitSeconds":  0,
+    "secretsUnset":  "",
+    "vectors":  "not-started",
+    "memTotalMb":  3815,
+    "memAvailableMb":  2868,
+    "measureJob":  "ai-capacity",
+    "measureStatus":  "skipped-deploy-failed-pull",
+    "bootedAt":  "2026-10-23T15:25:44Z",
+    "failureScope":  "before preflight and load; exact pull error unavailable because ec2:GetConsoleOutput is not granted",
+    "retry":  "same pinned image and frozen corpus, new instances; 1 of at most 2 retries"
+}

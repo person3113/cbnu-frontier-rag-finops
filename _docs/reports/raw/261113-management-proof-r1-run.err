@@ -1,0 +1,9 @@
+Add-Content : The process cannot access the file 'C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\_docs\
+reports\raw\261113-management-proof-r1-progress.jsonl' because it is being used by another process.
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\verify-management-saturation.ps1:39 char:
+108
++ ... To-Json -Compress|Add-Content "$prefix-progress.jsonl" -Encoding UTF8
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\perso\...-progress.jsonl:String) [Add-Content], IOException
+    + FullyQualifiedErrorId : GetContentWriterIOError,Microsoft.PowerShell.Commands.AddContentCommand
+ 

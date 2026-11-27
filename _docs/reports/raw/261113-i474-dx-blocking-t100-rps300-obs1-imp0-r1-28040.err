@@ -1,0 +1,51 @@
+terraform.exe : [31m╷[0m[0m
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\start-stack.ps1:178 char:9
++         & terraform @Arguments 2>&1 | Tee-Object -Variable applyLog
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m╷[0m[0m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31m│[0m [0m[1m[31mError: [0m[0m[1mupdating Budget (000000000000:cbnu-frontier-rag-finops-monthly): operation e
+rror Budgets: UpdateBudget, https response error StatusCode: 400, RequestID: fdd5e980-14d2-4844-bbd5-c46509c6f634, Inva
+lidParameterException: The start of the Monthly PlannedBudgetLimit should be from the current Month: NOVEMBER, 2026. Pl
+ease use the start of the month epoch seconds: 1793491200 as the key instead of the provided key: 1788220800.[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with aws_budgets_budget.monthly_guardrail,
+[31m│[0m [0m  on budget.tf line 11, in resource "aws_budgets_budget" "monthly_guardrail":
+[31m│[0m [0m  11: resource "aws_budgets_budget" "monthly_guardrail" [4m{[0m[0m
+[31m│[0m [0m
+[31m╵[0m[0m
+terraform apply가 종료 코드 1 로 실패했다.
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\start-stack.ps1:197 char:5
++     throw "terraform apply가 종료 코드 $code 로 실패했다."
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (terraform apply가 종료 코드 1 로 실패했다.:String) [], RuntimeException
+    + FullyQualifiedErrorId : terraform apply가 종료 코드 1 로 실패했다.
+ 
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mupdating Budget (000000000000:cbnu-frontier-rag-finops-monthly): operation error Budgets: UpdateBudget, https response error StatusCode: 400, RequestID: e0029b19-bf5f-45a1-8d70-455860ec7f90, InvalidParameterException: The start of the Monthly PlannedBudgetLimit should be from the current Month: NOVEMBER, 2026. Please use the start of the month epoch seconds: 1793491200 as the key instead of the provided key: 1788220800.[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with aws_budgets_budget.monthly_guardrail,
+[31m│[0m [0m  on budget.tf line 11, in resource "aws_budgets_budget" "monthly_guardrail":
+[31m│[0m [0m  11: resource "aws_budgets_budget" "monthly_guardrail" [4m{[0m[0m
+[31m│[0m [0m
+[31m╵[0m[0m
+terraform -chdir=C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\infra\terraform apply -auto-approve -va
+r edge_instance_enabled=false -var app_instance_enabled=false -var use_spot=false -var loadgen_instances_enabled=false 
+-var arrival_runner_enabled=false -var obs_instance_enabled=false -var broker_instance_enabled=false 가 종료 코드 1 로 실패했다.
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\state-common.ps1:33 char:9
++         throw "$Command $($Arguments -join ' ') 가 종료 코드 $LASTEXITCODE ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (terraform -chdi...종료 코드 1 로 실패했다.:String) [], RuntimeException
+    + FullyQualifiedErrorId : terraform -chdir=C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\infra\te 
+   rraform apply -auto-approve -var edge_instance_enabled=false -var app_instance_enabled=false -var use_spot=false -  
+  var loadgen_instances_enabled=false -var arrival_runner_enabled=false -var obs_instance_enabled=false -var broker_   
+ instance_enabled=false 가 종료 코드 1 로 실패했다.
+ 
+관리 스택 종료 실패
+At C:\Users\perso\Desktop\project\260901-cbnu-frontier-rag-finops\scripts\ops\run-arrival-round.ps1:61 char:116
++ ... g('o')|Set-Content $marker -Encoding UTF8} else {throw '관리 스택 종료 실패'}
++                                                      ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (관리 스택 종료 실패:String) [], RuntimeException
+    + FullyQualifiedErrorId : 관리 스택 종료 실패
+ 

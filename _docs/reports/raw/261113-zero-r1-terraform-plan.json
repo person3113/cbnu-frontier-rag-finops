@@ -1,0 +1,127 @@
+{
+  "zone": "ap-northeast-2b",
+  "subnetChanges": 0,
+  "changes": [
+    {
+      "address": "aws_instance.ai[0]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_instance.app[0]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_instance.edge[0]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_route.private_nat[0]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_s3_object.arrival_assets[\"arrival_assets.py\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_s3_object.arrival_assets[\"arrival_collect.py\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_s3_object.arrival_assets[\"arrival_worker.py\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"AI_FIXED_DELAY_ENABLED\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"AI_FIXED_DELAY_MS\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"CACHE_WRITE_ENABLED\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"EMBEDDING_BACKEND\"]",
+      "actions": [
+        "update"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"EMBEDDING_MAX_CONCURRENCY\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"IMAGE_TAG\"]",
+      "actions": [
+        "update"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"LLM_PROVIDER\"]",
+      "actions": [
+        "update"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"LLM_STUB_LATENCY_MS\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"RECOMMENDATION_AI_CIRCUIT_ENABLED\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"RECOMMENDATION_CACHE_LOOKUP_ENABLED\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"RECOMMENDATION_DISPATCH_IMPL\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"RETRIEVAL_MAX_DISTANCE\"]",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.app_config[\"SPRING_THREADS_VIRTUAL_ENABLED\"]",
+      "actions": [
+        "create"
+      ]
+    }
+  ],
+  "iamChanges": 0
+}

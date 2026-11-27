@@ -1,0 +1,10 @@
+﻿{
+    "manifestSha256":  "a2e737d6e093e46f9b3355db2e71e37b145260ca0b0ebedd3ef9c3db958245a5",
+    "summarySha256":  "0e3d9f12110939b067947d04c4bf70a848cdf427f061a6264584e01689596ff1",
+    "utc":  "2026-11-24T14:31:36.1393583Z",
+    "stamp":  "261124",
+    "answeredPerSec":  181.16666666666666,
+    "folder":  "_docs/reports/raw/261124-arrival-dx-inmemory-t200-p200-rps1600-obs1-imp0-r1",
+    "key":  "dx-inmemory-t200-p200-rps1600-obs1-imp0-r1",
+    "promSha256":  "20b2c1201aa7c7a6bf92e7f7ff9c3ccf42086d0544e606c96f741287a9582792"
+}

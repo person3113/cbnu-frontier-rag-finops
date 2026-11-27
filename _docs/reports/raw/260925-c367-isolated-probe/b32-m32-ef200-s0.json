@@ -1,0 +1,107 @@
+{
+  "issue": 367,
+  "command": "arm",
+  "generatedAt": "2026-09-25T21:53:29+09:00",
+  "sourceCollection": "eval_default",
+  "sourceSize": 16985,
+  "parameters": {
+    "batch": 32,
+    "reupsertRounds": 3,
+    "seed": 0,
+    "hnswRequested": {
+      "space": "cosine",
+      "max_neighbors": 32,
+      "ef_construction": 200
+    },
+    "hnswStored": {
+      "space": "cosine",
+      "ef_construction": 200,
+      "ef_search": 100,
+      "max_neighbors": 32,
+      "resize_factor": 1.2,
+      "sync_threshold": 1000
+    }
+  },
+  "segmentKiB": {
+    "/data/6510ac5b-9ea3-42b8-9c75-30dc09c90e9e": 30768
+  },
+  "chromaMemory": {
+    "before": "93.16MiB / 512MiB",
+    "after": "149.3MiB / 512MiB"
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "seconds": 37.0,
+      "checked": 16985,
+      "missing": 0,
+      "notTop1": 0,
+      "unreachable": 0,
+      "unreachableIds": [],
+      "missingDeep": []
+    },
+    {
+      "round": 1,
+      "seconds": 62.5,
+      "checked": 16985,
+      "missing": 1,
+      "notTop1": 1,
+      "unreachable": 1,
+      "unreachableIds": [
+        {
+          "id": "2519149#0",
+          "nearestDistance": 0.4211
+        }
+      ],
+      "missingDeep": [
+        {
+          "id": "2519149#0",
+          "storedByGet": true,
+          "deepQuery": null
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "seconds": 63.4,
+      "checked": 16985,
+      "missing": 1,
+      "notTop1": 1,
+      "unreachable": 1,
+      "unreachableIds": [
+        {
+          "id": "2519149#0",
+          "nearestDistance": 0.4211
+        }
+      ],
+      "missingDeep": [
+        {
+          "id": "2519149#0",
+          "storedByGet": true,
+          "deepQuery": null
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "seconds": 62.8,
+      "checked": 16985,
+      "missing": 1,
+      "notTop1": 1,
+      "unreachable": 1,
+      "unreachableIds": [
+        {
+          "id": "2519149#0",
+          "nearestDistance": 0.4211
+        }
+      ],
+      "missingDeep": [
+        {
+          "id": "2519149#0",
+          "storedByGet": true,
+          "deepQuery": null
+        }
+      ]
+    }
+  ]
+}
